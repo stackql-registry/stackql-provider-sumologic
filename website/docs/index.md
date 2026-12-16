@@ -14,6 +14,7 @@ description: Query, provision and manage Sumo Logic collectors, sources, users, 
 custom_edit_url: null
 image: /img/stackql-sumologic-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';

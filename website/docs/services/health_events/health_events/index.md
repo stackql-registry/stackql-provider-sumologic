@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage sumologic resources using SQL
+description: "Query, deploy and manage the health_events resource in the sumologic health_events service using SQL"
 custom_edit_url: null
 image: /img/stackql-sumologic-provider-featured-image.png
 ---
