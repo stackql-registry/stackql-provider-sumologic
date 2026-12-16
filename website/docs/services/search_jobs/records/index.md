@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage sumologic resources using SQL
+description: "Query, deploy and manage the records resource in the sumologic search_jobs service using SQL"
 custom_edit_url: null
 image: /img/stackql-sumologic-provider-featured-image.png
 ---
