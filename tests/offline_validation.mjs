@@ -5,7 +5,7 @@
 // SHOW RESOURCES / SHOW METHODS and DESCRIBE EXTENDED over representative
 // resources and asserts the expected shape of this build: the service
 // split, the resource inventory per service, the region server variable
-// (SUMOLOGIC_ENVIRONMENT via x-stackQL-envVar, default us2), the snake_case
+// (SUMOLOGIC_ENVIRONMENT via x-stackQL-envVar, selector default us2), the snake_case
 // column surface, the lifecycle EXEC methods on their parent resources, the
 // SCIM REPLACE method and the reason-coded skips. Exit 1 on any failure.
 //
@@ -105,17 +105,24 @@ const methodNames = r.rows.map((m) => m.MethodName).sort();
 check('users.users methods: list, get, create, update, delete + lifecycle EXECs',
   ['create', 'delete', 'disable_mfa', 'get', 'list', 'request_change_email', 'resend_welcome_email', 'reset_password', 'unlock', 'update'].every((m) => methodNames.includes(m)),
   r.stderr || methodNames.join(','));
-// any-sdk lists a server variable as required whenever its env var is unset
-// (the default only applies at request time), so SHOW METHODS reports region
-// with SUMOLOGIC_ENVIRONMENT unset and drops it once the variable is set
+// stackql >= 1.0 (omnisdk) applies only an opted-in default - the
+// x-stackQL-envVarSelector default, not the OpenAPI server-variable default -
+// and uses the same precedence for required-input reporting (SQL, direct
+// environment override, selector, selector default), so region is resolved
+// to us2 and not listed as required while SUMOLOGIC_ENVIRONMENT is unset.
+// (any-sdk listed it as required here and applied the default only at
+// request time.)
 const listMethod = r.rows.find((m) => m.MethodName === 'list');
-check('users.list: region listed as required while SUMOLOGIC_ENVIRONMENT is unset', listMethod && String(listMethod.RequiredParams || '').includes('region'), JSON.stringify(listMethod));
+check('users.list: region not required while SUMOLOGIC_ENVIRONMENT is unset (selector default us2)', listMethod && !String(listMethod.RequiredParams || '').includes('region'), JSON.stringify(listMethod));
 r = await runSql('SHOW METHODS IN sumologic.users.users', { SUMOLOGIC_ENVIRONMENT: 'au' });
 check('users.list: region not required once SUMOLOGIC_ENVIRONMENT is set', r.rows.some((m) => m.MethodName === 'list' && !String(m.RequiredParams || '').includes('region')), r.stderr);
 const usersDoc = yaml.load(fs.readFileSync(path.join(repoRoot, 'provider-dev', 'openapi', 'src', 'sumologic', 'v00.00.00000', 'services', 'users.yaml'), 'utf8'));
 check('users.yaml: region server variable carries x-stackQL-envVar SUMOLOGIC_ENVIRONMENT with default us2 and the 11 deployments',
   usersDoc.servers?.[0]?.variables?.region?.['x-stackQL-envVar'] === 'SUMOLOGIC_ENVIRONMENT' && usersDoc.servers[0].variables.region.default === 'us2' && usersDoc.servers[0].variables.region.enum.length === 11,
   JSON.stringify(usersDoc.servers));
+check('users.yaml: region declares the x-stackQL-envVarSelector default us2 (the default stackql >= 1.0 applies)',
+  usersDoc.servers?.[0]?.variables?.region?.['x-stackQL-envVarSelector']?.default === 'us2' && usersDoc.servers[0].variables.region['x-stackQL-envVarSelector'].values?.us2 === 'us2',
+  JSON.stringify(usersDoc.servers?.[0]?.variables?.region));
 check('users.yaml: service-level pagination config (token query / next body)',
   usersDoc['x-stackQL-config']?.pagination?.requestToken?.key === 'token' && usersDoc['x-stackQL-config'].pagination.responseToken?.key === 'next',
   JSON.stringify(usersDoc['x-stackQL-config']));
