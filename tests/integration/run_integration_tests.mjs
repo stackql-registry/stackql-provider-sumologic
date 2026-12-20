@@ -84,12 +84,11 @@ const stackqlBin = findStackql();
 function makeRunSql(registry) {
   return function runSql(sql, envOverrides = {}) {
     return new Promise((resolve) => {
-      // SUMOLOGIC_ENVIRONMENT is set like a real user would: any-sdk lists a
-      // server variable as REQUIRED whenever its env var is unset (the
-      // default only applies at request time), so with it unset a SELECT
-      // falls back to us2 but INSERT / UPDATE / EXEC routing does not see
-      // `region` supplied. The default-fallback test passes undefined
-      // explicitly.
+      // SUMOLOGIC_ENVIRONMENT is set like a real user would. stackql >= 1.0
+      // resolves an unset variable from the x-stackQL-envVarSelector default
+      // (us2) on every path; any-sdk listed `region` as REQUIRED for INSERT /
+      // UPDATE / EXEC routing whenever the env var was unset. The
+      // default-fallback test passes undefined explicitly.
       const env = {
         ...process.env,
         SUMOLOGIC_ACCESSID: EXPECTED_ACCESS_ID,
