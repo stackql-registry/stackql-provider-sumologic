@@ -185,7 +185,7 @@ permissions,
 subject_type
 FROM sumologic.monitors.permissions
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -209,7 +209,7 @@ Set permissions on monitor or folder in the monitors library.
 
 ```sql
 EXEC sumologic.monitors.permissions.set 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "permissionStatementDefinitions": "{{ permissionStatementDefinitions }}"
@@ -223,7 +223,7 @@ Revoke all permissions on monitor or folder in the monitors library.
 
 ```sql
 EXEC sumologic.monitors.permissions.revoke 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "permissionIdentifiers": "{{ permissionIdentifiers }}"

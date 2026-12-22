@@ -355,7 +355,7 @@ status,
 timezone
 FROM sumologic.data_deletion_rules.data_deletion_rules
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -382,7 +382,7 @@ start_millis,
 status,
 timezone
 FROM sumologic.data_deletion_rules.data_deletion_rules
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -513,7 +513,7 @@ Delete the data Deletion Rule with the given Id. Allowed only if the rule is can
 ```sql
 DELETE FROM sumologic.data_deletion_rules.data_deletion_rules
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -537,7 +537,7 @@ Cancel the data Deletion Rule with the given Id. Allowed only if the rule is wai
 ```sql
 EXEC sumologic.data_deletion_rules.data_deletion_rules.cancel 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

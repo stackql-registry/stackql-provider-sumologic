@@ -130,7 +130,7 @@ Get access key lifetime policy. This policy defines the maximum time an access k
 SELECT
 access_keys_lifetime_in_days
 FROM sumologic.policies.access_keys_lifetime
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -154,7 +154,7 @@ UPDATE sumologic.policies.access_keys_lifetime
 SET 
 access_keys_lifetime_in_days = '{{ access_keys_lifetime_in_days }}'
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND access_keys_lifetime_in_days = '{{ access_keys_lifetime_in_days }}' --required
 RETURNING
 access_keys_lifetime_in_days;

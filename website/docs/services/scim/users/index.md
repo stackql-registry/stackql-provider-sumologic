@@ -289,7 +289,7 @@ roles,
 schemas
 FROM sumologic.scim.users
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -308,7 +308,7 @@ meta,
 roles,
 schemas
 FROM sumologic.scim.users
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND start_index = '{{ start_index }}'
 AND count = '{{ count }}'
 AND filter = '{{ filter }}'
@@ -418,7 +418,7 @@ schemas = '{{ schemas }}',
 operations = '{{ operations }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND operations = '{{ operations }}' --required
 AND schemas = '{{ schemas }}' --required
 RETURNING
@@ -457,7 +457,7 @@ emails = '{{ emails }}',
 roles = '{{ roles }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND active = {{ active }} --required
 AND emails = '{{ emails }}' --required
 AND name = '{{ name }}' --required
@@ -492,7 +492,7 @@ Deletes a SCIM user by their unique identifier
 ```sql
 DELETE FROM sumologic.scim.users
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

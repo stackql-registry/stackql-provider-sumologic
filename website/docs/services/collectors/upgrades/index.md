@@ -164,7 +164,7 @@ status,
 to_version
 FROM sumologic.collectors.upgrades
 WHERE upgrade_task_id = '{{ upgrade_task_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

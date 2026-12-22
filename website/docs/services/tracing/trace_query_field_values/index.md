@@ -144,7 +144,7 @@ SELECT
 *
 FROM sumologic.tracing.trace_query_field_values
 WHERE field = '{{ field }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND query = '{{ query }}'
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'

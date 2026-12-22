@@ -139,7 +139,7 @@ const calls = (mark, method, p) => log.slice(mark).filter((e) => e.method === me
 try {
   // --- meta sanity
   let r = await runSql('SHOW SERVICES IN sumologic');
-  check('show services (50)', r.rows && r.rows.length === 50, r.err || `got ${r.rows?.length}`);
+  check('show services (51)', r.rows && r.rows.length === 51, r.err || `got ${r.rows?.length}`);
 
   // --- basic auth + region default + pagination
   let mark = log.length;

@@ -1,15 +1,15 @@
 --- 
-title: retention_period
+title: indicator_types
 hide_title: false
 hide_table_of_contents: false
 keywords:
-  - retention_period
+  - indicator_types
   - threat_intel
   - sumologic
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: "Query, deploy and manage the retention_period resource in the sumologic threat_intel service using SQL"
+description: "Query, deploy and manage the indicator_types resource in the sumologic threat_intel service using SQL"
 custom_edit_url: null
 image: /img/stackql-sumologic-provider-featured-image.png
 ---
@@ -19,13 +19,13 @@ import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Creates, updates, deletes, gets or lists a <code>retention_period</code> resource.
+Creates, updates, deletes, gets or lists an <code>indicator_types</code> resource.
 
 ## Overview
 <table><tbody>
-<tr><td><b>Name</b></td><td><CopyableCode code="retention_period" /></td></tr>
+<tr><td><b>Name</b></td><td><CopyableCode code="indicator_types" /></td></tr>
 <tr><td><b>Type</b></td><td>Resource</td></tr>
-<tr><td><b>Id</b></td><td><CopyableCode code="sumologic.threat_intel.retention_period" /></td></tr>
+<tr><td><b>Id</b></td><td><CopyableCode code="sumologic.threat_intel.indicator_types" /></td></tr>
 </tbody></table>
 
 ## Fields
@@ -40,7 +40,7 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="get">
 
-Threat intel indicators store retention period.
+The tenant's indicator type summary.
 
 <table>
 <thead>
@@ -52,9 +52,14 @@ Threat intel indicators store retention period.
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="retention_period" /></td>
+    <td><CopyableCode code="total_count" /></td>
     <td><code>integer (int64)</code></td>
-    <td>Retention period in days. (wire: retentionPeriod)</td>
+    <td>Number of indicator types returned in `types` (at most 100) (wire: totalCount)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="types" /></td>
+    <td><code>array</code></td>
+    <td>Distinct raw indicatorType values, sorted, returned verbatim. Limited to the 100 most frequent types for the tenant.</td>
 </tr>
 </tbody>
 </table>
@@ -81,14 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Get the threat intel indicators store retention period in terms of days.</td>
-</tr>
-<tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-retention_period"><code>retention_period</code></a></td>
-    <td></td>
-    <td>Sets the threat intel indicators store retention period in terms of days.</td>
+    <td>Get the number of distinct indicator types and the distinct set of indicator types stored for the tenant. At most 100 distinct types are returned; if the tenant has more, only the 100 most frequent are included.</td>
 </tr>
 </tbody>
 </table>
@@ -124,40 +122,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the threat intel indicators store retention period in terms of days.
+Get the number of distinct indicator types and the distinct set of indicator types stored for the tenant. At most 100 distinct types are returned; if the tenant has more, only the 100 most frequent are included.
 
 ```sql
 SELECT
-retention_period
-FROM sumologic.threat_intel.retention_period
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+total_count,
+types
+FROM sumologic.threat_intel.indicator_types
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
-```
-</TabItem>
-</Tabs>
-
-
-## `UPDATE` examples
-
-<Tabs
-    defaultValue="update"
-    values={[
-        { label: 'update', value: 'update' }
-    ]}
->
-<TabItem value="update">
-
-Sets the threat intel indicators store retention period in terms of days.
-
-```sql
-UPDATE sumologic.threat_intel.retention_period
-SET 
-retention_period = {{ retention_period }}
-WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
-AND retention_period = '{{ retention_period }}' --required
-RETURNING
-retention_period;
 ```
 </TabItem>
 </Tabs>

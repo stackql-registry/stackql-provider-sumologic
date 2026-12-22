@@ -355,7 +355,7 @@ role_arn,
 secret_access_key
 FROM sumologic.logs_data_forwarding.destinations
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -382,7 +382,7 @@ region,
 role_arn,
 secret_access_key
 FROM sumologic.logs_data_forwarding.destinations
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -530,7 +530,7 @@ encrypted = {{ encrypted }},
 enabled = {{ enabled }}
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND authentication_mode = '{{ authentication_mode }}' --required
 RETURNING
 id,
@@ -569,7 +569,7 @@ Delete an existing Amazon S3 data forwarding destination with the given identifi
 ```sql
 DELETE FROM sumologic.logs_data_forwarding.destinations
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

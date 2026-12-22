@@ -18,7 +18,7 @@ account service documentation.
 
 :::info[Service Summary]
 
-total resources: __6__  
+total resources: __7__  
 
 :::
 
@@ -26,6 +26,7 @@ total resources: __6__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/account/account_owner/">account_owner</a><br />
+<a href="/services/account/granular_usage_config/">granular_usage_config</a><br />
 <a href="/services/account/pending_update_request/">pending_update_request</a><br />
 <a href="/services/account/status/">status</a>
 </div>

@@ -191,7 +191,7 @@ authorized_user,
 last_used_at,
 scopes
 FROM sumologic.oauth.consents
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 AND authorized_user = '{{ authorized_user }}'
@@ -217,7 +217,7 @@ Deletes the OAuth consent with the given Id.
 ```sql
 DELETE FROM sumologic.oauth.consents
 WHERE consent_id = '{{ consent_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

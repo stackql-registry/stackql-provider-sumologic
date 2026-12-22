@@ -159,7 +159,7 @@ value_frequency
 FROM sumologic.tracing.span_query_facets
 WHERE query_id = '{{ query_id }}' -- required
 AND row_id = '{{ row_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

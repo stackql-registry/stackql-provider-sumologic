@@ -362,7 +362,7 @@ usage_bytes,
 usage_status
 FROM sumologic.ingest_budgets.ingest_budgets
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -389,7 +389,7 @@ timezone,
 usage_bytes,
 usage_status
 FROM sumologic.ingest_budgets.ingest_budgets
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -528,7 +528,7 @@ action = '{{ action }}',
 audit_threshold = {{ audit_threshold }}
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND action = '{{ action }}' --required
 AND capacity_bytes = '{{ capacity_bytes }}' --required
 AND name = '{{ name }}' --required
@@ -570,7 +570,7 @@ Delete an ingest budget with the given identifier.
 ```sql
 DELETE FROM sumologic.ingest_budgets.ingest_budgets
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -594,7 +594,7 @@ Reset ingest budget's current usage to 0 before the scheduled reset time. This i
 ```sql
 EXEC sumologic.ingest_budgets.ingest_budgets.reset_usage 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

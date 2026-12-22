@@ -130,7 +130,7 @@ Get the Data Access Level policy. When enabled, this policy sets the default dat
 SELECT
 enabled
 FROM sumologic.policies.data_access_level
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -154,7 +154,7 @@ UPDATE sumologic.policies.data_access_level
 SET 
 enabled = {{ enabled }}
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND enabled = {{ enabled }} --required
 RETURNING
 enabled;

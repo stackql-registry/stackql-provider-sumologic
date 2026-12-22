@@ -121,7 +121,7 @@ Gets the estimated volume of data that would be scanned for a given log search i
 
 ```sql
 EXEC sumologic.log_searches.estimated_usage.estimate 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "queryString": "{{ queryString }}", 
@@ -141,7 +141,7 @@ Gets the estimated volume of data that would be scanned for a given log search p
 
 ```sql
 EXEC sumologic.log_searches.estimated_usage.estimate_by_tier 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "queryString": "{{ queryString }}", 
@@ -160,7 +160,7 @@ Gets the estimated volume of data, per metering type,  that would be scanned for
 
 ```sql
 EXEC sumologic.log_searches.estimated_usage.estimate_by_metering_type 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "queryString": "{{ queryString }}", 
@@ -180,7 +180,7 @@ Gets the estimated volume of data, per view,  that would be scanned for running 
 
 ```sql
 EXEC sumologic.log_searches.estimated_usage.estimate_by_view 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "queryString": "{{ queryString }}", 

@@ -52,11 +52,6 @@ Threat intel ingest DB information.
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="disk_size" /></td>
-    <td><code>integer (int64)</code></td>
-    <td>Total DB size in terms of disk bytes (wire: diskSize)</td>
-</tr>
-<tr>
     <td><CopyableCode code="indicator_count" /></td>
     <td><code>integer (int64)</code></td>
     <td>Total number of indicators in the DB (wire: indicatorCount)</td>
@@ -143,12 +138,11 @@ Get threat intel indicators DB information, such as storage utilization and indi
 
 ```sql
 SELECT
-disk_size,
 indicator_count,
 indicator_limit,
 source_status
 FROM sumologic.threat_intel.datastore
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -169,7 +163,7 @@ Removes the entire database and all indicators associated with this tenant
 
 ```sql
 DELETE FROM sumologic.threat_intel.datastore
-WHERE region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

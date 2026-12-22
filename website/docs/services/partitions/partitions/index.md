@@ -378,7 +378,7 @@ routing_expression,
 total_bytes
 FROM sumologic.partitions.partitions
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -406,7 +406,7 @@ retention_period,
 routing_expression,
 total_bytes
 FROM sumologic.partitions.partitions
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 AND view_types = '{{ view_types }}'
@@ -534,7 +534,7 @@ is_included_in_default_search = {{ is_included_in_default_search }},
 routing_expression = '{{ routing_expression }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 RETURNING
 id,
 name,
@@ -576,7 +576,7 @@ Decommission a partition with the given identifier from the organization.
 ```sql
 EXEC sumologic.partitions.partitions.decommission 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -587,7 +587,7 @@ Cancel update to retention of a partition for which retention was updated previo
 ```sql
 EXEC sumologic.partitions.partitions.cancel_retention_update 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

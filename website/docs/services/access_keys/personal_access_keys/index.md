@@ -189,7 +189,7 @@ modified_at,
 modified_by,
 scopes
 FROM sumologic.access_keys.personal_access_keys
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

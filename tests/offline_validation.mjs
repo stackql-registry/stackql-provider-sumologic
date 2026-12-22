@@ -56,7 +56,7 @@ function check(name, cond, note = '') {
 }
 
 const EXPECTED_SERVICES = ['access_keys', 'account', 'apps', 'archive', 'budgets', 'collectors', 'connections', 'content', 'content_sync', 'dashboards',
-  'data_archiving', 'data_deletion_rules', 'data_masking_rules', 'dynamic_parsing_rules', 'event_extraction_rules', 'extraction_rules', 'feature_settings',
+  'data_archiving', 'data_deletion_rules', 'data_masking_rules', 'data_pipelines', 'dynamic_parsing_rules', 'event_extraction_rules', 'extraction_rules', 'feature_settings',
   'fields', 'health_events', 'ingest_budgets', 'log_searches', 'logs_data_forwarding', 'lookup_tables', 'macros', 'metrics_queries', 'metrics_searches',
   'monitors', 'muting_schedules', 'oauth', 'organizations', 'ot_collectors', 'parsers', 'partitions', 'password_policy', 'policies', 'roles', 'saml',
   'scheduled_views', 'schemas', 'scim', 'search_jobs', 'service_accounts', 'service_allowlist', 'slos', 'source_templates', 'threat_intel', 'tokens',

@@ -16,7 +16,7 @@ This repository generates and documents the `sumologic` provider for StackQL, en
 
 ### Breaking changes from the previous provider release
 
-Every method of the previous release (267 methods across 32 services) is dispositioned against this build by operation (path and HTTP verb): 151 carried on the same resource, 105 moved to a renamed or restructured resource, 11 retired; 195 operations are new to this release. The previous provider version stays available in the registry for pinning.
+Every method of the previous release (267 methods across 32 services) is dispositioned against this build by operation (path and HTTP verb): 151 carried on the same resource, 105 moved to a renamed or restructured resource, 11 retired; 219 operations are new to this release. The previous provider version stays available in the registry for pinning.
 
 **Method names.** Operation-derived method names (`listUsers`, `getUser`, `createUser`) become resource-scoped names (`list`, `get`, `create`, `update`, `delete`) on every carried resource, and lifecycle operations become `EXEC` methods on the resource they act on (`users.unlock`, `partitions.decommission`, `scheduled_views.pause`) instead of separate non-selectable resources. Columns and `WHERE` / `INSERT` keys are now `snake_case` (`firstName` -> `first_name`); nested JSON values keep the wire casing.
 
@@ -168,7 +168,11 @@ make spec          # accept the current upstream spec (rewrites the pin)
 make spec-check    # fail if upstream differs from the pin (CI)
 ```
 
-Sumo Logic serves its OpenAPI document unversioned from the API reference site of every deployment (`https://api.sumologic.com/docs/sumologic-api.yaml`); `bin/fetch-spec.sh` downloads it into `provider-dev/downloaded/`, validates it with `@apidevtools/swagger-parser`, and records the date, hash and operation count in `provider-dev/config/spec_pin.json`. The current pin: OpenAPI 3.0.0, 305 paths, 443 operations, 58 tags.
+Sumo Logic serves its OpenAPI document unversioned from the API reference site of every deployment (`https://api.sumologic.com/docs/sumologic-api.yaml`); `bin/fetch-spec.sh` downloads it into `provider-dev/downloaded/`, validates it with `@apidevtools/swagger-parser`, and records the date, hash and operation count in `provider-dev/config/spec_pin.json`. The current pin (2026-12-22): OpenAPI 3.0.0, 324 paths, 467 operations, 61 tags.
+
+Validation and the split run on the document after the deterministic repairs in `provider-dev/scripts/lib/spec_fixes.mjs`; the downloaded file stays byte-identical to upstream (the pin hashes the raw bytes) and the repair counts are recorded in the pin. One class so far: `private_dangling_ref_removed` - a property marked `x-visibility: private` whose `$ref` names a schema the public document does not carry is dropped (2026-12: `PipelineValidateRequest` `nodes[].destinationConfig` -> the unpublished `DestinationNodeConfig`, which made the whole document fail validation).
+
+2026-12-22 refresh vs the 2026-09-14 pin: 305 -> 324 paths, 443 -> 467 operations, 58 -> 61 tags. New: the data pipelines API (`data_pipelines` service, 14 operations), the threat indicator catalog (`threat_intel.threat_indicators`, `indicator_types`; the `threatIntelIngest` tag split into `threatIndicatorIngest` and `threatIndicatorQuery`), the granular usage (GUV) config (`account.granular_usage_config`) and three v2 search job actions (`get_schema_fields`, `run_in_background`, `rename`). Retired upstream: the threat intel retention period GET/POST (`threat_intel.retention_period` is gone) and the `diskSize` field of the datastore read (`threat_intel.datastore.disk_size`). The threat indicator override PUT declares a free-form body; `pre_normalize.mjs` types its two documented keys (`confidence`, `valid_until`) so `UPDATE` has columns.
 
 The Collector Management API (collectors, sources, collector upgrades - the surface the Terraform provider's `sumologic_collector` and `sumologic_*_source` resources use) is documented separately and is not in the vendor document. It is maintained by hand in `provider-dev/downloaded/sumologic-collector-management-api.yaml` (18 operations) and merged in at the split step.
 
@@ -178,7 +182,7 @@ The Collector Management API (collectors, sources, collector upgrades - the surf
 make split
 ```
 
-`bin/split.mjs` splits the pinned spec by vendor tag through the explicit tag -> service map in `provider-dev/config/service_names.json` (58 tags -> 49 services; tags sharing a name are merged, for example `appManagement` + `appManagementV2` -> `apps`, `contentManagement` + `contentPermissions` + `folderManagement` -> `content`, `traces` + `spanAnalytics` + `serviceMap` -> `tracing`), writes the service titles and descriptions carried into `provider.yaml`, and adds the collectors service from the hand-authored spec. An operation with a tag missing from the map fails the run, so a refresh that introduces a new tag is a deliberate decision.
+`bin/split.mjs` splits the pinned spec by vendor tag through the explicit tag -> service map in `provider-dev/config/service_names.json` (61 tags -> 50 services; tags sharing a name are merged, for example `appManagement` + `appManagementV2` -> `apps`, `contentManagement` + `contentPermissions` + `folderManagement` -> `content`, `traces` + `spanAnalytics` + `serviceMap` -> `tracing`), writes the service titles and descriptions carried into `provider.yaml`, and adds the collectors service from the hand-authored spec. An operation with a tag missing from the map fails the run, so a refresh that introduces a new tag is a deliberate decision.
 
 ## 3. Normalize
 
@@ -212,7 +216,7 @@ make mappings-check     # report committed rows that differ from today's rules, 
 | POST without a body | `EXEC` | (an INSERT must carry a request schema) |
 | deprecated v1 source templates, multipart lookup upload, PDF report result | skipped | reason-coded in the CSV |
 
-Mapping results for the pinned spec: 461 operations -> 199 `SELECT`, 50 `INSERT`, 53 `UPDATE`, 1 `REPLACE`, 49 `DELETE`, 99 `EXEC`, 10 skipped; 163 resources across 50 services. Where the vendor keeps a v1 and a v2 surface for the same entity both are mapped and v2 carries a `_v2` suffix (`roles_v2`, `apps_v2`, `metrics_searches_v2`), matching the Terraform resource names.
+Mapping results for the pinned spec: 485 operations -> 205 `SELECT`, 51 `INSERT`, 55 `UPDATE`, 1 `REPLACE`, 51 `DELETE`, 112 `EXEC`, 10 skipped; 167 resources across 51 services. Where the vendor keeps a v1 and a v2 surface for the same entity both are mapped and v2 carries a `_v2` suffix (`roles_v2`, `apps_v2`, `metrics_searches_v2`), matching the Terraform resource names.
 
 ## 5. Generate the provider
 
@@ -244,7 +248,7 @@ make test-meta           # SHOW / DESCRIBE over every service, resource and meth
 make smoke-test          # live, needs .env
 ```
 
-**Offline validation** (`tests/offline_validation.mjs`) asserts the 50 services and the resource inventory of the key services, the region variable (never a required parameter; `x-stackQL-envVar SUMOLOGIC_ENVIRONMENT`, default `us2`), the snake_case columns, the lifecycle `EXEC`s on `users`, `monitors`, `scheduled_views` and `lookup_tables`, the SCIM `REPLACE`, the skipped operations and the `SHOW INSERT` templates.
+**Offline validation** (`tests/offline_validation.mjs`) asserts the 51 services and the resource inventory of the key services, the region variable (never a required parameter; `x-stackQL-envVar SUMOLOGIC_ENVIRONMENT`, default `us2`), the snake_case columns, the lifecycle `EXEC`s on `users`, `monitors`, `scheduled_views` and `lookup_tables`, the SCIM `REPLACE`, the skipped operations and the `SHOW INSERT` templates.
 
 **Integration tests** (`tests/integration/`) run the provider against an in-process mock of the Sumo Logic API serving the vendor's wire shapes (paginated `data` / `next` lists, the Collector API wrappers, bare arrays, the `token` and `nextToken` cursors, the POST-driven list with a body cursor, SCIM JSON, a JSON-string scalar, the error envelope) on `http://127.0.0.1:<port>/{region}/api`, so the region segment of every request is recorded. They assert basic auth, the default / environment / `WHERE` resolution of `region`, multi-page traversal, `WHERE email` pushdown, snake -> camel translation of `WHERE`, `INSERT` and `UPDATE` keys, a user and a role lifecycle with the `unlock` and `assign_user` / `remove_user` `EXEC`s, a hosted collector and HTTP source lifecycle through the `collector` / `source` wrappers, `partitions.decommission`, the monitors search, the SCIM list, the account owner scalar, nested JSON columns and the 404 envelope.
 

@@ -130,7 +130,7 @@ Get the Data Deletion policy. This policy specifies whether users are allowed to
 SELECT
 enabled
 FROM sumologic.policies.data_deletion
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -154,7 +154,7 @@ UPDATE sumologic.policies.data_deletion
 SET 
 enabled = {{ enabled }}
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND enabled = {{ enabled }} --required
 RETURNING
 enabled;

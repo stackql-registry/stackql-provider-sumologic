@@ -181,7 +181,7 @@ email,
 is_active,
 last_login
 FROM sumologic.saml.allowlisted_users
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -203,7 +203,7 @@ Remove an allowlisted user requiring them to sign in using SAML.
 ```sql
 DELETE FROM sumologic.saml.allowlisted_users
 WHERE user_id = '{{ user_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -227,7 +227,7 @@ Allowlist a user from SAML lockdown allowing them to sign in using a password in
 ```sql
 EXEC sumologic.saml.allowlisted_users.add 
 @userId='{{ userId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

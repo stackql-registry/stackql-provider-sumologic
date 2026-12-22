@@ -278,7 +278,7 @@ modified_by,
 role_ids
 FROM sumologic.service_accounts.service_accounts
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -298,7 +298,7 @@ modified_at,
 modified_by,
 role_ids
 FROM sumologic.service_accounts.service_accounts
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -391,7 +391,7 @@ role_ids = '{{ role_ids }}',
 email = '{{ email }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 RETURNING
 id,
 name,
@@ -422,7 +422,7 @@ Delete a service account with the given identifier from the organization and tra
 ```sql
 DELETE FROM sumologic.service_accounts.service_accounts
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND transfer_to = '{{ transfer_to }}'
 AND delete_content = '{{ delete_content }}'
 ;

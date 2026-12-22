@@ -191,7 +191,7 @@ usage,
 usage_percentage
 FROM sumologic.budgets.usages
 WHERE budget_id = '{{ budget_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -205,7 +205,7 @@ budget_id,
 usage,
 usage_percentage
 FROM sumologic.budgets.usages
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;

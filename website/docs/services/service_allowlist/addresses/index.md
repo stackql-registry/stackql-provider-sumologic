@@ -143,7 +143,7 @@ SELECT
 cidr,
 description
 FROM sumologic.service_allowlist.addresses
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -167,7 +167,7 @@ Add CIDR notations and/or IP addresses to the allowlist of the organization if n
 
 ```sql
 EXEC sumologic.service_allowlist.addresses.add 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "data": "{{ data }}"
@@ -181,7 +181,7 @@ Remove allowlisted CIDR notations and/or IP addresses from the organization. Rem
 
 ```sql
 EXEC sumologic.service_allowlist.addresses.remove 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "data": "{{ data }}"

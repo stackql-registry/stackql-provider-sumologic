@@ -174,7 +174,7 @@ status_message
 FROM sumologic.content.import_jobs
 WHERE folder_id = '{{ folder_id }}' -- required
 AND job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND is_admin_mode = '{{ is_admin_mode }}'
 ;
 ```
@@ -199,7 +199,7 @@ Schedule an asynchronous import of content inside an existing folder with the gi
 ```sql
 EXEC sumologic.content.import_jobs.start 
 @folderId='{{ folderId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}', 
 @overwrite={{ overwrite }} 
 @@json=

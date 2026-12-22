@@ -291,7 +291,7 @@ uuid,
 version
 FROM sumologic.apps.apps_v2
 WHERE uuid = '{{ uuid }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND version = '{{ version }}'
 ;
 ```
@@ -316,7 +316,7 @@ modified_at,
 show_on_marketplace,
 uuid
 FROM sumologic.apps.apps_v2
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND name = '{{ name }}'
 AND author = '{{ author }}'
 ;
@@ -344,7 +344,7 @@ Schedule an asynchronous job to install the app with the given UUID and version 
 ```sql
 EXEC sumologic.apps.apps_v2.install 
 @uuid='{{ uuid }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "version": "{{ version }}", 
@@ -360,7 +360,7 @@ Schedule an asynchronous job to uninstall app with the given UUID.&lt;br /&gt;&l
 ```sql
 EXEC sumologic.apps.apps_v2.uninstall 
 @uuid='{{ uuid }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -371,7 +371,7 @@ Schedule an asynchronous job to upgrade the app with the given UUID and version 
 ```sql
 EXEC sumologic.apps.apps_v2.upgrade 
 @uuid='{{ uuid }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "version": "{{ version }}", 

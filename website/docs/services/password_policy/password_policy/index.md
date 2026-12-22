@@ -208,7 +208,7 @@ must_contain_uppercase,
 remember_mfa,
 require_mfa
 FROM sumologic.password_policy.password_policy
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -245,7 +245,7 @@ require_mfa = {{ require_mfa }},
 remember_mfa = {{ remember_mfa }},
 disallow_weak_passwords = {{ disallow_weak_passwords }}
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 RETURNING
 account_lockout_duration_in_mins,
 account_lockout_threshold,

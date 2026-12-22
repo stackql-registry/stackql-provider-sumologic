@@ -317,7 +317,7 @@ scopes,
 type
 FROM sumologic.oauth.clients
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -339,7 +339,7 @@ modified_by,
 scopes,
 type
 FROM sumologic.oauth.clients
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 AND run_as_id = '{{ run_as_id }}'
@@ -664,7 +664,7 @@ disabled = {{ disabled }},
 scopes = '{{ scopes }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND disabled = {{ disabled }} --required
 AND scopes = '{{ scopes }}' --required
 AND type = '{{ type }}' --required
@@ -700,7 +700,7 @@ Deletes the OAuth client with the given Id.
 ```sql
 DELETE FROM sumologic.oauth.clients
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -724,7 +724,7 @@ Generates a new secret for the oauth client that is passed in the call, keeping 
 ```sql
 EXEC sumologic.oauth.clients.rotate_secret 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

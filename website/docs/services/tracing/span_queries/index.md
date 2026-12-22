@@ -168,7 +168,7 @@ query_rows,
 status
 FROM sumologic.tracing.span_queries
 WHERE query_id = '{{ query_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -251,7 +251,7 @@ Cancel a currently processed span search query with the given id.
 ```sql
 DELETE FROM sumologic.tracing.span_queries
 WHERE query_id = '{{ query_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -276,7 +276,7 @@ Pause a currently processed span search query with the given id.
 ```sql
 EXEC sumologic.tracing.span_queries.pause 
 @queryId='{{ queryId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -287,7 +287,7 @@ Resume a previously paused span search query with the given id.
 ```sql
 EXEC sumologic.tracing.span_queries.resume 
 @queryId='{{ queryId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

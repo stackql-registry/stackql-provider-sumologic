@@ -169,7 +169,7 @@ status_message
 FROM sumologic.content.export_jobs
 WHERE content_id = '{{ content_id }}' -- required
 AND job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND is_admin_mode = '{{ is_admin_mode }}'
 ;
 ```
@@ -194,7 +194,7 @@ Schedule an _asynchronous_ export of content with the given identifier. You will
 ```sql
 EXEC sumologic.content.export_jobs.start 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}'
 ;
 ```

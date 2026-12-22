@@ -164,7 +164,7 @@ explicit_permissions,
 implicit_permissions
 FROM sumologic.content.permissions
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND explicit_only = '{{ explicit_only }}'
 AND is_admin_mode = '{{ is_admin_mode }}'
 ;
@@ -191,7 +191,7 @@ Add permissions to a content item with the given identifier.
 ```sql
 EXEC sumologic.content.permissions.add 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}' 
 @@json=
 '{
@@ -209,7 +209,7 @@ Remove permissions from a content item with the given identifier.
 ```sql
 EXEC sumologic.content.permissions.remove 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}' 
 @@json=
 '{

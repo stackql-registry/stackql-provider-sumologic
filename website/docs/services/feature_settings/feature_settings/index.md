@@ -67,6 +67,11 @@ A list of opt-in/out features for the organization.
     <td>Details of the feature.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="edit_restricted" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether editing this feature setting is restricted. (wire: editRestricted)</td>
+</tr>
+<tr>
     <td><CopyableCode code="last_modified_at" /></td>
     <td><code>string (date-time)</code></td>
     <td>Last modification timestamp in UTC. (example: 2025-10-16T09:10:00.000Z) (wire: lastModifiedAt)</td>
@@ -161,12 +166,13 @@ SELECT
 id,
 name,
 description,
+edit_restricted,
 last_modified_at,
 last_modified_by,
 settings,
 type
 FROM sumologic.feature_settings.feature_settings
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -190,7 +196,7 @@ UPDATE sumologic.feature_settings.feature_settings
 SET 
 feature_settings = '{{ feature_settings }}'
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND feature_settings = '{{ feature_settings }}' --required
 RETURNING
 feature_settings;

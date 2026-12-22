@@ -16,6 +16,16 @@
 //    type (application/scim+json) is kept as-is - any-sdk reads and writes
 //    SCIM JSON as JSON.
 //
+// 3. Threat indicator override body (2026-12 refresh). PUT
+//    /v1/threatIndicators/{id} declares its body as a free-form object
+//    (additionalProperties: true) and documents the two accepted keys only
+//    in the request body description and examples: `confidence` (integer
+//    0-100) and `validUntil` (future ISO-8601 date-time, or null for never
+//    expires); other keys are ignored. A free-form body gives
+//    threat_indicators.update no settable columns, so those two documented
+//    keys are declared as properties. Applied only while the vendor schema
+//    has no properties of its own; a missing operation fails the run.
+//
 // Usage: node provider-dev/scripts/pre_normalize.mjs [--dry-run]
 
 import fs from 'fs';
@@ -51,13 +61,25 @@ if (files.length === 0) {
 }
 const errors = [];
 const pending = [];
-const totals = { anchors: 0 };
+const totals = { anchors: 0, threatIndicatorBodyTyped: 0 };
 for (const f of files) {
   const fp = path.join(sourceDir, f);
   const doc = yaml.load(fs.readFileSync(fp, 'utf8'));
   const stats = { anchors: 0 };
   unwrapAnchors(doc, stats);
   totals.anchors += stats.anchors;
+  if (f === 'threat_intel.yaml') {
+    // 3. type the documented keys of the threat indicator override body
+    const schema = doc.paths?.['/v1/threatIndicators/{id}']?.put?.requestBody?.content?.['application/json']?.schema;
+    if (!schema) errors.push(`${f}: PUT /v1/threatIndicators/{id} application/json request body not found`);
+    else if (schema.type === 'object' && !schema.properties) {
+      schema.properties = {
+        confidence: { type: 'integer', minimum: 0, maximum: 100, description: 'Confidence override, an integer 0-100. Leave out to keep the current value.' },
+        validUntil: { type: 'string', format: 'date-time', nullable: true, description: 'Expiration override, a future ISO-8601 date-time, or null for never expires. Leave out to keep the current value.' }
+      };
+      totals.threatIndicatorBodyTyped++;
+    }
+  }
   for (const [p, item] of Object.entries(doc.paths || {})) {
     for (const verb of ['get', 'post', 'put', 'patch', 'delete']) {
       const op = item[verb];
@@ -75,4 +97,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 if (!dryRun) for (const { fp, doc } of pending) fs.writeFileSync(fp, yaml.dump(doc, { lineWidth: -1, noRefs: true }));
-console.log(`pre_normalize: unwrapped ${totals.anchors} Redoc anchor link(s) across ${files.length} service specs${dryRun ? ' (dry run)' : ''}`);
+console.log(`pre_normalize: unwrapped ${totals.anchors} Redoc anchor link(s) across ${files.length} service specs; typed ${totals.threatIndicatorBodyTyped} threat indicator override body${dryRun ? ' (dry run)' : ''}`);

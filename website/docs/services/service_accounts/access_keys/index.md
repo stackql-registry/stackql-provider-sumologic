@@ -307,7 +307,7 @@ scopes
 FROM sumologic.service_accounts.access_keys
 WHERE service_account_id = '{{ service_account_id }}' -- required
 AND access_id = '{{ access_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -331,7 +331,7 @@ modified_by,
 scopes
 FROM sumologic.service_accounts.access_keys
 WHERE service_account_id = '{{ service_account_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -476,7 +476,7 @@ scopes = '{{ scopes }}'
 WHERE 
 service_account_id = '{{ service_account_id }}' --required
 AND access_id = '{{ access_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND disabled = {{ disabled }} --required
 RETURNING
 id,
@@ -512,7 +512,7 @@ Deletes the access key with the given Id of a service account.
 DELETE FROM sumologic.service_accounts.access_keys
 WHERE service_account_id = '{{ service_account_id }}' --required
 AND access_id = '{{ access_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

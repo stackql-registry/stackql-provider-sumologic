@@ -123,7 +123,7 @@ Get total count of OT Collectors for a customer.
 SELECT
 total_count
 FROM sumologic.ot_collectors.total_count
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

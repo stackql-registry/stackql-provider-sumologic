@@ -23,10 +23,11 @@ A stackql binary is needed for the tests: `$STACKQL`, `./stackql`, or `stackql` 
 
 ## Architecture
 
-- `provider-dev/downloaded/sumologic-api.yaml` - the pinned vendor spec (443 operations, served unversioned at `https://api.sumologic.com/docs/sumologic-api.yaml`; hash in `provider-dev/config/spec_pin.json`)
+- `provider-dev/downloaded/sumologic-api.yaml` - the pinned vendor spec (467 operations, served unversioned at `https://api.sumologic.com/docs/sumologic-api.yaml`; hash in `provider-dev/config/spec_pin.json`)
 - `provider-dev/downloaded/sumologic-collector-management-api.yaml` - hand-authored OpenAPI for the Collector Management API (collectors, sources, upgrades - 18 operations, not in the vendor document). Edit this file to change the collectors service
 - `bin/split.mjs` - tag -> service split through `provider-dev/config/service_names.json` (tags sharing a name merge; an unmapped tag fails the run), sets service titles/descriptions, drops the vendor's per-deployment servers list, merges the collectors spec
-- `provider-dev/scripts/pre_normalize.mjs` - unwraps the spec's Redoc-relative anchor links (`[text](#operation/...)`) that would be broken anchors on the docs site
+- `provider-dev/scripts/lib/spec_fixes.mjs` - deterministic repairs applied in memory before validation (`record_spec_pin.mjs`) and before the split (`bin/split.mjs`); the download stays byte-identical to upstream and the counts go into the pin
+- `provider-dev/scripts/pre_normalize.mjs` - unwraps the spec's Redoc-relative anchor links (`[text](#operation/...)`) that would be broken anchors on the docs site, and types the documented keys of the free-form threat indicator override body
 - `provider-dev/scripts/map_operations.mjs` - generic CRUD heuristics plus the explicit `RULES` table (path regex per service). Mapping decisions are rules here, never CSV edits. FILL-ONLY by default: `provider-dev/config/all_services.csv` is the durable contract for resource and method names between releases
 - `provider-dev/scripts/post_process.mjs` - `request.nativeCasing: camel` on every method except body-less EXECs, object keys on POST-backed SELECTs, per-method pagination overrides (`nextToken`, `token`, body cursor)
 - `provider-dev/scripts/compare_predecessor.mjs` - disposition of every method of the previous release against this build, written into the README between the `BEGIN:BREAKING-CHANGES` markers

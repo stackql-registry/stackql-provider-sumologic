@@ -404,7 +404,7 @@ type,
 version
 FROM sumologic.parsers.parsers
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -430,7 +430,7 @@ type,
 version
 FROM sumologic.parsers.parsers
 WHERE path = '{{ path }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -539,7 +539,7 @@ version = {{ version }},
 type = '{{ type }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND description = '{{ description }}' --required
 AND name = '{{ name }}' --required
 AND version = '{{ version }}' --required
@@ -578,7 +578,7 @@ Delete a folder or parser.&lt;br /&gt;
 ```sql
 DELETE FROM sumologic.parsers.parsers
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -609,7 +609,7 @@ Bulk read folders and parsers by the given identifiers from the library.&lt;br /
 ```sql
 EXEC sumologic.parsers.parsers.read_by_ids 
 @ids='{{ ids }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -620,7 +620,7 @@ Bulk delete folders and parsers by the given identifiers from the library.&lt;br
 ```sql
 EXEC sumologic.parsers.parsers.delete_by_ids 
 @ids='{{ ids }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -631,7 +631,7 @@ Locking requires the `LockParsers` capability. When an object is locked, it can'
 ```sql
 EXEC sumologic.parsers.parsers.lock 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -642,7 +642,7 @@ Unlocking requires the `LockParsers` capability. It is only possible to unlock t
 ```sql
 EXEC sumologic.parsers.parsers.unlock 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -654,7 +654,7 @@ Move a folder or parser.&lt;br /&gt;
 EXEC sumologic.parsers.parsers.move 
 @id='{{ id }}' --required, 
 @parentId='{{ parentId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -665,7 +665,7 @@ Copy a folder or parser.&lt;br /&gt;
 ```sql
 EXEC sumologic.parsers.parsers.copy 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "parentId": "{{ parentId }}", 
@@ -682,7 +682,7 @@ Export a folder or parser.
 ```sql
 EXEC sumologic.parsers.parsers.export 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @preserveLock={{ preserveLock }}
 ;
 ```
@@ -694,7 +694,7 @@ Import a folder or parser&lt;br /&gt;
 ```sql
 EXEC sumologic.parsers.parsers.import 
 @parentId='{{ parentId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "name": "{{ name }}", 

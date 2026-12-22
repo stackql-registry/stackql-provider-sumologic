@@ -296,7 +296,7 @@ modified_by,
 regex_pattern
 FROM sumologic.data_masking_rules.data_masking_rules
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -317,7 +317,7 @@ modified_at,
 modified_by,
 regex_pattern
 FROM sumologic.data_masking_rules.data_masking_rules
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -426,7 +426,7 @@ mask_string = '{{ mask_string }}',
 enabled = {{ enabled }}
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND enabled = {{ enabled }} --required
 RETURNING
 id,
@@ -459,7 +459,7 @@ Delete a data masking rule with the given identifier.&lt;br /&gt;**Note:** Chang
 ```sql
 DELETE FROM sumologic.data_masking_rules.data_masking_rules
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -482,7 +482,7 @@ Evaluate a regex pattern against input text. This endpoint can be used to test r
 
 ```sql
 EXEC sumologic.data_masking_rules.data_masking_rules.evaluate 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "regexPattern": "{{ regexPattern }}", 

@@ -153,7 +153,7 @@ no_values_reason,
 type,
 value_listing
 FROM sumologic.tracing.trace_query_fields
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

@@ -135,7 +135,7 @@ path,
 path_items
 FROM sumologic.content.paths
 WHERE content_id = '{{ content_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

@@ -196,7 +196,7 @@ progress,
 status
 FROM sumologic.content_sync.sync_jobs
 WHERE job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -208,7 +208,7 @@ Get Content Sync Job Id of last triggered job.
 SELECT
 job_id
 FROM sumologic.content_sync.sync_jobs
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -297,7 +297,7 @@ Retry Content Sync Job by ID to re-execute job.
 ```sql
 EXEC sumologic.content_sync.sync_jobs.retry 
 @jobId='{{ jobId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @retryOptions='{{ retryOptions }}'
 ;
 ```
@@ -309,7 +309,7 @@ Cancel In Progress Sync Job by ID..
 ```sql
 EXEC sumologic.content_sync.sync_jobs.cancel 
 @jobId='{{ jobId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

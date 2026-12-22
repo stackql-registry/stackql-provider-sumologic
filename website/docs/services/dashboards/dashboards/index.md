@@ -393,7 +393,7 @@ topology_label_map,
 variables
 FROM sumologic.dashboards.dashboards
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -423,7 +423,7 @@ title,
 topology_label_map,
 variables
 FROM sumologic.dashboards.dashboards
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 AND mode = '{{ mode }}'
@@ -637,7 +637,7 @@ highlight_violations = {{ highlight_violations }},
 organizations = '{{ organizations }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND time_range = '{{ time_range }}' --required
 AND title = '{{ title }}' --required
 RETURNING
@@ -680,7 +680,7 @@ Delete a dashboard by the given identifier.
 ```sql
 DELETE FROM sumologic.dashboards.dashboards
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

@@ -105,7 +105,7 @@ enabled = {{ enabled }},
 description = '{{ description }}'
 WHERE 
 data_source_name = '{{ data_source_name }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set;
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT);
 ```
 </TabItem>
 </Tabs>

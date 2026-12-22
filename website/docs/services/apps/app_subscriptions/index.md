@@ -143,7 +143,7 @@ SELECT
 status
 FROM sumologic.apps.app_subscriptions
 WHERE uuid = '{{ uuid }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -165,7 +165,7 @@ Unsubscribe from an app. This will remove the user's subscription to notificatio
 ```sql
 DELETE FROM sumologic.apps.app_subscriptions
 WHERE uuid = '{{ uuid }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -189,7 +189,7 @@ Subscribe to an app upgrade notification. This will allow the user to receive no
 ```sql
 EXEC sumologic.apps.app_subscriptions.subscribe 
 @uuid='{{ uuid }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

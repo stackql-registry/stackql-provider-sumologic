@@ -80,7 +80,7 @@ The requested budget.
 <tr>
     <td><CopyableCode code="budget_type" /></td>
     <td><code>string</code></td>
-    <td>Type of the budget. (pattern: &lt;code&gt;^(ScanBudget)$&lt;/code&gt;, example: ScanBudget) (wire: budgetType)</td>
+    <td>Type of the budget. (pattern: &lt;code&gt;^(ScanBudget|AiBudget)$&lt;/code&gt;, example: ScanBudget) (wire: budgetType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="caller_modules" /></td>
@@ -201,7 +201,7 @@ Budgets assigned to the org.
 <tr>
     <td><CopyableCode code="budget_type" /></td>
     <td><code>string</code></td>
-    <td>Type of the budget. (pattern: &lt;code&gt;^(ScanBudget)$&lt;/code&gt;, example: ScanBudget) (wire: budgetType)</td>
+    <td>Type of the budget. (pattern: &lt;code&gt;^(ScanBudget|AiBudget)$&lt;/code&gt;, example: ScanBudget) (wire: budgetType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="caller_modules" /></td>
@@ -410,7 +410,7 @@ unit,
 window
 FROM sumologic.budgets.budgets
 WHERE budget_id = '{{ budget_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -442,7 +442,7 @@ status,
 unit,
 window
 FROM sumologic.budgets.budgets
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -610,7 +610,7 @@ caller_modules = '{{ caller_modules }}',
 status = '{{ status }}'
 WHERE 
 budget_id = '{{ budget_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND action = '{{ action }}' --required
 AND applicable_on = '{{ applicable_on }}' --required
 AND budget_type = '{{ budget_type }}' --required
@@ -662,7 +662,7 @@ Delete budget
 ```sql
 DELETE FROM sumologic.budgets.budgets
 WHERE budget_id = '{{ budget_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

@@ -111,7 +111,7 @@ Locking requires the `LockParsers` capability. When an object is locked, it can'
 ```sql
 EXEC sumologic.parsers.system_parsers.lock 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -122,7 +122,7 @@ Unlocking requires the `LockParsers` capability. It is only possible to unlock t
 ```sql
 EXEC sumologic.parsers.system_parsers.unlock 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

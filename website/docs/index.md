@@ -24,8 +24,8 @@ Query, provision and operate the Sumo Logic platform using SQL - collectors and 
 
 :::info[Provider Summary] 
 
-total services: __50__  
-total resources: __213__  
+total services: __51__  
+total resources: __218__  
 source project: __[stackql-provider-sumologic](https://github.com/stackql-registry/stackql-provider-sumologic)__  
 
 :::
@@ -301,6 +301,7 @@ WHERE content_id = '0000000000A1B2C5' AND job_id = '5B4C3D2E1F0A9B8C';
 <a href="/services/data_archiving/">data_archiving</a><br />
 <a href="/services/data_deletion_rules/">data_deletion_rules</a><br />
 <a href="/services/data_masking_rules/">data_masking_rules</a><br />
+<a href="/services/data_pipelines/">data_pipelines</a><br />
 <a href="/services/dynamic_parsing_rules/">dynamic_parsing_rules</a><br />
 <a href="/services/event_extraction_rules/">event_extraction_rules</a><br />
 <a href="/services/extraction_rules/">extraction_rules</a><br />

@@ -97,7 +97,7 @@ Execute multiple metrics queries. Limits of this API are described in [Metrics Q
 
 ```sql
 EXEC sumologic.metrics_queries.metrics_queries.run 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "queries": "{{ queries }}", 

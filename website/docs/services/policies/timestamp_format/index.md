@@ -130,7 +130,7 @@ Get the Alert Timestamp Format policy. This policy controls the date/time format
 SELECT
 timestamp_format
 FROM sumologic.policies.timestamp_format
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -154,7 +154,7 @@ UPDATE sumologic.policies.timestamp_format
 SET 
 timestamp_format = '{{ timestamp_format }}'
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND timestamp_format = '{{ timestamp_format }}' --required
 RETURNING
 timestamp_format;

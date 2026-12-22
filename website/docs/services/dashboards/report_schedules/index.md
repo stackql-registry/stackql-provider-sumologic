@@ -316,7 +316,7 @@ time_zone,
 variable_values
 FROM sumologic.dashboards.report_schedules
 WHERE schedule_id = '{{ schedule_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -339,7 +339,7 @@ time_range,
 time_zone,
 variable_values
 FROM sumologic.dashboards.report_schedules
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND dashboard_id = '{{ dashboard_id }}'
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
@@ -511,7 +511,7 @@ theme = '{{ theme }}',
 export_width = {{ export_width }}
 WHERE 
 schedule_id = '{{ schedule_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND dashboard_id = '{{ dashboard_id }}' --required
 AND email_notification = '{{ email_notification }}' --required
 AND report_format = '{{ report_format }}' --required
@@ -550,7 +550,7 @@ Delete the schedule of a scheduled dashboard report by the given identifier. The
 ```sql
 DELETE FROM sumologic.dashboards.report_schedules
 WHERE schedule_id = '{{ schedule_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

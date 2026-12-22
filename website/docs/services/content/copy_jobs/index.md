@@ -169,7 +169,7 @@ status_message
 FROM sumologic.content.copy_jobs
 WHERE id = '{{ id }}' -- required
 AND job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND is_admin_mode = '{{ is_admin_mode }}'
 ;
 ```
@@ -195,7 +195,7 @@ Start an asynchronous content copy job with the given identifier to the destinat
 EXEC sumologic.content.copy_jobs.start 
 @id='{{ id }}' --required, 
 @destinationFolder='{{ destinationFolder }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}'
 ;
 ```

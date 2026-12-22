@@ -220,7 +220,7 @@ data_type,
 state
 FROM sumologic.fields.fields
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -235,7 +235,7 @@ field_name,
 data_type,
 state
 FROM sumologic.fields.fields
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -304,7 +304,7 @@ Deleting a field does not delete historical data assigned with that field. If yo
 ```sql
 DELETE FROM sumologic.fields.fields
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -329,7 +329,7 @@ Fields have to be enabled to be assigned to your data. This operation ensures th
 ```sql
 EXEC sumologic.fields.fields.enable 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -340,7 +340,7 @@ After disabling a field Sumo Logic will start dropping its incoming values at in
 ```sql
 EXEC sumologic.fields.fields.disable 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

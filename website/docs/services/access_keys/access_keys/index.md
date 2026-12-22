@@ -232,7 +232,7 @@ modified_at,
 modified_by,
 scopes
 FROM sumologic.access_keys.access_keys
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -373,7 +373,7 @@ cors_headers = '{{ cors_headers }}',
 scopes = '{{ scopes }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND disabled = {{ disabled }} --required
 RETURNING
 id,
@@ -408,7 +408,7 @@ Deletes the access key with the given accessId.
 ```sql
 DELETE FROM sumologic.access_keys.access_keys
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -432,7 +432,7 @@ Generates a new secret for the access key that is passed in the call, keeping th
 ```sql
 EXEC sumologic.access_keys.access_keys.rotate_secret 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

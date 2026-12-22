@@ -496,7 +496,7 @@ time_zone,
 version
 FROM sumologic.ot_collectors.ot_collectors
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -526,7 +526,7 @@ tags,
 time_zone,
 version
 FROM sumologic.ot_collectors.ot_collectors
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -557,7 +557,7 @@ time_zone,
 version
 FROM sumologic.ot_collectors.ot_collectors
 WHERE names = '{{ names }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -579,7 +579,7 @@ Delete an OT Collector with the given identifier.
 ```sql
 DELETE FROM sumologic.ot_collectors.ot_collectors
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -602,7 +602,7 @@ Delete all offline OT Collectors for a given customer.
 
 ```sql
 EXEC sumologic.ot_collectors.ot_collectors.delete_offline 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

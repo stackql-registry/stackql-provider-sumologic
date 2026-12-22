@@ -446,7 +446,7 @@ total_bytes,
 total_message_count
 FROM sumologic.scheduled_views.scheduled_views
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -480,7 +480,7 @@ time_zone,
 total_bytes,
 total_message_count
 FROM sumologic.scheduled_views.scheduled_views
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -626,7 +626,7 @@ time_zone = '{{ time_zone }}',
 description = '{{ description }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 RETURNING
 id,
 data_forwarding_id,
@@ -675,7 +675,7 @@ Disable a scheduled view with the given identifier.
 ```sql
 EXEC sumologic.scheduled_views.scheduled_views.disable 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -686,7 +686,7 @@ Pause a scheduled view with the given identifier.
 ```sql
 EXEC sumologic.scheduled_views.scheduled_views.pause 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -697,7 +697,7 @@ Start a scheduled view with the given identifier.
 ```sql
 EXEC sumologic.scheduled_views.scheduled_views.start 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

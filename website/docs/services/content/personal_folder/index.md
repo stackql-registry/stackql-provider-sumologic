@@ -189,7 +189,7 @@ modified_at,
 modified_by,
 permissions
 FROM sumologic.content.personal_folder
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

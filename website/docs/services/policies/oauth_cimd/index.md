@@ -130,7 +130,7 @@ If disabled then authentication with Client ID Metadata Documents (CIMD) is disa
 SELECT
 o_auth_cimd_policy
 FROM sumologic.policies.oauth_cimd
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -154,7 +154,7 @@ UPDATE sumologic.policies.oauth_cimd
 SET 
 o_auth_cimd_policy = '{{ o_auth_cimd_policy }}'
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND o_auth_cimd_policy = '{{ o_auth_cimd_policy }}' --required
 RETURNING
 o_auth_cimd_policy;

@@ -153,7 +153,7 @@ status,
 status_message
 FROM sumologic.content.admin_recommended_folder_jobs
 WHERE job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -176,7 +176,7 @@ Schedule an asynchronous job to get the top-level Admin Recommended content item
 
 ```sql
 EXEC sumologic.content.admin_recommended_folder_jobs.start 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}'
 ;
 ```
