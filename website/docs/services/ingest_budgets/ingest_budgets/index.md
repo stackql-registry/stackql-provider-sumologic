@@ -270,8 +270,8 @@ The following methods are available for this resource:
     <td>Create a new ingest budget.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-capacity_bytes"><code>capacity_bytes</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-scope"><code>scope</code></a></td>
     <td></td>
     <td>Update an existing ingest budget. All properties specified in the request are required.</td>
@@ -503,20 +503,20 @@ usage_status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing ingest budget. All properties specified in the request are required.
 
 ```sql
-UPDATE sumologic.ingest_budgets.ingest_budgets
+REPLACE sumologic.ingest_budgets.ingest_budgets
 SET 
 name = '{{ name }}',
 scope = '{{ scope }}',

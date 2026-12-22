@@ -300,8 +300,8 @@ The following methods are available for this resource:
     <td>Creates a new dashboard.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-time_range"><code>time_range</code></a>, <a href="#parameter-title"><code>title</code></a></td>
     <td></td>
     <td>Update a dashboard by the given identifier.</td>
@@ -605,20 +605,20 @@ variables
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a dashboard by the given identifier.
 
 ```sql
-UPDATE sumologic.dashboards.dashboards
+REPLACE sumologic.dashboards.dashboards
 SET 
 title = '{{ title }}',
 description = '{{ description }}',

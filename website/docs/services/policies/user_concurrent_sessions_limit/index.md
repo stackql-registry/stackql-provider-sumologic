@@ -89,8 +89,8 @@ The following methods are available for this resource:
     <td>Get the User Concurrent Sessions Limit policy. When enabled, the number of concurrent sessions a user may have is limited to the value entered. If a user exceeds the allowed number of sessions, the user's oldest session will be logged out to accommodate the new one. Disabling this policy means a user may have an unlimited number of concurrent sessions. &#91;Learn More&#93;(https:​//help.sumologic.com/Manage/Security/Set_a_Limit_for_User_Concurrent_Sessions)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-enabled"><code>enabled</code></a></td>
     <td></td>
     <td>Set the User Concurrent Sessions Limit policy. When enabled, the number of concurrent sessions a user may have is limited to the value entered. If a user exceeds the allowed number of sessions, the user's oldest session will be logged out to accommodate the new one. Disabling this policy means a user may have an unlimited number of concurrent sessions. &#91;Learn More&#93;(https:​//help.sumologic.com/Manage/Security/Set_a_Limit_for_User_Concurrent_Sessions)</td>
@@ -143,20 +143,20 @@ WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENV
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Set the User Concurrent Sessions Limit policy. When enabled, the number of concurrent sessions a user may have is limited to the value entered. If a user exceeds the allowed number of sessions, the user's oldest session will be logged out to accommodate the new one. Disabling this policy means a user may have an unlimited number of concurrent sessions. [Learn More](https://help.sumologic.com/Manage/Security/Set_a_Limit_for_User_Concurrent_Sessions)
 
 ```sql
-UPDATE sumologic.policies.user_concurrent_sessions_limit
+REPLACE sumologic.policies.user_concurrent_sessions_limit
 SET 
 enabled = {{ enabled }},
 max_concurrent_sessions = {{ max_concurrent_sessions }}

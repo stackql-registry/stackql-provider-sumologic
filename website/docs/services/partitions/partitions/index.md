@@ -280,8 +280,8 @@ The following methods are available for this resource:
     <td>Create a new partition.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update an existing partition in the organization.</td>
@@ -512,20 +512,20 @@ total_bytes
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing partition in the organization.
 
 ```sql
-UPDATE sumologic.partitions.partitions
+REPLACE sumologic.partitions.partitions
 SET 
 retention_period = {{ retention_period }},
 reduce_retention_period_immediately = {{ reduce_retention_period_immediately }},

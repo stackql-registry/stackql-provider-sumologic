@@ -189,12 +189,12 @@ try {
   check('user exists in mock state', !!newUser);
   if (newUser) {
     mark = log.length;
-    // booleans are passed as quoted values: stackql's UPDATE parser rejects a
-    // bare true/false on the right-hand side of SET
-    r = await runSql(`UPDATE sumologic.users.users SET first_name = 'Stack', last_name = 'QL-renamed', is_active = 'false', role_ids = '["${ADMIN_ROLE_ID}"]' WHERE id = '${newUser.id}'`);
-    check('user UPDATE (PUT)', !r.err, r.err);
+    // booleans are passed as quoted values: stackql's UPDATE / REPLACE parser
+    // rejects a bare true/false on the right-hand side of SET
+    r = await runSql(`REPLACE sumologic.users.users SET first_name = 'Stack', last_name = 'QL-renamed', is_active = 'false', role_ids = '["${ADMIN_ROLE_ID}"]' WHERE id = '${newUser.id}'`);
+    check('user REPLACE (PUT)', !r.err, r.err);
     const userPut = calls(mark, 'PUT', `/v1/users/${newUser.id}`);
-    check('user UPDATE wire body {firstName, lastName, isActive, roleIds}', userPut.length === 1 && userPut[0].body?.lastName === 'QL-renamed' && String(userPut[0].body?.isActive) === 'false' && Array.isArray(userPut[0].body?.roleIds), JSON.stringify(userPut.map((c) => c.body)));
+    check('user REPLACE wire body {firstName, lastName, isActive, roleIds}', userPut.length === 1 && userPut[0].body?.lastName === 'QL-renamed' && String(userPut[0].body?.isActive) === 'false' && Array.isArray(userPut[0].body?.roleIds), JSON.stringify(userPut.map((c) => c.body)));
     r = await runSql(`SELECT last_name, is_active FROM sumologic.users.users WHERE id = '${newUser.id}'`);
     check('user reflects UPDATE', r.rows && r.rows[0]?.last_name === 'QL-renamed' && (r.rows[0]?.is_active === false || r.rows[0]?.is_active === 0 || r.rows[0]?.is_active === 'false'), r.err || JSON.stringify(r.rows));
     mark = log.length;

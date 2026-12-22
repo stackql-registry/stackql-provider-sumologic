@@ -119,8 +119,8 @@ The following methods are available for this resource:
     <td>Get a list of opt-in/out features for the organization.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-feature_settings"><code>feature_settings</code></a></td>
     <td></td>
     <td>Update feature settings for the organization.</td>
@@ -179,20 +179,20 @@ WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENV
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update feature settings for the organization.
 
 ```sql
-UPDATE sumologic.feature_settings.feature_settings
+REPLACE sumologic.feature_settings.feature_settings
 SET 
 feature_settings = '{{ feature_settings }}'
 WHERE 

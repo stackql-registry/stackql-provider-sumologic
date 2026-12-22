@@ -214,8 +214,8 @@ The following methods are available for this resource:
     <td>Create a new SAML configuration in the organization.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-configuration_name"><code>configuration_name</code></a>, <a href="#parameter-issuer"><code>issuer</code></a>, <a href="#parameter-x_509cert_1"><code>x_509cert_1</code></a></td>
     <td></td>
     <td>Update an existing SAML configuration in the organization.</td>
@@ -484,20 +484,20 @@ x_509cert_3
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing SAML configuration in the organization.
 
 ```sql
-UPDATE sumologic.saml.identity_providers
+REPLACE sumologic.saml.identity_providers
 SET 
 sp_initiated_login_path = '{{ sp_initiated_login_path }}',
 configuration_name = '{{ configuration_name }}',

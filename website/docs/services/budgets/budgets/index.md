@@ -320,8 +320,8 @@ The following methods are available for this resource:
     <td>Create a budget definition</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-budget_id"><code>budget_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-applicable_on"><code>applicable_on</code></a>, <a href="#parameter-budget_type"><code>budget_type</code></a>, <a href="#parameter-capacity"><code>capacity</code></a>, <a href="#parameter-group_by"><code>group_by</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-scope"><code>scope</code></a>, <a href="#parameter-unit"><code>unit</code></a>, <a href="#parameter-window"><code>window</code></a></td>
     <td></td>
     <td>Update budget</td>
@@ -582,20 +582,20 @@ window
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update budget
 
 ```sql
-UPDATE sumologic.budgets.budgets
+REPLACE sumologic.budgets.budgets
 SET 
 name = '{{ name }}',
 capacity = {{ capacity }},

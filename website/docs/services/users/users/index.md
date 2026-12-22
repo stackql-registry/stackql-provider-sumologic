@@ -240,8 +240,8 @@ The following methods are available for this resource:
     <td>Create a new user in the organization.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-first_name"><code>first_name</code></a>, <a href="#parameter-last_name"><code>last_name</code></a></td>
     <td></td>
     <td>Update an existing user in the organization.</td>
@@ -493,20 +493,20 @@ role_ids
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing user in the organization.
 
 ```sql
-UPDATE sumologic.users.users
+REPLACE sumologic.users.users
 SET 
 first_name = '{{ first_name }}',
 last_name = '{{ last_name }}',

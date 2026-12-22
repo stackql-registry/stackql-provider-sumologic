@@ -263,8 +263,8 @@ The following methods are available for this resource:
     <td>Paginated listing of threat indicators (IOCs) ingested from custom, tenant-configured sources. Supports free-text search on indicatorValue, filtering by type/source/confidence, and sorting.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Overrides the confidence and/or the expiration of the indicator with the provided id (Requires ManageThreatIntelDataStore otherwise 403). Applied asynchronously, so two updates sent before the first has been applied can revert each other.</td>
@@ -427,20 +427,20 @@ AND size = '{{ size }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Overrides the confidence and/or the expiration of the indicator with the provided id (Requires ManageThreatIntelDataStore otherwise 403). Applied asynchronously, so two updates sent before the first has been applied can revert each other.
 
 ```sql
-UPDATE sumologic.threat_intel.threat_indicators
+REPLACE sumologic.threat_intel.threat_indicators
 SET 
 confidence = {{ confidence }},
 valid_until = '{{ valid_until }}'

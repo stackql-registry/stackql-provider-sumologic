@@ -151,8 +151,8 @@ The following methods are available for this resource:
     <td>Saves a metrics search in the content library. Metrics search consists of one or more queries, a time range, a quantization period and a set of chart properties like line width.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-metrics_queries"><code>metrics_queries</code></a>, <a href="#parameter-time_range"><code>time_range</code></a>, <a href="#parameter-title"><code>title</code></a></td>
     <td></td>
     <td>Updates a metrics search with the specified identifier. Partial updates are not supported, you must provide values for all fields.</td>
@@ -330,20 +330,20 @@ title
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates a metrics search with the specified identifier. Partial updates are not supported, you must provide values for all fields.
 
 ```sql
-UPDATE sumologic.metrics_searches.metrics_searches
+REPLACE sumologic.metrics_searches.metrics_searches
 SET 
 title = '{{ title }}',
 description = '{{ description }}',

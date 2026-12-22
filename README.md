@@ -208,15 +208,17 @@ make mappings-check     # report committed rows that differ from today's rules, 
 | GET `/{id}` (`$.collector` / `$.source` where the Collector API wraps the object) | `SELECT` | `<resource>.get` |
 | GET singleton (account status, policies, quotas, personal folder) | `SELECT` | `<resource>.get` |
 | POST with a body | `INSERT` | `<resource>.create` |
-| PUT `/{id}` or singleton (Sumo Logic updates replace the object) | `UPDATE` | `<resource>.update` |
-| PATCH, with the sibling PUT (SCIM) | `UPDATE` / `REPLACE` | `users.update` / `users.replace` |
+| PUT `/{id}` or singleton (Sumo Logic updates replace the object) | `REPLACE` | `<resource>.replace` |
+| PATCH (SCIM users, beside its PUT) | `UPDATE` | `users.update` |
 | DELETE | `DELETE` | `<resource>.delete` |
 | lifecycle / action (`unlock`, `pause`, `decommission`, `copy`, `move`, `import`, `export`, `rotate`, `assign_user` ...) | `EXEC` | on the parent resource |
 | async job start / status / result | `EXEC` / `SELECT` | `<x>_jobs.start`, `<x>_jobs.get`, `<x>_results.get` |
 | POST without a body | `EXEC` | (an INSERT must carry a request schema) |
 | deprecated v1 source templates, multipart lookup upload, PDF report result | skipped | reason-coded in the CSV |
 
-Mapping results for the pinned spec: 485 operations -> 205 `SELECT`, 51 `INSERT`, 55 `UPDATE`, 1 `REPLACE`, 51 `DELETE`, 112 `EXEC`, 10 skipped; 167 resources across 51 services. Where the vendor keeps a v1 and a v2 surface for the same entity both are mapped and v2 carries a `_v2` suffix (`roles_v2`, `apps_v2`, `metrics_searches_v2`), matching the Terraform resource names.
+PUT follows the fleet mapping rule (2026-12-22): a property-modifying PUT is `REPLACE`, never `UPDATE`; PATCH is `UPDATE`; lifecycle and action operations stay `EXEC` whatever their HTTP method. Breaking on 2026-12-22: the 53 PUT methods that were `<resource>.update` [UPDATE] are now `<resource>.replace` [REPLACE], so statements that used `UPDATE` on them must use `REPLACE`.
+
+Mapping results for the pinned spec: 485 operations -> 205 `SELECT`, 51 `INSERT`, 2 `UPDATE`, 54 `REPLACE`, 51 `DELETE`, 112 `EXEC`, 10 skipped; 167 resources across 51 services. Where the vendor keeps a v1 and a v2 surface for the same entity both are mapped and v2 carries a `_v2` suffix (`roles_v2`, `apps_v2`, `metrics_searches_v2`), matching the Terraform resource names.
 
 ## 5. Generate the provider
 

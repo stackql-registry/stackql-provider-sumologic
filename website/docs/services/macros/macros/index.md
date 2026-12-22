@@ -210,8 +210,8 @@ The following methods are available for this resource:
     <td>Creates a new macro.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-definition"><code>definition</code></a></td>
     <td></td>
     <td>Edits an existing macro by id. Macro name is immutable.</td>
@@ -413,20 +413,20 @@ enabled
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Edits an existing macro by id. Macro name is immutable.
 
 ```sql
-UPDATE sumologic.macros.macros
+REPLACE sumologic.macros.macros
 SET 
 description = '{{ description }}',
 definition = '{{ definition }}',
