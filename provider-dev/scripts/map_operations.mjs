@@ -25,9 +25,10 @@
 //                                    Collector API wraps the object)
 //   GET singleton                 -> SELECT <resource>.get
 //   POST collection (with body)   -> INSERT <resource>.create
-//   PUT /{id}, PUT singleton      -> UPDATE <resource>.update (Sumo Logic PUTs replace the
-//                                    object: all required fields must be supplied)
-//   PATCH                         -> UPDATE, PUT alongside a PATCH -> REPLACE (SCIM)
+//   PUT /{id}, PUT singleton      -> REPLACE <resource>.replace (Sumo Logic PUTs replace the
+//                                    object: all required fields must be supplied; fleet
+//                                    rule 2026-12-22: a property-modifying PUT is REPLACE)
+//   PATCH                         -> UPDATE <resource>.update
 //   DELETE                        -> DELETE <resource>.delete
 //   lifecycle / action operations -> EXEC on the parent resource (users.unlock,
 //                                    partitions.decommission, scheduled_views.pause ...)
@@ -80,7 +81,7 @@ const RULES = [
   { service: 'account', verb: 'post', re: /^\/account\/subdomain\/recover$/, resource: 'subdomain', method: 'recover', sqlVerb: 'exec' },
   // granular usage (GUV) attribution config - granularUsage tag, 2026-12 refresh
   { service: 'account', verb: 'get', re: /^\/account\/usages\/granular\/config$/, resource: 'granular_usage_config', method: 'get', sqlVerb: 'select' },
-  { service: 'account', verb: 'put', re: /^\/account\/usages\/granular\/config$/, resource: 'granular_usage_config', method: 'update', sqlVerb: 'update' },
+  { service: 'account', verb: 'put', re: /^\/account\/usages\/granular\/config$/, resource: 'granular_usage_config', method: 'replace', sqlVerb: 'replace' },
   { service: 'account', verb: 'post', re: /^\/account\/usages\/granular\/provision$/, resource: 'granular_usage_config', method: 'provision_dashboard', sqlVerb: 'exec' },
   { service: 'account', re: /^\/account\/subdomain$/, resource: 'subdomain' },
   { service: 'account', verb: 'post', re: /^\/account\/usage\/report$/, resource: 'usage_reports', method: 'create', sqlVerb: 'insert' },
@@ -199,7 +200,7 @@ const RULES = [
   { service: 'fields', re: /^\/fields(\/\{\})?$/, resource: 'fields' },
   // ---- feature_settings (singleton list + update)
   { service: 'feature_settings', verb: 'get', re: /^\/featureSettings$/, resource: 'feature_settings', method: 'list', sqlVerb: 'select', objectKey: '$.featureSettings' },
-  { service: 'feature_settings', verb: 'put', re: /^\/featureSettings$/, resource: 'feature_settings', method: 'update', sqlVerb: 'update' },
+  { service: 'feature_settings', verb: 'put', re: /^\/featureSettings$/, resource: 'feature_settings', method: 'replace', sqlVerb: 'replace' },
   // ---- health_events
   { service: 'health_events', verb: 'post', re: /^\/healthEvents\/resources$/, resource: 'health_events', method: 'list_for_resources', sqlVerb: 'exec' },
   // ---- ingest_budgets
@@ -326,7 +327,7 @@ const RULES = [
   { service: 'source_templates', verb: 'post', re: /^\/sourceTemplates\/\{\}$/, resource: 'source_templates', method: 'update', sqlVerb: 'update' },
   { service: 'source_templates', re: /^\/sourceTemplates(\/\{\})?$/, resource: 'source_templates' },
   // ---- threat_intel
-  { service: 'threat_intel', re: /^\/threatIntel\/datastore\/dataSource\/\{\}$/, resource: 'data_sources', method: 'update', sqlVerb: 'update' },
+  { service: 'threat_intel', verb: 'put', re: /^\/threatIntel\/datastore\/dataSource\/\{\}$/, resource: 'data_sources', method: 'replace', sqlVerb: 'replace' },
   { service: 'threat_intel', re: /^\/threatIntel\/datastore\/db$/, resource: 'datastore', singleton: true },
   // the threat indicator catalog (threatIndicatorQuery tag, 2026-12 refresh;
   // the retentionPeriod GET/POST were retired upstream in the same refresh).
@@ -406,6 +407,8 @@ function genericVerb(entry, rule) {
     return { method: 'create', sqlVerb: 'insert', objectKey: '' };
   }
   if (verb === 'put' || verb === 'patch') {
+    // fleet rule (2026-12-22): a property-modifying PUT is REPLACE, a PATCH is UPDATE
+    if ((lastIsParam || singleton) && verb === 'put') return { method: 'replace', sqlVerb: 'replace', objectKey: '' };
     if (lastIsParam || singleton) return { method: 'update', sqlVerb: 'update', objectKey: '' };
     return { error: `${verb.toUpperCase()} on a collection path has no generic mapping (needs an explicit rule)` };
   }

@@ -270,8 +270,8 @@ The following methods are available for this resource:
     <td>Create a new Amazon S3 data forwarding destination.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-authentication_mode"><code>authentication_mode</code></a></td>
     <td></td>
     <td>Update an S3 data forwarding destination by the given identifier.</td>
@@ -504,20 +504,20 @@ secret_access_key
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an S3 data forwarding destination by the given identifier.
 
 ```sql
-UPDATE sumologic.logs_data_forwarding.destinations
+REPLACE sumologic.logs_data_forwarding.destinations
 SET 
 destination_name = '{{ destination_name }}',
 description = '{{ description }}',

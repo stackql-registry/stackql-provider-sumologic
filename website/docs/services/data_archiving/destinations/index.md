@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Create a new data archiving destination.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-destination_config"><code>destination_config</code></a>, <a href="#parameter-destination_name"><code>destination_name</code></a></td>
     <td></td>
     <td>Update a data archiving destination by the given identifier.</td>
@@ -338,20 +338,20 @@ modified_by
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a data archiving destination by the given identifier.
 
 ```sql
-UPDATE sumologic.data_archiving.destinations
+REPLACE sumologic.data_archiving.destinations
 SET 
 destination_name = '{{ destination_name }}',
 destination_config = '{{ destination_config }}'

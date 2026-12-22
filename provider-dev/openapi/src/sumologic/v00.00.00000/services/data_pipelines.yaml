@@ -1764,7 +1764,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1850,11 +1850,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/pipelines/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/pipelines/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/pipelines/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/pipelines/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/pipelines/methods/replace'
     pipeline_metrics:
       id: sumologic.data_pipelines.pipeline_metrics
       name: pipeline_metrics

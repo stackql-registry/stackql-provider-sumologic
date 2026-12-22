@@ -144,8 +144,8 @@ The following methods are available for this resource:
     <td>Returns the current GUV configuration for the customer including configured tags, dashboard ID, lookup mapping info, and breakdown options.<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update the custom tags for GUV attribution. Writes to DynamoDB config store and propagates to forge via dynamic properties. Re-provisions the dashboard.<br /></td>
@@ -216,20 +216,20 @@ WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENV
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the custom tags for GUV attribution. Writes to DynamoDB config store and propagates to forge via dynamic properties. Re-provisions the dashboard.<br />
 
 ```sql
-UPDATE sumologic.account.granular_usage_config
+REPLACE sumologic.account.granular_usage_config
 SET 
 enabled = {{ enabled }},
 custom_tags = '{{ custom_tags }}'

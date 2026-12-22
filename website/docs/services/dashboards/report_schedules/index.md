@@ -230,8 +230,8 @@ The following methods are available for this resource:
     <td>Schedule dashboard report to send at a specific date and time. The report should be sent as attachment or downloadable URL in one of the following notification types: 'Email', 'AWSLambda', 'AzureFunctions', 'Datadog', 'HipChat', 'Jira', 'NewRelic', 'Opsgenie', 'PagerDuty', 'Slack', 'MicrosoftTeams', 'ServiceNow', 'SumoCloudSOAR' and 'Webhook'.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-schedule_id"><code>schedule_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-dashboard_id"><code>dashboard_id</code></a>, <a href="#parameter-email_notification"><code>email_notification</code></a>, <a href="#parameter-report_format"><code>report_format</code></a>, <a href="#parameter-schedule_type"><code>schedule_type</code></a>, <a href="#parameter-time_zone"><code>time_zone</code></a></td>
     <td></td>
     <td>Update the schedule of a scheduled dashboard report by the given identifier.</td>
@@ -483,20 +483,20 @@ variable_values
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the schedule of a scheduled dashboard report by the given identifier.
 
 ```sql
-UPDATE sumologic.dashboards.report_schedules
+REPLACE sumologic.dashboards.report_schedules
 SET 
 dashboard_id = '{{ dashboard_id }}',
 time_range = '{{ time_range }}',

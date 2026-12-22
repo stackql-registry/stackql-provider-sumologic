@@ -270,8 +270,8 @@ The following methods are available for this resource:
     <td>Save the log search in the content library.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-query_string"><code>query_string</code></a>, <a href="#parameter-time_range"><code>time_range</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Update the saved log search with the specified identifier. Partial update is not supported, you must provide values for all fields.</td>
@@ -548,20 +548,20 @@ time_range
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the saved log search with the specified identifier. Partial update is not supported, you must provide values for all fields.
 
 ```sql
-UPDATE sumologic.log_searches.log_searches
+REPLACE sumologic.log_searches.log_searches
 SET 
 query_string = '{{ query_string }}',
 time_range = '{{ time_range }}',

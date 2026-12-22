@@ -210,8 +210,8 @@ The following methods are available for this resource:
     <td>Create a new data masking rule. The rule will be applied to search results at query time, replacing matches of the regex pattern with the specified mask string.<br />**Note:** Changes to data masking rules may take up to 30 seconds to take effect.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-enabled"><code>enabled</code></a></td>
     <td></td>
     <td>Update an existing data masking rule. Only the fields provided in the request are updated; omitted fields retain their current values. The rule name is immutable and cannot be changed after creation.<br />**Note:** Changes to data masking rules may take up to 30 seconds to take effect.</td>
@@ -405,20 +405,20 @@ regex_pattern
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing data masking rule. Only the fields provided in the request are updated; omitted fields retain their current values. The rule name is immutable and cannot be changed after creation.<br />**Note:** Changes to data masking rules may take up to 30 seconds to take effect.
 
 ```sql
-UPDATE sumologic.data_masking_rules.data_masking_rules
+REPLACE sumologic.data_masking_rules.data_masking_rules
 SET 
 description = '{{ description }}',
 regex_pattern = '{{ regex_pattern }}',

@@ -230,8 +230,8 @@ The following methods are available for this resource:
     <td>Create a new role in the organization.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-capabilities"><code>capabilities</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-filter_predicate"><code>filter_predicate</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-users"><code>users</code></a></td>
     <td></td>
     <td>Update an existing role in the organization.</td>
@@ -650,20 +650,20 @@ users
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing role in the organization.
 
 ```sql
-UPDATE sumologic.roles.roles
+REPLACE sumologic.roles.roles
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

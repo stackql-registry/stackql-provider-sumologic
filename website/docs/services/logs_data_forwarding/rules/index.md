@@ -230,8 +230,8 @@ The following methods are available for this resource:
     <td>Create a data forwarding rule to send data from a Partition or Scheduled View to an S3 bucket.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-index_id"><code>index_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update an S3 data forwarding rule by its Partition or Scheduled View identifier.</td>
@@ -427,20 +427,20 @@ payload_schema
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an S3 data forwarding rule by its Partition or Scheduled View identifier.
 
 ```sql
-UPDATE sumologic.logs_data_forwarding.rules
+REPLACE sumologic.logs_data_forwarding.rules
 SET 
 destination_id = '{{ destination_id }}',
 enabled = {{ enabled }},

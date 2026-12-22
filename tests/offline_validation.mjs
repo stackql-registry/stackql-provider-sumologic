@@ -102,8 +102,8 @@ for (const [service, expected] of Object.entries(EXPECTED_RESOURCES)) {
 // --- region server variable: default us2, env-resolved, never listed as required
 r = await runSql('SHOW METHODS IN sumologic.users.users', { SUMOLOGIC_ENVIRONMENT: undefined });
 const methodNames = r.rows.map((m) => m.MethodName).sort();
-check('users.users methods: list, get, create, update, delete + lifecycle EXECs',
-  ['create', 'delete', 'disable_mfa', 'get', 'list', 'request_change_email', 'resend_welcome_email', 'reset_password', 'unlock', 'update'].every((m) => methodNames.includes(m)),
+check('users.users methods: list, get, create, replace (PUT), delete + lifecycle EXECs; no update',
+  ['create', 'delete', 'disable_mfa', 'get', 'list', 'replace', 'request_change_email', 'resend_welcome_email', 'reset_password', 'unlock'].every((m) => methodNames.includes(m)) && !methodNames.includes('update'),
   r.stderr || methodNames.join(','));
 // stackql >= 1.0 (omnisdk) applies only an opted-in default - the
 // x-stackQL-envVarSelector default, not the OpenAPI server-variable default -
@@ -142,8 +142,8 @@ check('DESCRIBE partitions.partitions: routing_expression, retention_period, ana
 r = await runSql('SHOW EXTENDED METHODS IN sumologic.monitors.search');
 check('monitors.search.list requires query', r.rows.some((m) => m.MethodName === 'list' && String(m.RequiredParams || '').includes('query')), r.stderr || JSON.stringify(r.rows));
 r = await runSql('SHOW EXTENDED METHODS IN sumologic.monitors.monitors');
-check('monitors.monitors: get / get_by_path / create / update / delete + copy, move, export, import, disable_by_ids EXECs',
-  ['get', 'get_by_path', 'create', 'update', 'delete', 'copy', 'move', 'export', 'import', 'disable_by_ids', 'read_by_ids', 'delete_by_ids'].every((m) => r.rows.some((x) => x.MethodName === m)),
+check('monitors.monitors: get / get_by_path / create / replace (PUT) / delete + copy, move, export, import, disable_by_ids EXECs',
+  ['get', 'get_by_path', 'create', 'replace', 'delete', 'copy', 'move', 'export', 'import', 'disable_by_ids', 'read_by_ids', 'delete_by_ids'].every((m) => r.rows.some((x) => x.MethodName === m)),
   r.stderr || r.rows.map((x) => x.MethodName).join(','));
 check('monitors.monitors.create requires parentId (query) - snake alias parent_id', r.rows.some((m) => m.MethodName === 'create' && /parentId|parent_id/.test(String(m.RequiredParams))), JSON.stringify(r.rows.find((m) => m.MethodName === 'create')));
 r = await runSql('SHOW EXTENDED METHODS IN sumologic.scim.users');

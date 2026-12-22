@@ -231,8 +231,8 @@ async function roleLifecycle() {
   if (!rows) return;
   const rid = rows[0].id;
   try {
-    await step('role UPDATE (PUT replaces the role)', `UPDATE sumologic.roles.roles SET name = '${NAME}', description = 'stackql smoke test (updated)', capabilities = '["viewCollectors"]' WHERE id = '${rid}'`);
-    await step('role reflects UPDATE', `SELECT description FROM sumologic.roles.roles WHERE id = '${rid}'`, { expectRows: true, contains: '(updated)' });
+    await step('role REPLACE (PUT replaces the role)', `REPLACE sumologic.roles.roles SET name = '${NAME}', description = 'stackql smoke test (updated)', capabilities = '["viewCollectors"]' WHERE id = '${rid}'`);
+    await step('role reflects REPLACE', `SELECT description FROM sumologic.roles.roles WHERE id = '${rid}'`, { expectRows: true, contains: '(updated)' });
   } finally {
     await step('role DELETE', `DELETE FROM sumologic.roles.roles WHERE id = '${rid}'`);
   }
@@ -249,7 +249,7 @@ async function folderLifecycle() {
   record('folder visible in personal folder children', !!child, pf.err || 'not found');
   if (!child) return;
   await step('folder get', `SELECT name, description FROM sumologic.content.folders WHERE id = '${child.id}'`, { expectRows: true, contains: NAME });
-  await step('folder UPDATE', `UPDATE sumologic.content.folders SET name = '${NAME}', description = 'stackql smoke test (updated)' WHERE id = '${child.id}'`);
+  await step('folder REPLACE', `REPLACE sumologic.content.folders SET name = '${NAME}', description = 'stackql smoke test (updated)' WHERE id = '${child.id}'`);
   const del = await q(`EXEC sumologic.content.delete_jobs.start @id = '${child.id}'`);
   record('folder delete job started (EXEC delete_jobs.start)', !del.err, del.err || '');
   const jobId = del.rows?.[0]?.id;

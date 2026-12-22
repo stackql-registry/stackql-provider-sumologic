@@ -1077,7 +1077,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1120,11 +1120,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/subdomain/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/subdomain/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/subdomain/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/subdomain/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/subdomain/methods/replace'
     usage_reports:
       id: sumologic.account.usage_reports
       name: usage_reports
@@ -1220,7 +1220,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1248,10 +1248,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/granular_usage_config/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/granular_usage_config/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/granular_usage_config/methods/replace'
 servers:
   - url: https://api.{region}.sumologic.com/api
     description: Sumo Logic deployment API endpoint

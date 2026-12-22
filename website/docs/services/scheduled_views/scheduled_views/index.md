@@ -340,8 +340,8 @@ The following methods are available for this resource:
     <td>Creates a new scheduled view in the organization.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update an existing scheduled view.</td>
@@ -604,20 +604,20 @@ total_message_count
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing scheduled view.
 
 ```sql
-UPDATE sumologic.scheduled_views.scheduled_views
+REPLACE sumologic.scheduled_views.scheduled_views
 SET 
 data_forwarding_id = '{{ data_forwarding_id }}',
 retention_period = {{ retention_period }},

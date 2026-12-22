@@ -270,8 +270,8 @@ The following methods are available for this resource:
     <td>Create a new role in the organization.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-audit_data_filter"><code>audit_data_filter</code></a>, <a href="#parameter-capabilities"><code>capabilities</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-log_analytics_filter"><code>log_analytics_filter</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-security_data_filter"><code>security_data_filter</code></a>, <a href="#parameter-selected_views"><code>selected_views</code></a>, <a href="#parameter-selection_type"><code>selection_type</code></a>, <a href="#parameter-users"><code>users</code></a></td>
     <td></td>
     <td>Update an existing role in the organization.</td>
@@ -731,20 +731,20 @@ users
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing role in the organization.
 
 ```sql
-UPDATE sumologic.roles.roles_v2
+REPLACE sumologic.roles.roles_v2
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

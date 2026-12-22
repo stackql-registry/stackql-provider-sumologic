@@ -146,8 +146,8 @@ The following methods are available for this resource:
     <td>Creates a new access ID and key pair. The new access key can be used from the domains specified in corsHeaders field. Whether Sumo Logic accepts or rejects an API request depends on whether it contains an ORIGIN header and the entries in the allowlist. Sumo Logic will reject:<br />  1. Requests with an ORIGIN header but the allowlist is empty.<br />  2. Requests with an ORIGIN header that don't match any entry in the allowlist.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-disabled"><code>disabled</code></a></td>
     <td></td>
     <td>Updates the properties of existing accessKey by accessId. It can be used to enable or disable the access key and to update the corsHeaders list.</td>
@@ -353,20 +353,20 @@ scopes
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the properties of existing accessKey by accessId. It can be used to enable or disable the access key and to update the corsHeaders list.
 
 ```sql
-UPDATE sumologic.access_keys.access_keys
+REPLACE sumologic.access_keys.access_keys
 SET 
 disabled = {{ disabled }},
 cors_headers = '{{ cors_headers }}',

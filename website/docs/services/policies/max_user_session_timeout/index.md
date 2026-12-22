@@ -84,8 +84,8 @@ The following methods are available for this resource:
     <td>Get the Max User Session Timeout policy. When enabled, this policy sets the maximum web session timeout users are able to configure within their user preferences. Users preferences will be updated to match this value only if their current preference is set to a higher value. &#91;Learn More&#93;(https:​//help.sumologic.com/Manage/Security/Set_a_Maximum_Web_Session_Timeout)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-max_user_session_timeout"><code>max_user_session_timeout</code></a></td>
     <td></td>
     <td>Set the Max User Session Timeout policy. When enabled, this policy sets the maximum web session timeout users are able to configure within their user preferences. Users preferences will be updated to match this value only if their current preference is set to a higher value. &#91;Learn More&#93;(https:​//help.sumologic.com/Manage/Security/Set_a_Maximum_Web_Session_Timeout)</td>
@@ -137,20 +137,20 @@ WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENV
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Set the Max User Session Timeout policy. When enabled, this policy sets the maximum web session timeout users are able to configure within their user preferences. Users preferences will be updated to match this value only if their current preference is set to a higher value. [Learn More](https://help.sumologic.com/Manage/Security/Set_a_Maximum_Web_Session_Timeout)
 
 ```sql
-UPDATE sumologic.policies.max_user_session_timeout
+REPLACE sumologic.policies.max_user_session_timeout
 SET 
 max_user_session_timeout = '{{ max_user_session_timeout }}'
 WHERE 

@@ -3,13 +3,13 @@ access_keys.yaml,/v1/accessKeys,listAccessKeys,list_access_keys,get,PaginatedLis
 access_keys.yaml,/v1/accessKeys,createAccessKey,create_access_key,post,AccessKey,accessKeyManagement,access_key_management,access_keys,create,insert,,Create an access key.
 access_keys.yaml,/v1/accessKeys/personal,listPersonalAccessKeys,list_personal_access_keys,get,ListAccessKeysResult,accessKeyManagement,access_key_management,personal_access_keys,list,select,$.data,List personal keys.
 access_keys.yaml,/v1/accessKeys/scopes,listScopes,list_scopes,get,ScopesList,accessKeyManagement,access_key_management,scopes,list,select,$.data,Get all scopes.
-access_keys.yaml,/v1/accessKeys/{id},updateAccessKey,update_access_key,put,AccessKeyPublic,accessKeyManagement,access_key_management,access_keys,update,update,,Update an access key.
+access_keys.yaml,/v1/accessKeys/{id},updateAccessKey,update_access_key,put,AccessKeyPublic,accessKeyManagement,access_key_management,access_keys,replace,replace,,Update an access key.
 access_keys.yaml,/v1/accessKeys/{id},deleteAccessKey,delete_access_key,delete,,accessKeyManagement,access_key_management,access_keys,delete,delete,,Delete an access key.
 access_keys.yaml,/v1/accessKeys/{id}/rotate,rotateAccessKeySecret,rotate_access_key_secret,put,AccessKey,accessKeyManagement,access_key_management,access_keys,rotate_secret,exec,,Rotate the access key secret
 account.yaml,/v1/account/accountOwner,getAccountOwner,get_account_owner,get,,accountManagement,account_management,account_owner,get,select,,Get the owner of an account.
 account.yaml,/v1/account/status,getStatus,get_status,get,AccountStatusResponse,accountManagement,account_management,status,get,select,,Get overview of the account status.
 account.yaml,/v1/account/subdomain,getSubdomain,get_subdomain,get,SubdomainDefinitionResponse,accountManagement,account_management,subdomain,get,select,,Get the configured subdomain.
-account.yaml,/v1/account/subdomain,updateSubdomain,update_subdomain,put,SubdomainDefinitionResponse,accountManagement,account_management,subdomain,update,update,,Update account subdomain.
+account.yaml,/v1/account/subdomain,updateSubdomain,update_subdomain,put,SubdomainDefinitionResponse,accountManagement,account_management,subdomain,replace,replace,,Update account subdomain.
 account.yaml,/v1/account/subdomain,createSubdomain,create_subdomain,post,SubdomainDefinitionResponse,accountManagement,account_management,subdomain,create,insert,,Create account subdomain.
 account.yaml,/v1/account/subdomain,deleteSubdomain,delete_subdomain,delete,,accountManagement,account_management,subdomain,delete,delete,,Delete the configured subdomain.
 account.yaml,/v1/account/subdomain/recover,recoverSubdomains,recover_subdomains,post,,accountManagement,account_management,subdomain,recover,exec,,Recover subdomains for a user.
@@ -40,7 +40,7 @@ archive.yaml,/v1/archive/jobs/count,listArchiveJobsCountPerSource,list_archive_j
 budgets.yaml,/v1/budgets,getBudgets,get_budgets,get,ScanBudgetList,budgetManagement,budget_management,budgets,list,select,$.data,Get budgets
 budgets.yaml,/v1/budgets,createBudget,create_budget,post,ScanBudget,budgetManagement,budget_management,budgets,create,insert,,Creates a budget definition
 budgets.yaml,/v1/budgets/{budgetId},getBudget,get_budget,get,ScanBudget,budgetManagement,budget_management,budgets,get,select,,Get budget
-budgets.yaml,/v1/budgets/{budgetId},updateBudget,update_budget,put,ScanBudget,budgetManagement,budget_management,budgets,update,update,,Update budget
+budgets.yaml,/v1/budgets/{budgetId},updateBudget,update_budget,put,ScanBudget,budgetManagement,budget_management,budgets,replace,replace,,Update budget
 budgets.yaml,/v1/budgets/{budgetId},deleteBudget,delete_budget,delete,,budgetManagement,budget_management,budgets,delete,delete,,Delete budget
 budgets.yaml,/v1/budgets/usage,getBudgetUsages,get_budget_usages,get,ScanBudgetUsageList,budgetManagement,budget_management,usages,list,select,$.data,Get budget usages
 budgets.yaml,/v1/budgets/{budgetId}/usage,getBudgetUsage,get_budget_usage,get,ScanBudgetUsage,budgetManagement,budget_management,usages,get,select,,Get budget usage
@@ -50,13 +50,13 @@ collectors.yaml,/v1/collectors/offline,listOfflineCollectors,list_offline_collec
 collectors.yaml,/v1/collectors/offline,deleteOfflineCollectors,delete_offline_collectors,delete,,collectorManagement,collector_management,offline_collectors,delete,delete,,Delete offline Collectors
 collectors.yaml,/v1/collectors/overview,getCollectorsOverview,get_collectors_overview,get,CollectorsOverview,collectorManagement,collector_management,overview,get,select,,Collectors overview
 collectors.yaml,/v1/collectors/{id},getCollector,get_collector,get,GetCollector,collectorManagement,collector_management,collectors,get,select,$.collector,Get Collector by ID
-collectors.yaml,/v1/collectors/{id},updateCollector,update_collector,put,GetCollector,collectorManagement,collector_management,collectors,update,update,,Update Collector
+collectors.yaml,/v1/collectors/{id},updateCollector,update_collector,put,GetCollector,collectorManagement,collector_management,collectors,replace,replace,,Update Collector
 collectors.yaml,/v1/collectors/{id},deleteCollector,delete_collector,delete,,collectorManagement,collector_management,collectors,delete,delete,,Delete Collector
 collectors.yaml,/v1/collectors/name/{name},getCollectorByName,get_collector_by_name,get,GetCollector,collectorManagement,collector_management,collectors,get_by_name,select,$.collector,Get Collector by name
 collectors.yaml,/v1/collectors/{collectorId}/sources,listSources,list_sources,get,SourcesList,collectorManagement,collector_management,sources,list,select,$.sources,List Sources
 collectors.yaml,/v1/collectors/{collectorId}/sources,createSource,create_source,post,GetSource,collectorManagement,collector_management,sources,create,insert,,Create Source
 collectors.yaml,/v1/collectors/{collectorId}/sources/{sourceId},getSource,get_source,get,GetSource,collectorManagement,collector_management,sources,get,select,$.source,Get Source
-collectors.yaml,/v1/collectors/{collectorId}/sources/{sourceId},updateSource,update_source,put,GetSource,collectorManagement,collector_management,sources,update,update,,Update Source
+collectors.yaml,/v1/collectors/{collectorId}/sources/{sourceId},updateSource,update_source,put,GetSource,collectorManagement,collector_management,sources,replace,replace,,Update Source
 collectors.yaml,/v1/collectors/{collectorId}/sources/{sourceId},deleteSource,delete_source,delete,,collectorManagement,collector_management,sources,delete,delete,,Delete Source
 collectors.yaml,/v1/collectors/upgrades/targets,listUpgradeTargets,list_upgrade_targets,get,UpgradeTargetsList,collectorManagement,collector_management,upgrade_targets,list,select,$.targets,List Collector upgrade targets
 collectors.yaml,/v1/collectors/upgrades/collectors,listUpgradableCollectors,list_upgradable_collectors,get,CollectorsList,collectorManagement,collector_management,upgradable_collectors,list,select,$.collectors,List upgradable Collectors
@@ -67,11 +67,11 @@ connections.yaml,/v1/connections,createConnection,create_connection,post,Connect
 connections.yaml,/v1/connections/test,testConnection,test_connection,post,TestConnectionResponse,connectionManagement,connection_management,connections,test,exec,,Test a new connection url.
 connections.yaml,/v1/connections/incidentTemplates,getIncidentTemplates,get_incident_templates,post,GetIncidentTemplatesResponse,connectionManagement,connection_management,connections,get_incident_templates,exec,,Get incident templates for CloudSOAR connections.
 connections.yaml,/v1/connections/{id},getConnection,get_connection,get,Connection,connectionManagement,connection_management,connections,get,select,,Get a connection.
-connections.yaml,/v1/connections/{id},updateConnection,update_connection,put,Connection,connectionManagement,connection_management,connections,update,update,,Update a connection.
+connections.yaml,/v1/connections/{id},updateConnection,update_connection,put,Connection,connectionManagement,connection_management,connections,replace,replace,,Update a connection.
 connections.yaml,/v1/connections/{id},deleteConnection,delete_connection,delete,,connectionManagement,connection_management,connections,delete,delete,,Delete a connection.
 content.yaml,/v2/content/folders,createFolder,create_folder,post,Folder,folderManagement,folder_management,folders,create,insert,,Create a new folder.
 content.yaml,/v2/content/folders/{id},getFolder,get_folder,get,Folder,folderManagement,folder_management,folders,get,select,,Get a folder.
-content.yaml,/v2/content/folders/{id},updateFolder,update_folder,put,Folder,folderManagement,folder_management,folders,update,update,,Update a folder.
+content.yaml,/v2/content/folders/{id},updateFolder,update_folder,put,Folder,folderManagement,folder_management,folders,replace,replace,,Update a folder.
 content.yaml,/v2/content/folders/personal,getPersonalFolder,get_personal_folder,get,Folder,folderManagement,folder_management,personal_folder,get,select,,Get personal folder.
 content.yaml,/v2/content/folders/global,getGlobalFolderAsync,get_global_folder_async,get,BeginAsyncJobResponse,folderManagement,folder_management,global_folder_jobs,start,exec,,Schedule Global View job
 content.yaml,/v2/content/folders/global/{jobId}/status,getGlobalFolderAsyncStatus,get_global_folder_async_status,get,AsyncJobStatus,folderManagement,folder_management,global_folder_jobs,get,select,,Get Global View job status
@@ -108,7 +108,7 @@ content_sync.yaml,/v1/multi-account-management/content/sync/{jobId}/info,content
 dashboards.yaml,/v2/dashboards,listDashboards,list_dashboards,get,PaginatedDashboards,dashboardManagement,dashboard_management,dashboards,list,select,$.dashboards,List all dashboards.
 dashboards.yaml,/v2/dashboards,createDashboard,create_dashboard,post,Dashboard,dashboardManagement,dashboard_management,dashboards,create,insert,,Create a new dashboard.
 dashboards.yaml,/v2/dashboards/{id},getDashboard,get_dashboard,get,Dashboard,dashboardManagement,dashboard_management,dashboards,get,select,,Get a dashboard.
-dashboards.yaml,/v2/dashboards/{id},updateDashboard,update_dashboard,put,Dashboard,dashboardManagement,dashboard_management,dashboards,update,update,,Update a dashboard.
+dashboards.yaml,/v2/dashboards/{id},updateDashboard,update_dashboard,put,Dashboard,dashboardManagement,dashboard_management,dashboards,replace,replace,,Update a dashboard.
 dashboards.yaml,/v2/dashboards/{id},deleteDashboard,delete_dashboard,delete,,dashboardManagement,dashboard_management,dashboards,delete,delete,,Delete a dashboard.
 dashboards.yaml,/v2/dashboards/reportJobs,generateDashboardReport,generate_dashboard_report,post,BeginAsyncJobResponse,dashboardManagement,dashboard_management,report_jobs,create,insert,,Start a report job
 dashboards.yaml,/v2/dashboards/reportJobs/{jobId}/status,getAsyncReportGenerationStatus,get_async_report_generation_status,get,AsyncJobStatus,dashboardManagement,dashboard_management,report_jobs,get,select,,Get report generation job status
@@ -120,12 +120,12 @@ dashboards.yaml,/v2/dashboards/migrate/{jobId}/result,getDashboardMigrationResul
 dashboards.yaml,/v1/dashboards/reportSchedules,listReportSchedules,list_report_schedules,get,PaginatedReportSchedules,dashboardManagement,dashboard_management,report_schedules,list,select,$.reportSchedules,List all dashboard report schedules.
 dashboards.yaml,/v1/dashboards/reportSchedules,createScheduleReport,create_schedule_report,post,ReportSchedule,dashboardManagement,dashboard_management,report_schedules,create,insert,,Schedule dashboard report
 dashboards.yaml,/v1/dashboards/reportSchedules/{scheduleId},getReportSchedule,get_report_schedule,get,ReportSchedule,dashboardManagement,dashboard_management,report_schedules,get,select,,Get dashboard report schedule.
-dashboards.yaml,/v1/dashboards/reportSchedules/{scheduleId},updateReportSchedule,update_report_schedule,put,ReportSchedule,dashboardManagement,dashboard_management,report_schedules,update,update,,Update dashboard report schedule.
+dashboards.yaml,/v1/dashboards/reportSchedules/{scheduleId},updateReportSchedule,update_report_schedule,put,ReportSchedule,dashboardManagement,dashboard_management,report_schedules,replace,replace,,Update dashboard report schedule.
 dashboards.yaml,/v1/dashboards/reportSchedules/{scheduleId},deleteReportSchedule,delete_report_schedule,delete,,dashboardManagement,dashboard_management,report_schedules,delete,delete,,Delete dashboard report schedule.
 data_archiving.yaml,/v1/dataarchiving/destinations,getDataArchivingDestinations,get_data_archiving_destinations,get,GetDataArchivingDestinationsResponse,dataArchivingManagement,data_archiving_management,destinations,list,select,$.data,Get all data archiving destinations.
 data_archiving.yaml,/v1/dataarchiving/destinations,createDataArchivingDestination,create_data_archiving_destination,post,DataArchivingDestination,dataArchivingManagement,data_archiving_management,destinations,create,insert,,Create a data archiving destination.
 data_archiving.yaml,/v1/dataarchiving/destinations/{id},getDataArchivingDestination,get_data_archiving_destination,get,DataArchivingDestination,dataArchivingManagement,data_archiving_management,destinations,get,select,,Get a data archiving destination.
-data_archiving.yaml,/v1/dataarchiving/destinations/{id},updateDataArchivingDestination,update_data_archiving_destination,put,DataArchivingDestination,dataArchivingManagement,data_archiving_management,destinations,update,update,,Update a data archiving destination.
+data_archiving.yaml,/v1/dataarchiving/destinations/{id},updateDataArchivingDestination,update_data_archiving_destination,put,DataArchivingDestination,dataArchivingManagement,data_archiving_management,destinations,replace,replace,,Update a data archiving destination.
 data_archiving.yaml,/v1/dataarchiving/destinations/{id},deleteDataArchivingDestination,delete_data_archiving_destination,delete,,dataArchivingManagement,data_archiving_management,destinations,delete,delete,,Delete a data archiving destination.
 data_deletion_rules.yaml,/v1/dataDeletionRules,listDeletionRules,list_deletion_rules,get,ListDeletionRulesResponse,dataDeletionRules,data_deletion_rules,data_deletion_rules,list,select,$.deletionRulesList,Get a list of Data Deletion Rules
 data_deletion_rules.yaml,/v1/dataDeletionRules,createDataDeletionRule,create_data_deletion_rule,post,DeletionRuleDefinition,dataDeletionRules,data_deletion_rules,data_deletion_rules,create,insert,,Create a new Data Deletion Rule
@@ -135,27 +135,27 @@ data_deletion_rules.yaml,/v1/dataDeletionRules/{id}/delete,deleteDataDeletionRul
 data_masking_rules.yaml,/v1/dataMaskingRules,listDataMaskingRules,list_data_masking_rules,get,ListDataMaskingRulesResponse,dataMaskingManagement,data_masking_management,data_masking_rules,list,select,$.data,Get a list of data masking rules.
 data_masking_rules.yaml,/v1/dataMaskingRules,createDataMaskingRule,create_data_masking_rule,post,DataMaskingRule,dataMaskingManagement,data_masking_management,data_masking_rules,create,insert,,Create a new data masking rule.
 data_masking_rules.yaml,/v1/dataMaskingRules/{id},getDataMaskingRule,get_data_masking_rule,get,DataMaskingRule,dataMaskingManagement,data_masking_management,data_masking_rules,get,select,,Get a data masking rule.
-data_masking_rules.yaml,/v1/dataMaskingRules/{id},updateDataMaskingRule,update_data_masking_rule,put,DataMaskingRule,dataMaskingManagement,data_masking_management,data_masking_rules,update,update,,Update a data masking rule.
+data_masking_rules.yaml,/v1/dataMaskingRules/{id},updateDataMaskingRule,update_data_masking_rule,put,DataMaskingRule,dataMaskingManagement,data_masking_management,data_masking_rules,replace,replace,,Update a data masking rule.
 data_masking_rules.yaml,/v1/dataMaskingRules/{id},deleteDataMaskingRule,delete_data_masking_rule,delete,,dataMaskingManagement,data_masking_management,data_masking_rules,delete,delete,,Delete a data masking rule.
 data_masking_rules.yaml,/v1/dataMaskingRules/evaluate,evaluateDataMaskingPattern,evaluate_data_masking_pattern,post,DataMaskingEvaluateResponse,dataMaskingManagement,data_masking_management,data_masking_rules,evaluate,exec,,Test and preview a regex pattern by evaluating it against sample input text. Optionally provide a maskString to use as the replacement for text that matches the regex.
 dynamic_parsing_rules.yaml,/v1/dynamicParsingRules,listDynamicParsingRules,list_dynamic_parsing_rules,get,ListDynamicRulesResponse,dynamicParsingRuleManagement,dynamic_parsing_rule_management,dynamic_parsing_rules,list,select,$.data,Get a list of dynamic parsing rules.
 dynamic_parsing_rules.yaml,/v1/dynamicParsingRules,createDynamicParsingRule,create_dynamic_parsing_rule,post,DynamicRule,dynamicParsingRuleManagement,dynamic_parsing_rule_management,dynamic_parsing_rules,create,insert,,Create a new dynamic parsing rule.
 dynamic_parsing_rules.yaml,/v1/dynamicParsingRules/{id},getDynamicParsingRule,get_dynamic_parsing_rule,get,DynamicRule,dynamicParsingRuleManagement,dynamic_parsing_rule_management,dynamic_parsing_rules,get,select,,Get a dynamic parsing rule.
-dynamic_parsing_rules.yaml,/v1/dynamicParsingRules/{id},updateDynamicParsingRule,update_dynamic_parsing_rule,put,DynamicRule,dynamicParsingRuleManagement,dynamic_parsing_rule_management,dynamic_parsing_rules,update,update,,Update a dynamic parsing rule.
+dynamic_parsing_rules.yaml,/v1/dynamicParsingRules/{id},updateDynamicParsingRule,update_dynamic_parsing_rule,put,DynamicRule,dynamicParsingRuleManagement,dynamic_parsing_rule_management,dynamic_parsing_rules,replace,replace,,Update a dynamic parsing rule.
 dynamic_parsing_rules.yaml,/v1/dynamicParsingRules/{id},deleteDynamicParsingRule,delete_dynamic_parsing_rule,delete,,dynamicParsingRuleManagement,dynamic_parsing_rule_management,dynamic_parsing_rules,delete,delete,,Delete a dynamic parsing rule.
 event_extraction_rules.yaml,/v1/eventExtractionRules,getEventExtractionRules,get_event_extraction_rules,get,ListEventExtractionRulesResponse,eventAnalytics,event_analytics,event_extraction_rules,list,select,$.data,Get all event extraction rules.
 event_extraction_rules.yaml,/v1/eventExtractionRules,createEventExtractionRule,create_event_extraction_rule,post,EventExtractionRuleWithDetails,eventAnalytics,event_analytics,event_extraction_rules,create,insert,,Create event extraction rule.
 event_extraction_rules.yaml,/v1/eventExtractionRules/quota,getEventExtractionRulesQuota,get_event_extraction_rules_quota,get,EventExtractionRulesQuotaUsage,eventAnalytics,event_analytics,quota,get,select,,Get event extraction rules quota.
 event_extraction_rules.yaml,/v1/eventExtractionRules/{id},getEventExtractionRule,get_event_extraction_rule,get,EventExtractionRuleWithDetails,eventAnalytics,event_analytics,event_extraction_rules,get,select,,Get an event extraction rule.
-event_extraction_rules.yaml,/v1/eventExtractionRules/{id},updateEventExtractionRule,update_event_extraction_rule,put,EventExtractionRuleWithDetails,eventAnalytics,event_analytics,event_extraction_rules,update,update,,Update an event extraction rule.
+event_extraction_rules.yaml,/v1/eventExtractionRules/{id},updateEventExtractionRule,update_event_extraction_rule,put,EventExtractionRuleWithDetails,eventAnalytics,event_analytics,event_extraction_rules,replace,replace,,Update an event extraction rule.
 event_extraction_rules.yaml,/v1/eventExtractionRules/{id},deleteEventExtractionRule,delete_event_extraction_rule,delete,,eventAnalytics,event_analytics,event_extraction_rules,delete,delete,,Delete an event extraction rule.
 extraction_rules.yaml,/v1/extractionRules,listExtractionRules,list_extraction_rules,get,ListExtractionRulesResponse,extractionRuleManagement,extraction_rule_management,extraction_rules,list,select,$.data,Get a list of field extraction rules.
 extraction_rules.yaml,/v1/extractionRules,createExtractionRule,create_extraction_rule,post,ExtractionRule,extractionRuleManagement,extraction_rule_management,extraction_rules,create,insert,,Create a new field extraction rule.
 extraction_rules.yaml,/v1/extractionRules/{id},getExtractionRule,get_extraction_rule,get,ExtractionRule,extractionRuleManagement,extraction_rule_management,extraction_rules,get,select,,Get a field extraction rule.
-extraction_rules.yaml,/v1/extractionRules/{id},updateExtractionRule,update_extraction_rule,put,ExtractionRule,extractionRuleManagement,extraction_rule_management,extraction_rules,update,update,,Update a field extraction rule.
+extraction_rules.yaml,/v1/extractionRules/{id},updateExtractionRule,update_extraction_rule,put,ExtractionRule,extractionRuleManagement,extraction_rule_management,extraction_rules,replace,replace,,Update a field extraction rule.
 extraction_rules.yaml,/v1/extractionRules/{id},deleteExtractionRule,delete_extraction_rule,delete,,extractionRuleManagement,extraction_rule_management,extraction_rules,delete,delete,,Delete a field extraction rule.
 feature_settings.yaml,/v1/featureSettings,listFeatureSettings,list_feature_settings,get,FeatureSettingsResponse,orgFeatureSettings,org_feature_settings,feature_settings,list,select,$.featureSettings,Get a list of opt-in/out features.
-feature_settings.yaml,/v1/featureSettings,updateFeatureSettings,update_feature_settings,put,FeatureSettingsResponse,orgFeatureSettings,org_feature_settings,feature_settings,update,update,,Update one or more feature settings.
+feature_settings.yaml,/v1/featureSettings,updateFeatureSettings,update_feature_settings,put,FeatureSettingsResponse,orgFeatureSettings,org_feature_settings,feature_settings,replace,replace,,Update one or more feature settings.
 fields.yaml,/v1/fields,listCustomFields,list_custom_fields,get,ListCustomFieldsResponse,fieldManagementV1,field_management_v1,fields,list,select,$.data,Get a list of all custom fields.
 fields.yaml,/v1/fields,createField,create_field,post,CustomField,fieldManagementV1,field_management_v1,fields,create,insert,,Create a new field.
 fields.yaml,/v1/fields/{id},getCustomField,get_custom_field,get,CustomField,fieldManagementV1,field_management_v1,fields,get,select,,Get a custom field.
@@ -171,23 +171,23 @@ health_events.yaml,/v1/healthEvents/resources,listAllHealthEventsForResources,li
 ingest_budgets.yaml,/v2/ingestBudgets,listIngestBudgetsV2,list_ingest_budgets_v2,get,ListIngestBudgetsResponseV2,ingestBudgetManagementV2,ingest_budget_management_v2,ingest_budgets,list,select,$.data,Get a list of ingest budgets.
 ingest_budgets.yaml,/v2/ingestBudgets,createIngestBudgetV2,create_ingest_budget_v2,post,IngestBudgetV2,ingestBudgetManagementV2,ingest_budget_management_v2,ingest_budgets,create,insert,,Create a new ingest budget.
 ingest_budgets.yaml,/v2/ingestBudgets/{id},getIngestBudgetV2,get_ingest_budget_v2,get,IngestBudgetV2,ingestBudgetManagementV2,ingest_budget_management_v2,ingest_budgets,get,select,,Get an ingest budget.
-ingest_budgets.yaml,/v2/ingestBudgets/{id},updateIngestBudgetV2,update_ingest_budget_v2,put,IngestBudgetV2,ingestBudgetManagementV2,ingest_budget_management_v2,ingest_budgets,update,update,,Update an ingest budget.
+ingest_budgets.yaml,/v2/ingestBudgets/{id},updateIngestBudgetV2,update_ingest_budget_v2,put,IngestBudgetV2,ingestBudgetManagementV2,ingest_budget_management_v2,ingest_budgets,replace,replace,,Update an ingest budget.
 ingest_budgets.yaml,/v2/ingestBudgets/{id},deleteIngestBudgetV2,delete_ingest_budget_v2,delete,,ingestBudgetManagementV2,ingest_budget_management_v2,ingest_budgets,delete,delete,,Delete an ingest budget.
 ingest_budgets.yaml,/v2/ingestBudgets/{id}/usage/reset,resetUsageV2,reset_usage_v2,post,,ingestBudgetManagementV2,ingest_budget_management_v2,ingest_budgets,reset_usage,exec,,Reset usage.
 logs_data_forwarding.yaml,/v1/logsDataForwarding/destinations,getDataForwardingBuckets,get_data_forwarding_buckets,get,GetDataForwardingDestinations,logsDataForwardingManagement,logs_data_forwarding_management,destinations,list,select,$.data,Get Amazon S3 data forwarding destinations.
 logs_data_forwarding.yaml,/v1/logsDataForwarding/destinations,createDataForwardingBucket,create_data_forwarding_bucket,post,BucketDefinition,logsDataForwardingManagement,logs_data_forwarding_management,destinations,create,insert,,Create an S3 data forwarding destination.
 logs_data_forwarding.yaml,/v1/logsDataForwarding/destinations/{id},getDataForwardingDestination,get_data_forwarding_destination,get,BucketDefinition,logsDataForwardingManagement,logs_data_forwarding_management,destinations,get,select,,Get an S3 data forwarding destination.
-logs_data_forwarding.yaml,/v1/logsDataForwarding/destinations/{id},UpdateDataForwardingBucket,update_data_forwarding_bucket,put,BucketDefinition,logsDataForwardingManagement,logs_data_forwarding_management,destinations,update,update,,Update an S3 data forwarding destination.
+logs_data_forwarding.yaml,/v1/logsDataForwarding/destinations/{id},UpdateDataForwardingBucket,update_data_forwarding_bucket,put,BucketDefinition,logsDataForwardingManagement,logs_data_forwarding_management,destinations,replace,replace,,Update an S3 data forwarding destination.
 logs_data_forwarding.yaml,/v1/logsDataForwarding/destinations/{id},deleteDataForwardingBucket,delete_data_forwarding_bucket,delete,,logsDataForwardingManagement,logs_data_forwarding_management,destinations,delete,delete,,Delete an S3 data forwarding destination.
 logs_data_forwarding.yaml,/v1/logsDataForwarding/rules,getRulesAndBuckets,get_rules_and_buckets,get,GetRulesAndBucketsResult,logsDataForwardingManagement,logs_data_forwarding_management,rules,list,select,$.data,Get all S3 data forwarding rules.
 logs_data_forwarding.yaml,/v1/logsDataForwarding/rules,createDataForwardingRule,create_data_forwarding_rule,post,DataForwardingRule,logsDataForwardingManagement,logs_data_forwarding_management,rules,create,insert,,Create an S3 data forwarding rule.
 logs_data_forwarding.yaml,/v1/logsDataForwarding/rules/{indexId},getDataForwardingRule,get_data_forwarding_rule,get,RuleAndBucketDetail,logsDataForwardingManagement,logs_data_forwarding_management,rules,get,select,,Get an S3 data forwarding rule by its index.
-logs_data_forwarding.yaml,/v1/logsDataForwarding/rules/{indexId},updateDataForwardingRule,update_data_forwarding_rule,put,DataForwardingRule,logsDataForwardingManagement,logs_data_forwarding_management,rules,update,update,,Update an S3 data forwarding rule by its index.
+logs_data_forwarding.yaml,/v1/logsDataForwarding/rules/{indexId},updateDataForwardingRule,update_data_forwarding_rule,put,DataForwardingRule,logsDataForwardingManagement,logs_data_forwarding_management,rules,replace,replace,,Update an S3 data forwarding rule by its index.
 logs_data_forwarding.yaml,/v1/logsDataForwarding/rules/{indexId},deleteDataForwardingRule,delete_data_forwarding_rule,delete,,logsDataForwardingManagement,logs_data_forwarding_management,rules,delete,delete,,Delete an S3 data forwarding rule by its index.
 log_searches.yaml,/v1/logSearches,listLogSearches,list_log_searches,get,PaginatedLogSearches,logSearchesManagement,log_searches_management,log_searches,list,select,$.logSearches,List all saved log searches.
 log_searches.yaml,/v1/logSearches,createLogSearch,create_log_search,post,LogSearch,logSearchesManagement,log_searches_management,log_searches,create,insert,,Save a log search.
 log_searches.yaml,/v1/logSearches/{id},getLogSearch,get_log_search,get,LogSearch,logSearchesManagement,log_searches_management,log_searches,get,select,,Get the saved log search.
-log_searches.yaml,/v1/logSearches/{id},updateLogSearch,update_log_search,put,LogSearch,logSearchesManagement,log_searches_management,log_searches,update,update,,Update the saved log Search.
+log_searches.yaml,/v1/logSearches/{id},updateLogSearch,update_log_search,put,LogSearch,logSearchesManagement,log_searches_management,log_searches,replace,replace,,Update the saved log Search.
 log_searches.yaml,/v1/logSearches/{id},deleteLogSearch,delete_log_search,delete,,logSearchesManagement,log_searches_management,log_searches,delete,delete,,Delete the saved log search.
 log_searches.yaml,/v1/logSearches/estimatedUsage,getLogSearchEstimatedUsage,get_log_search_estimated_usage,post,LogSearchEstimatedUsageDefinition,logSearchesEstimatedUsage,log_searches_estimated_usage,estimated_usage,estimate,exec,,Gets estimated usage details.
 log_searches.yaml,/v1/logSearches/estimatedUsageByTier,getLogSearchEstimatedUsageByTier,get_log_search_estimated_usage_by_tier,post,LogSearchEstimatedUsageByTierDefinition,logSearchesEstimatedUsage,log_searches_estimated_usage,estimated_usage,estimate_by_tier,exec,,Gets Tier Wise estimated usage details.
@@ -195,7 +195,7 @@ log_searches.yaml,/v1/logSearches/estimatedUsageByMeteringType,getLogSearchEstim
 log_searches.yaml,/v1/logSearches/estimatedUsageByView,logSearchesEstimatedUsageByView,log_searches_estimated_usage_by_view,post,LogSearchEstimatedUsageByViewDefinition,logSearchesEstimatedUsage,log_searches_estimated_usage,estimated_usage,estimate_by_view,exec,,Gets estimated usage details per view.
 lookup_tables.yaml,/v1/lookupTables,createTable,create_table,post,LookupTable,lookupManagement,lookup_management,lookup_tables,create,insert,,Create a lookup table.
 lookup_tables.yaml,/v1/lookupTables/{id},lookupTableById,lookup_table_by_id,get,LookupTable,lookupManagement,lookup_management,lookup_tables,get,select,,Get a lookup table.
-lookup_tables.yaml,/v1/lookupTables/{id},updateTable,update_table,put,LookupTable,lookupManagement,lookup_management,lookup_tables,update,update,,Edit a lookup table.
+lookup_tables.yaml,/v1/lookupTables/{id},updateTable,update_table,put,LookupTable,lookupManagement,lookup_management,lookup_tables,replace,replace,,Edit a lookup table.
 lookup_tables.yaml,/v1/lookupTables/{id},deleteTable,delete_table,delete,,lookupManagement,lookup_management,lookup_tables,delete,delete,,Delete a lookup table.
 lookup_tables.yaml,/v1/lookupTables/{id}/upload,uploadFile,upload_file,post,LookupRequestToken,lookupManagement,lookup_management,skip_this_resource,,,,Upload a CSV file.
 lookup_tables.yaml,/v1/lookupTables/jobs/{jobId}/status,requestJobStatus,request_job_status,get,LookupAsyncJobStatus,lookupManagement,lookup_management,jobs,get,select,,Get the status of an async job.
@@ -205,17 +205,17 @@ lookup_tables.yaml,/v1/lookupTables/{id}/deleteTableRow,deleteTableRow,delete_ta
 macros.yaml,/v2/macros,listMacros,list_macros,get,PaginatedMacros,macroManagement,macro_management,macros,list,select,$.data,List all macros.
 macros.yaml,/v2/macros,createMacro,create_macro,post,Macro,macroManagement,macro_management,macros,create,insert,,Create a new macro.
 macros.yaml,/v2/macros/{id},getMacro,get_macro,get,Macro,macroManagement,macro_management,macros,get,select,,Get a macro.
-macros.yaml,/v2/macros/{id},editMacro,edit_macro,put,Macro,macroManagement,macro_management,macros,update,update,,Edit a macro.
+macros.yaml,/v2/macros/{id},editMacro,edit_macro,put,Macro,macroManagement,macro_management,macros,replace,replace,,Edit a macro.
 macros.yaml,/v2/macros/{id},deleteMacro,delete_macro,delete,,macroManagement,macro_management,macros,delete,delete,,Delete a macro.
 metrics_queries.yaml,/v1/metricsQueries,runMetricsQueries,run_metrics_queries,post,MetricsQueryResponse,metricsQuery,metrics_query,metrics_queries,run,exec,,Run metrics queries
 metrics_searches.yaml,/v1/metricsSearches,createMetricsSearch,create_metrics_search,post,MetricsSearchInstance,metricsSearchesManagement,metrics_searches_management,metrics_searches,create,insert,,Save a metrics search.
 metrics_searches.yaml,/v1/metricsSearches/{id},getMetricsSearch,get_metrics_search,get,MetricsSearchInstance,metricsSearchesManagement,metrics_searches_management,metrics_searches,get,select,,Get a metrics search.
-metrics_searches.yaml,/v1/metricsSearches/{id},updateMetricsSearch,update_metrics_search,put,MetricsSearchInstance,metricsSearchesManagement,metrics_searches_management,metrics_searches,update,update,,Updates a metrics search.
+metrics_searches.yaml,/v1/metricsSearches/{id},updateMetricsSearch,update_metrics_search,put,MetricsSearchInstance,metricsSearchesManagement,metrics_searches_management,metrics_searches,replace,replace,,Updates a metrics search.
 metrics_searches.yaml,/v1/metricsSearches/{id},deleteMetricsSearch,delete_metrics_search,delete,,metricsSearchesManagement,metrics_searches_management,metrics_searches,delete,delete,,Deletes a metrics search.
 metrics_searches.yaml,/v2/metricsSearches,ListMetricsSearches,list_metrics_searches,get,PaginatedMetricsSearches,metricsSearchesManagementV2,metrics_searches_management_v2,metrics_searches_v2,list,select,$.metricsSearches,List all metrics search pages.
 metrics_searches.yaml,/v2/metricsSearches,createMetricsSearches,create_metrics_searches,post,MetricsSearchResponse,metricsSearchesManagementV2,metrics_searches_management_v2,metrics_searches_v2,create,insert,,Create a new metrics search page.
 metrics_searches.yaml,/v2/metricsSearches/{id},getMetricsSearches,get_metrics_searches,get,MetricsSearchResponse,metricsSearchesManagementV2,metrics_searches_management_v2,metrics_searches_v2,get,select,,Get a metrics search page.
-metrics_searches.yaml,/v2/metricsSearches/{id},updateMetricsSearches,update_metrics_searches,put,MetricsSearchResponse,metricsSearchesManagementV2,metrics_searches_management_v2,metrics_searches_v2,update,update,,Update a metrics search page.
+metrics_searches.yaml,/v2/metricsSearches/{id},updateMetricsSearches,update_metrics_searches,put,MetricsSearchResponse,metricsSearchesManagementV2,metrics_searches_management_v2,metrics_searches_v2,replace,replace,,Update a metrics search page.
 metrics_searches.yaml,/v2/metricsSearches/{id},deleteMetricsSearches,delete_metrics_searches,delete,,metricsSearchesManagementV2,metrics_searches_management_v2,metrics_searches_v2,delete,delete,,Delete a metrics search page.
 monitors.yaml,/v1/monitors/usageInfo,getMonitorUsageInfo,get_monitor_usage_info,get,GetMonitorUsageInfoResponse,monitorsLibraryManagement,monitors_library_management,usage_info,list,select,,Usage info of monitors.
 monitors.yaml,/v1/monitors/disable,disableMonitorByIds,disable_monitor_by_ids,put,DisableMonitorResponse,monitorsLibraryManagement,monitors_library_management,monitors,disable_by_ids,exec,,Disable monitors.
@@ -230,7 +230,7 @@ monitors.yaml,/v1/monitors/root,getMonitorsLibraryRoot,get_monitors_library_root
 monitors.yaml,/v1/monitors/path,monitorsGetByPath,monitors_get_by_path,get,MonitorsLibraryBaseResponse,monitorsLibraryManagement,monitors_library_management,monitors,get_by_path,select,,Read a monitor or folder by its path.
 monitors.yaml,/v1/monitors/search,monitorsSearch,monitors_search,get,MonitorsSearchResponse,monitorsLibraryManagement,monitors_library_management,search,list,select,,Search for a monitor or folder.
 monitors.yaml,/v1/monitors/{id},monitorsReadById,monitors_read_by_id,get,MonitorsLibraryBaseResponse,monitorsLibraryManagement,monitors_library_management,monitors,get,select,,Get a monitor or folder.
-monitors.yaml,/v1/monitors/{id},monitorsUpdateById,monitors_update_by_id,put,MonitorsLibraryBaseResponse,monitorsLibraryManagement,monitors_library_management,monitors,update,update,,"Update a monitor or folder.
+monitors.yaml,/v1/monitors/{id},monitorsUpdateById,monitors_update_by_id,put,MonitorsLibraryBaseResponse,monitorsLibraryManagement,monitors_library_management,monitors,replace,replace,,"Update a monitor or folder.
 "
 monitors.yaml,/v1/monitors/{id},monitorsDeleteById,monitors_delete_by_id,delete,,monitorsLibraryManagement,monitors_library_management,monitors,delete,delete,,"Delete a monitor or folder.
 "
@@ -255,7 +255,7 @@ muting_schedules.yaml,/v1/mutingSchedules,mutingSchedulesDeleteByIds,muting_sche
 muting_schedules.yaml,/v1/mutingSchedules/root,getMutingSchedulesLibraryRoot,get_muting_schedules_library_root,get,MutingSchedulesLibraryFolderResponse,mutingSchedulesLibraryManagement,muting_schedules_library_management,root,get,select,,Get the root mutingSchedules folder.
 muting_schedules.yaml,/v1/mutingSchedules/search,mutingSchedulesSearch,muting_schedules_search,get,MutingSchedulesSearchResponse,mutingSchedulesLibraryManagement,muting_schedules_library_management,search,list,select,,Search for a mutingschedule or folder.
 muting_schedules.yaml,/v1/mutingSchedules/{id},mutingSchedulesReadById,muting_schedules_read_by_id,get,MutingSchedulesLibraryBaseResponse,mutingSchedulesLibraryManagement,muting_schedules_library_management,muting_schedules,get,select,,Get a mutingschedule or folder.
-muting_schedules.yaml,/v1/mutingSchedules/{id},mutingSchedulesUpdateById,muting_schedules_update_by_id,put,MutingSchedulesLibraryBaseResponse,mutingSchedulesLibraryManagement,muting_schedules_library_management,muting_schedules,update,update,,"Update a mutingschedule or folder.
+muting_schedules.yaml,/v1/mutingSchedules/{id},mutingSchedulesUpdateById,muting_schedules_update_by_id,put,MutingSchedulesLibraryBaseResponse,mutingSchedulesLibraryManagement,muting_schedules_library_management,muting_schedules,replace,replace,,"Update a mutingschedule or folder.
 "
 muting_schedules.yaml,/v1/mutingSchedules/{id},mutingSchedulesDeleteById,muting_schedules_delete_by_id,delete,,mutingSchedulesLibraryManagement,muting_schedules_library_management,muting_schedules,delete,delete,,"Delete a mutingschedule or folder.
 "
@@ -267,7 +267,7 @@ oauth.yaml,/v1/oauth/scopes,listOAuthScopes,list_oauth_scopes,get,ScopesList,oau
 oauth.yaml,/v1/oauth/clients,listOAuthClients,list_oauth_clients,get,PaginatedListOAuthClientsResult,oauthManagement,oauth_management,clients,list,select,$.data,List the OAuth clients.
 oauth.yaml,/v1/oauth/clients,createOAuthClient,create_oauth_client,post,OAuthClientCreationResponse,oauthManagement,oauth_management,clients,create,insert,,Create a new OAuth client.
 oauth.yaml,/v1/oauth/clients/{id},getOAuthClientById,get_oauth_client_by_id,get,OAuthClient,oauthManagement,oauth_management,clients,get,select,,Get an OAuth client.
-oauth.yaml,/v1/oauth/clients/{id},updateOAuthClient,update_oauth_client,put,OAuthClient,oauthManagement,oauth_management,clients,update,update,,Update an OAuth client.
+oauth.yaml,/v1/oauth/clients/{id},updateOAuthClient,update_oauth_client,put,OAuthClient,oauthManagement,oauth_management,clients,replace,replace,,Update an OAuth client.
 oauth.yaml,/v1/oauth/clients/{id},deleteOAuthClient,delete_oauth_client,delete,,oauthManagement,oauth_management,clients,delete,delete,,Delete an OAuth client.
 oauth.yaml,/v1/oauth/clients/{id}/rotate,rotateOauthSecret,rotate_oauth_secret,put,OAuthClientCreationResponse,oauthManagement,oauth_management,clients,rotate_secret,exec,,Rotate the oauth client secret
 oauth.yaml,/v1/oauth/consents,listOAuthConsents,list_oauth_consents,get,PaginatedListOAuthConsentsResult,oauthManagement,oauth_management,consents,list,select,$.data,List OAuth consents.
@@ -287,7 +287,7 @@ parsers.yaml,/v1/parsers,parsersDeleteByIds,parsers_delete_by_ids,delete,IdToPar
 "
 parsers.yaml,/v1/parsers/{id},parsersReadById,parsers_read_by_id,get,ParsersLibraryBaseResponse,parsersLibraryManagement,parsers_library_management,parsers,get,select,,"Read a folder or parser.
 "
-parsers.yaml,/v1/parsers/{id},parsersUpdateById,parsers_update_by_id,put,ParsersLibraryBaseResponse,parsersLibraryManagement,parsers_library_management,parsers,update,update,,"Update a folder or parser.
+parsers.yaml,/v1/parsers/{id},parsersUpdateById,parsers_update_by_id,put,ParsersLibraryBaseResponse,parsersLibraryManagement,parsers_library_management,parsers,replace,replace,,"Update a folder or parser.
 "
 parsers.yaml,/v1/parsers/{id},parsersDeleteById,parsers_delete_by_id,delete,,parsersLibraryManagement,parsers_library_management,parsers,delete,delete,,"Delete a folder or parser.
 "
@@ -305,49 +305,49 @@ parsers.yaml,/v1/system/parsers/{id}/unlock,systemParsersUnlockById,system_parse
 partitions.yaml,/v1/partitions,listPartitions,list_partitions,get,ListPartitionsResponse,partitionManagement,partition_management,partitions,list,select,$.data,Get a list of partitions.
 partitions.yaml,/v1/partitions,createPartition,create_partition,post,Partition,partitionManagement,partition_management,partitions,create,insert,,Create a new partition.
 partitions.yaml,/v1/partitions/{id},getPartition,get_partition,get,Partition,partitionManagement,partition_management,partitions,get,select,,Get a partition.
-partitions.yaml,/v1/partitions/{id},updatePartition,update_partition,put,Partition,partitionManagement,partition_management,partitions,update,update,,Update a partition.
+partitions.yaml,/v1/partitions/{id},updatePartition,update_partition,put,Partition,partitionManagement,partition_management,partitions,replace,replace,,Update a partition.
 partitions.yaml,/v1/partitions/{id}/decommission,decommissionPartition,decommission_partition,post,,partitionManagement,partition_management,partitions,decommission,exec,,Decommission a partition.
 partitions.yaml,/v1/partitions/{id}/cancelRetentionUpdate,cancelRetentionUpdate,cancel_retention_update,post,,partitionManagement,partition_management,partitions,cancel_retention_update,exec,,Cancel a retention update for a partition
 partitions.yaml,/v1/partitions/quota,getPartitionsQuota,get_partitions_quota,get,PartitionsQuotaUsage,partitionManagement,partition_management,quota,get,select,,Provides information about partitions quota.
 password_policy.yaml,/v1/passwordPolicy,getPasswordPolicy,get_password_policy,get,PasswordPolicy,passwordPolicy,password_policy,password_policy,get,select,,Get the current password policy.
-password_policy.yaml,/v1/passwordPolicy,setPasswordPolicy,set_password_policy,put,PasswordPolicy,passwordPolicy,password_policy,password_policy,update,update,,Update password policy.
+password_policy.yaml,/v1/passwordPolicy,setPasswordPolicy,set_password_policy,put,PasswordPolicy,passwordPolicy,password_policy,password_policy,replace,replace,,Update password policy.
 policies.yaml,/v1/policies/audit,getAuditPolicy,get_audit_policy,get,AuditPolicy,policiesManagement,policies_management,audit,get,select,,Get Audit policy.
-policies.yaml,/v1/policies/audit,setAuditPolicy,set_audit_policy,put,AuditPolicy,policiesManagement,policies_management,audit,update,update,,Set Audit policy.
+policies.yaml,/v1/policies/audit,setAuditPolicy,set_audit_policy,put,AuditPolicy,policiesManagement,policies_management,audit,replace,replace,,Set Audit policy.
 policies.yaml,/v1/policies/searchAudit,getSearchAuditPolicy,get_search_audit_policy,get,SearchAuditPolicy,policiesManagement,policies_management,search_audit,get,select,,Get Search Audit policy.
-policies.yaml,/v1/policies/searchAudit,setSearchAuditPolicy,set_search_audit_policy,put,SearchAuditPolicy,policiesManagement,policies_management,search_audit,update,update,,Set Search Audit policy.
+policies.yaml,/v1/policies/searchAudit,setSearchAuditPolicy,set_search_audit_policy,put,SearchAuditPolicy,policiesManagement,policies_management,search_audit,replace,replace,,Set Search Audit policy.
 policies.yaml,/v1/policies/shareDashboardsOutsideOrganization,getShareDashboardsOutsideOrganizationPolicy,get_share_dashboards_outside_organization_policy,get,ShareDashboardsOutsideOrganizationPolicy,policiesManagement,policies_management,share_dashboards_outside_organization,get,select,,Get Share Dashboards Outside Organization policy.
-policies.yaml,/v1/policies/shareDashboardsOutsideOrganization,setShareDashboardsOutsideOrganizationPolicy,set_share_dashboards_outside_organization_policy,put,ShareDashboardsOutsideOrganizationPolicy,policiesManagement,policies_management,share_dashboards_outside_organization,update,update,,Set Share Dashboards Outside Organization policy.
+policies.yaml,/v1/policies/shareDashboardsOutsideOrganization,setShareDashboardsOutsideOrganizationPolicy,set_share_dashboards_outside_organization_policy,put,ShareDashboardsOutsideOrganizationPolicy,policiesManagement,policies_management,share_dashboards_outside_organization,replace,replace,,Set Share Dashboards Outside Organization policy.
 policies.yaml,/v1/policies/dataAccessLevel,getDataAccessLevelPolicy,get_data_access_level_policy,get,DataAccessLevelPolicy,policiesManagement,policies_management,data_access_level,get,select,,Get Data Access Level policy.
-policies.yaml,/v1/policies/dataAccessLevel,setDataAccessLevelPolicy,set_data_access_level_policy,put,DataAccessLevelPolicy,policiesManagement,policies_management,data_access_level,update,update,,Set Data Access Level policy.
+policies.yaml,/v1/policies/dataAccessLevel,setDataAccessLevelPolicy,set_data_access_level_policy,put,DataAccessLevelPolicy,policiesManagement,policies_management,data_access_level,replace,replace,,Set Data Access Level policy.
 policies.yaml,/v1/policies/userConcurrentSessionsLimit,getUserConcurrentSessionsLimitPolicy,get_user_concurrent_sessions_limit_policy,get,UserConcurrentSessionsLimitPolicy,policiesManagement,policies_management,user_concurrent_sessions_limit,get,select,,Get User Concurrent Sessions Limit policy.
-policies.yaml,/v1/policies/userConcurrentSessionsLimit,setUserConcurrentSessionsLimitPolicy,set_user_concurrent_sessions_limit_policy,put,UserConcurrentSessionsLimitPolicy,policiesManagement,policies_management,user_concurrent_sessions_limit,update,update,,Set User Concurrent Sessions Limit policy.
+policies.yaml,/v1/policies/userConcurrentSessionsLimit,setUserConcurrentSessionsLimitPolicy,set_user_concurrent_sessions_limit_policy,put,UserConcurrentSessionsLimitPolicy,policiesManagement,policies_management,user_concurrent_sessions_limit,replace,replace,,Set User Concurrent Sessions Limit policy.
 policies.yaml,/v1/policies/maxUserSessionTimeout,getMaxUserSessionTimeoutPolicy,get_max_user_session_timeout_policy,get,MaxUserSessionTimeoutPolicy,policiesManagement,policies_management,max_user_session_timeout,get,select,,Get Max User Session Timeout policy.
-policies.yaml,/v1/policies/maxUserSessionTimeout,setMaxUserSessionTimeoutPolicy,set_max_user_session_timeout_policy,put,MaxUserSessionTimeoutPolicy,policiesManagement,policies_management,max_user_session_timeout,update,update,,Set Max User Session Timeout policy.
+policies.yaml,/v1/policies/maxUserSessionTimeout,setMaxUserSessionTimeoutPolicy,set_max_user_session_timeout_policy,put,MaxUserSessionTimeoutPolicy,policiesManagement,policies_management,max_user_session_timeout,replace,replace,,Set Max User Session Timeout policy.
 policies.yaml,/v1/policies/accessKeysLifetime,getAccessKeysLifetimePolicy,get_access_keys_lifetime_policy,get,AccessKeysLifetimePolicy,policiesManagement,policies_management,access_keys_lifetime,get,select,,Get access key lifetime policy.
-policies.yaml,/v1/policies/accessKeysLifetime,setAccessKeysLifetimePolicy,set_access_keys_lifetime_policy,put,AccessKeysLifetimePolicy,policiesManagement,policies_management,access_keys_lifetime,update,update,,Set access keys lifetime policy.
+policies.yaml,/v1/policies/accessKeysLifetime,setAccessKeysLifetimePolicy,set_access_keys_lifetime_policy,put,AccessKeysLifetimePolicy,policiesManagement,policies_management,access_keys_lifetime,replace,replace,,Set access keys lifetime policy.
 policies.yaml,/v1/policies/dataDeletion,getDataDeletionPolicy,get_data_deletion_policy,get,DataDeletionPolicy,policiesManagement,policies_management,data_deletion,get,select,,Get Data Deletion policy.
-policies.yaml,/v1/policies/dataDeletion,setDataDeletionPolicy,set_data_deletion_policy,put,DataDeletionPolicy,policiesManagement,policies_management,data_deletion,update,update,,Set Data Deletion policy.
+policies.yaml,/v1/policies/dataDeletion,setDataDeletionPolicy,set_data_deletion_policy,put,DataDeletionPolicy,policiesManagement,policies_management,data_deletion,replace,replace,,Set Data Deletion policy.
 policies.yaml,/v1/policies/timestampFormat,getTimestampFormatPolicy,get_timestamp_format_policy,get,TimestampFormatPolicy,policiesManagement,policies_management,timestamp_format,get,select,,Get Alert Timestamp Format policy.
-policies.yaml,/v1/policies/timestampFormat,setTimestampFormatPolicy,set_timestamp_format_policy,put,TimestampFormatPolicy,policiesManagement,policies_management,timestamp_format,update,update,,Set Alert Timestamp Format policy.
+policies.yaml,/v1/policies/timestampFormat,setTimestampFormatPolicy,set_timestamp_format_policy,put,TimestampFormatPolicy,policiesManagement,policies_management,timestamp_format,replace,replace,,Set Alert Timestamp Format policy.
 policies.yaml,/v1/policies/oAuthCimd,getOAuthCimdPolicy,get_oauth_cimd_policy,get,OAuthCimdPolicy,policiesManagement,policies_management,oauth_cimd,get,select,,Get OAuth policy for Client ID Metadata Documents (CIMD) authentication.
-policies.yaml,/v1/policies/oAuthCimd,setOAuthCimdPolicy,set_oauth_cimd_policy,put,OAuthCimdPolicy,policiesManagement,policies_management,oauth_cimd,update,update,,Set OAuth policy for Client ID Metadata Documents (CIMD) authentication.
+policies.yaml,/v1/policies/oAuthCimd,setOAuthCimdPolicy,set_oauth_cimd_policy,put,OAuthCimdPolicy,policiesManagement,policies_management,oauth_cimd,replace,replace,,Set OAuth policy for Client ID Metadata Documents (CIMD) authentication.
 roles.yaml,/v1/roles,listRoles,list_roles,get,ListRoleModelsResponse,roleManagement,role_management,roles,list,select,$.data,Get a list of roles.
 roles.yaml,/v1/roles,createRole,create_role,post,RoleModel,roleManagement,role_management,roles,create,insert,,Create a new role.
 roles.yaml,/v1/roles/{id},getRole,get_role,get,RoleModel,roleManagement,role_management,roles,get,select,,Get a role.
-roles.yaml,/v1/roles/{id},updateRole,update_role,put,RoleModel,roleManagement,role_management,roles,update,update,,Update a role.
+roles.yaml,/v1/roles/{id},updateRole,update_role,put,RoleModel,roleManagement,role_management,roles,replace,replace,,Update a role.
 roles.yaml,/v1/roles/{id},deleteRole,delete_role,delete,,roleManagement,role_management,roles,delete,delete,,Delete a role.
 roles.yaml,/v1/roles/{roleId}/users/{userId},assignRoleToUser,assign_role_to_user,put,RoleModel,roleManagement,role_management,roles,assign_user,exec,,Assign a role to a user.
 roles.yaml,/v1/roles/{roleId}/users/{userId},removeRoleFromUser,remove_role_from_user,delete,,roleManagement,role_management,roles,remove_user,exec,,Remove role from a user.
 roles.yaml,/v2/roles,listRolesV2,list_roles_v2,get,ListRoleModelsResponseV2,roleManagementV2,role_management_v2,roles_v2,list,select,$.data,Get a list of roles.
 roles.yaml,/v2/roles,createRoleV2,create_role_v2,post,RoleModelV2,roleManagementV2,role_management_v2,roles_v2,create,insert,,Create a new role.
 roles.yaml,/v2/roles/{id},getRoleV2,get_role_v2,get,GetRoleDefinitionV2,roleManagementV2,role_management_v2,roles_v2,get,select,,Get a role.
-roles.yaml,/v2/roles/{id},updateRoleV2,update_role_v2,put,RoleModelV2,roleManagementV2,role_management_v2,roles_v2,update,update,,Update a role.
+roles.yaml,/v2/roles/{id},updateRoleV2,update_role_v2,put,RoleModelV2,roleManagementV2,role_management_v2,roles_v2,replace,replace,,Update a role.
 roles.yaml,/v2/roles/{id},deleteRoleV2,delete_role_v2,delete,,roleManagementV2,role_management_v2,roles_v2,delete,delete,,Delete a role.
 roles.yaml,/v2/roles/{roleId}/users/{userId},assignRoleToUserV2,assign_role_to_user_v2,put,RoleModelV2,roleManagementV2,role_management_v2,roles_v2,assign_user,exec,,Assign a role to a user.
 roles.yaml,/v2/roles/{roleId}/users/{userId},removeRoleFromUserV2,remove_role_from_user_v2,delete,,roleManagementV2,role_management_v2,roles_v2,remove_user,exec,,Remove role from a user.
 saml.yaml,/v1/saml/identityProviders,getIdentityProviders,get_identity_providers,get,GetIdentityProvidersResponse,samlConfigurationManagement,saml_configuration_management,identity_providers,list,select,$.identity_providers,Get a list of SAML configurations.
 saml.yaml,/v1/saml/identityProviders,createIdentityProvider,create_identity_provider,post,SamlIdentityProvider,samlConfigurationManagement,saml_configuration_management,identity_providers,create,insert,,Create a new SAML configuration.
-saml.yaml,/v1/saml/identityProviders/{id},updateIdentityProvider,update_identity_provider,put,SamlIdentityProvider,samlConfigurationManagement,saml_configuration_management,identity_providers,update,update,,Update a SAML configuration.
+saml.yaml,/v1/saml/identityProviders/{id},updateIdentityProvider,update_identity_provider,put,SamlIdentityProvider,samlConfigurationManagement,saml_configuration_management,identity_providers,replace,replace,,Update a SAML configuration.
 saml.yaml,/v1/saml/identityProviders/{id},deleteIdentityProvider,delete_identity_provider,delete,,samlConfigurationManagement,saml_configuration_management,identity_providers,delete,delete,,Delete a SAML configuration.
 saml.yaml,/v1/saml/allowlistedUsers,getAllowlistedUsers,get_allowlisted_users,get,GetAllowlistedUsersResponse,samlConfigurationManagement,saml_configuration_management,allowlisted_users,list,select,$.allowlisted_users,Get list of allowlisted users.
 saml.yaml,/v1/saml/allowlistedUsers/{userId},createAllowlistedUser,create_allowlisted_user,post,AllowlistedUserResult,samlConfigurationManagement,saml_configuration_management,allowlisted_users,add,exec,,Allowlist a user.
@@ -358,7 +358,7 @@ saml.yaml,/v1/saml/identityProviders/{id}/metadata,getSamlMetadata,get_saml_meta
 scheduled_views.yaml,/v1/scheduledViews,listScheduledViews,list_scheduled_views,get,ListScheduledViewsResponse,scheduledViewManagement,scheduled_view_management,scheduled_views,list,select,$.data,Get a list of scheduled views.
 scheduled_views.yaml,/v1/scheduledViews,createScheduledView,create_scheduled_view,post,ScheduledView,scheduledViewManagement,scheduled_view_management,scheduled_views,create,insert,,Create a new scheduled view.
 scheduled_views.yaml,/v1/scheduledViews/{id},getScheduledView,get_scheduled_view,get,ScheduledView,scheduledViewManagement,scheduled_view_management,scheduled_views,get,select,,Get a scheduled view.
-scheduled_views.yaml,/v1/scheduledViews/{id},updateScheduledView,update_scheduled_view,put,ScheduledView,scheduledViewManagement,scheduled_view_management,scheduled_views,update,update,,Update a scheduled view.
+scheduled_views.yaml,/v1/scheduledViews/{id},updateScheduledView,update_scheduled_view,put,ScheduledView,scheduledViewManagement,scheduled_view_management,scheduled_views,replace,replace,,Update a scheduled view.
 scheduled_views.yaml,/v1/scheduledViews/{id}/disable,disableScheduledView,disable_scheduled_view,delete,,scheduledViewManagement,scheduled_view_management,scheduled_views,disable,exec,,Disable a scheduled view.
 scheduled_views.yaml,/v1/scheduledViews/{id}/pause,pauseScheduledView,pause_scheduled_view,post,ScheduledView,scheduledViewManagement,scheduled_view_management,scheduled_views,pause,exec,,Pause a scheduled view.
 scheduled_views.yaml,/v1/scheduledViews/{id}/start,startScheduledView,start_scheduled_view,post,ScheduledView,scheduledViewManagement,scheduled_view_management,scheduled_views,start,exec,,Start a scheduled view.
@@ -378,12 +378,12 @@ search_jobs.yaml,/v2/search/jobs/{jobId}/records,getSearchJobPaginatedRecords,ge
 service_accounts.yaml,/v1/serviceAccounts,listServiceAccounts,list_service_accounts,get,ListServiceAccountModelsResponse,serviceAccountManagement,service_account_management,service_accounts,list,select,$.data,Get a list of service accounts.
 service_accounts.yaml,/v1/serviceAccounts,createServiceAccount,create_service_account,post,ServiceAccountModel,serviceAccountManagement,service_account_management,service_accounts,create,insert,,Create a new service account.
 service_accounts.yaml,/v1/serviceAccounts/{id},getServiceAccount,get_service_account,get,ServiceAccountModel,serviceAccountManagement,service_account_management,service_accounts,get,select,,Get a service account.
-service_accounts.yaml,/v1/serviceAccounts/{id},updateServiceAccount,update_service_account,put,ServiceAccountModel,serviceAccountManagement,service_account_management,service_accounts,update,update,,Update a service account.
+service_accounts.yaml,/v1/serviceAccounts/{id},updateServiceAccount,update_service_account,put,ServiceAccountModel,serviceAccountManagement,service_account_management,service_accounts,replace,replace,,Update a service account.
 service_accounts.yaml,/v1/serviceAccounts/{id},deleteServiceAccount,delete_service_account,delete,,serviceAccountManagement,service_account_management,service_accounts,delete,delete,,Delete a service account.
 service_accounts.yaml,/v1/serviceAccounts/{serviceAccountId}/accessKeys,listAccessKeysForServiceAccount,list_access_keys_for_service_account,get,ListAccessKeysResult,serviceAccountManagement,service_account_management,access_keys,list,select,$.data,List access keys for a service account.
 service_accounts.yaml,/v1/serviceAccounts/{serviceAccountId}/accessKeys,createAccessKeyForServiceAccount,create_access_key_for_service_account,post,AccessKey,serviceAccountManagement,service_account_management,access_keys,create,insert,,Create a new access key for a service account.
 service_accounts.yaml,/v1/serviceAccounts/{serviceAccountId}/accessKeys/{accessId},getAccessKeyByIdOfAServiceAccount,get_access_key_by_id_of_aservice_account,get,AccessKeyPublic,serviceAccountManagement,service_account_management,access_keys,get,select,,Get an access key of a service account.
-service_accounts.yaml,/v1/serviceAccounts/{serviceAccountId}/accessKeys/{accessId},updateAccessKeyOfAServiceAccount,update_access_key_of_aservice_account,put,AccessKeyPublic,serviceAccountManagement,service_account_management,access_keys,update,update,,Update an access key of a service account.
+service_accounts.yaml,/v1/serviceAccounts/{serviceAccountId}/accessKeys/{accessId},updateAccessKeyOfAServiceAccount,update_access_key_of_aservice_account,put,AccessKeyPublic,serviceAccountManagement,service_account_management,access_keys,replace,replace,,Update an access key of a service account.
 service_accounts.yaml,/v1/serviceAccounts/{serviceAccountId}/accessKeys/{accessId},deleteAccessKeyOfAServiceAccount,delete_access_key_of_aservice_account,delete,,serviceAccountManagement,service_account_management,access_keys,delete,delete,,Delete an access key of a service account.
 service_allowlist.yaml,/v1/serviceAllowlist/addresses,listAllowlistedCidrs,list_allowlisted_cidrs,get,CidrList,serviceAllowlistManagement,service_allowlist_management,addresses,list,select,$.data,List all allowlisted CIDRs/IP addresses.
 service_allowlist.yaml,/v1/serviceAllowlist/addresses/add,addAllowlistedCidrs,add_allowlisted_cidrs,post,CidrList,serviceAllowlistManagement,service_allowlist_management,addresses,add,exec,,Allowlist CIDRs/IP addresses.
@@ -402,7 +402,7 @@ slos.yaml,/v1/slos/root,getSlosLibraryRoot,get_slos_library_root,get,SlosLibrary
 slos.yaml,/v1/slos/path,slosGetByPath,slos_get_by_path,get,SlosLibraryBaseResponse,slosLibraryManagement,slos_library_management,slos,get_by_path,select,,Read a slo or folder by its path.
 slos.yaml,/v1/slos/search,slosSearch,slos_search,get,SlosSearchResponse,slosLibraryManagement,slos_library_management,search,list,select,,Search for a slo or folder.
 slos.yaml,/v1/slos/{id},slosReadById,slos_read_by_id,get,SlosLibraryBaseResponse,slosLibraryManagement,slos_library_management,slos,get,select,,Get a slo or folder.
-slos.yaml,/v1/slos/{id},slosUpdateById,slos_update_by_id,put,SlosLibraryBaseResponse,slosLibraryManagement,slos_library_management,slos,update,update,,"Update a slo or folder.
+slos.yaml,/v1/slos/{id},slosUpdateById,slos_update_by_id,put,SlosLibraryBaseResponse,slosLibraryManagement,slos_library_management,slos,replace,replace,,"Update a slo or folder.
 "
 slos.yaml,/v1/slos/{id},slosDeleteById,slos_delete_by_id,delete,,slosLibraryManagement,slos_library_management,slos,delete,delete,,"Delete a slo or folder.
 "
@@ -432,11 +432,11 @@ threat_intel.yaml,/v1/threatIntel/datastore/db,removeDatastore,remove_datastore,
 threat_intel.yaml,/v1/threatIntel/datastore/indicators/normalized,uploadNormalizedIndicators,upload_normalized_indicators,post,,threatIntelIngestProducer,threat_intel_ingest_producer,indicators,upload_normalized,exec,,Uploads indicators in a Sumo normalized format.
 threat_intel.yaml,/v1/threatIntel/datastore/indicators/stix,uploadStixIndicators,upload_stix_indicators,post,UploadStixIndicatorsResponse,threatIntelIngestProducer,threat_intel_ingest_producer,indicators,upload_stix,exec,,Uploads indicators in a STIX 2.x json format.
 threat_intel.yaml,/v1/threatIntel/datastore/indicators,removeIndicators,remove_indicators,delete,,threatIntelIngestProducer,threat_intel_ingest_producer,indicators,remove,exec,,Removes indicators by their IDS
-threat_intel.yaml,/v1/threatIntel/datastore/dataSource/{dataSourceName},dataSourcePropertiesUpdate,data_source_properties_update,put,,threatIntelIngest,threat_intel_ingest,data_sources,update,update,,Updates source properties
+threat_intel.yaml,/v1/threatIntel/datastore/dataSource/{dataSourceName},dataSourcePropertiesUpdate,data_source_properties_update,put,,threatIntelIngest,threat_intel_ingest,data_sources,replace,replace,,Updates source properties
 tokens.yaml,/v1/tokens,listTokens,list_tokens,get,ListTokensBaseResponse,tokensLibraryManagement,tokens_library_management,tokens,list,select,$.data,Get a list of tokens.
 tokens.yaml,/v1/tokens,createToken,create_token,post,TokenBaseResponse,tokensLibraryManagement,tokens_library_management,tokens,create,insert,,Create a token.
 tokens.yaml,/v1/tokens/{id},getToken,get_token,get,TokenBaseResponse,tokensLibraryManagement,tokens_library_management,tokens,get,select,,Get a token.
-tokens.yaml,/v1/tokens/{id},updateToken,update_token,put,TokenBaseResponse,tokensLibraryManagement,tokens_library_management,tokens,update,update,,Update a token.
+tokens.yaml,/v1/tokens/{id},updateToken,update_token,put,TokenBaseResponse,tokensLibraryManagement,tokens_library_management,tokens,replace,replace,,Update a token.
 tokens.yaml,/v1/tokens/{id},deleteToken,delete_token,delete,,tokensLibraryManagement,tokens_library_management,tokens,delete,delete,,Delete a token.
 tracing.yaml,/v1/tracing/tracequery,createTraceQuery,create_trace_query,post,CreateTraceQueryResponse,traces,traces,trace_queries,create,insert,,Run a trace search query asynchronously.
 tracing.yaml,/v1/tracing/tracequery/{queryId},cancelTraceQuery,cancel_trace_query,delete,,traces,traces,trace_queries,delete,delete,,Cancel a trace search query.
@@ -467,12 +467,12 @@ tracing.yaml,/v1/tracing/serviceMap,getServiceMap,get_service_map,get,ServiceMap
 transformation_rules.yaml,/v1/transformationRules,getTransformationRules,get_transformation_rules,get,TransformationRulesResponse,transformationRuleManagement,transformation_rule_management,transformation_rules,list,select,$.data,Get a list of transformation rules.
 transformation_rules.yaml,/v1/transformationRules,createRule,create_rule,post,TransformationRuleResponse,transformationRuleManagement,transformation_rule_management,transformation_rules,create,insert,,Create a new transformation rule.
 transformation_rules.yaml,/v1/transformationRules/{id},getTransformationRule,get_transformation_rule,get,TransformationRuleResponse,transformationRuleManagement,transformation_rule_management,transformation_rules,get,select,,Get a transformation rule.
-transformation_rules.yaml,/v1/transformationRules/{id},updateTransformationRule,update_transformation_rule,put,TransformationRuleResponse,transformationRuleManagement,transformation_rule_management,transformation_rules,update,update,,Update a transformation rule.
+transformation_rules.yaml,/v1/transformationRules/{id},updateTransformationRule,update_transformation_rule,put,TransformationRuleResponse,transformationRuleManagement,transformation_rule_management,transformation_rules,replace,replace,,Update a transformation rule.
 transformation_rules.yaml,/v1/transformationRules/{id},deleteRule,delete_rule,delete,,transformationRuleManagement,transformation_rule_management,transformation_rules,delete,delete,,Delete a transformation rule.
 users.yaml,/v1/users,listUsers,list_users,get,ListUserModelsResponse,userManagement,user_management,users,list,select,$.data,Get a list of users.
 users.yaml,/v1/users,createUser,create_user,post,UserModel,userManagement,user_management,users,create,insert,,Create a new user.
 users.yaml,/v1/users/{id},getUser,get_user,get,UserModel,userManagement,user_management,users,get,select,,Get a user.
-users.yaml,/v1/users/{id},updateUser,update_user,put,UserModel,userManagement,user_management,users,update,update,,Update a user.
+users.yaml,/v1/users/{id},updateUser,update_user,put,UserModel,userManagement,user_management,users,replace,replace,,Update a user.
 users.yaml,/v1/users/{id},deleteUser,delete_user,delete,,userManagement,user_management,users,delete,delete,,Delete a user.
 users.yaml,/v1/users/{id}/email/requestChange,requestChangeEmail,request_change_email,post,,userManagement,user_management,users,request_change_email,exec,,Change email address.
 users.yaml,/v1/users/{id}/password/reset,resetPassword,reset_password,post,,userManagement,user_management,users,reset_password,exec,,Reset password.
@@ -480,14 +480,14 @@ users.yaml,/v1/users/{id}/unlock,unlockUser,unlock_user,post,,userManagement,use
 users.yaml,/v1/users/{id}/mfa/disable,disableMfa,disable_mfa,put,,userManagement,user_management,users,disable_mfa,exec,,Disable MFA for user.
 users.yaml,/v1/users/{id}/resendWelcomeEmail,resendWelcomeEmail,resend_welcome_email,post,,userManagement,user_management,users,resend_welcome_email,exec,,Resend verification email.
 account.yaml,/v1/account/usages/granular/config,getGranularUsageConfig,get_granular_usage_config,get,GranularUsageConfig,granularUsage,granular_usage,granular_usage_config,get,select,,Get GUV attribution configuration.
-account.yaml,/v1/account/usages/granular/config,updateGranularUsageConfig,update_granular_usage_config,put,GranularUsageConfig,granularUsage,granular_usage,granular_usage_config,update,update,,Update GUV attribution configuration.
+account.yaml,/v1/account/usages/granular/config,updateGranularUsageConfig,update_granular_usage_config,put,GranularUsageConfig,granularUsage,granular_usage,granular_usage_config,replace,replace,,Update GUV attribution configuration.
 account.yaml,/v1/account/usages/granular/provision,provisionGranularUsageDashboard,provision_granular_usage_dashboard,post,GranularUsageProvisionResponse,granularUsage,granular_usage,granular_usage_config,provision_dashboard,exec,,Provision or re-provision the GUV dashboard.
 data_pipelines.yaml,/v1/pipelines,listDataPipelines,list_data_pipelines,get,PipelineListResponse,dataPipelineManagement,data_pipeline_management,pipelines,list,select,$.pipelines,Get a list of all data pipelines.
 data_pipelines.yaml,/v1/pipelines,createDataPipeline,create_data_pipeline,post,PipelineDetails,dataPipelineManagement,data_pipeline_management,pipelines,create,insert,,Create a new data pipeline.
 data_pipelines.yaml,/v1/pipelines/metrics,listDataPipelineMetrics,list_data_pipeline_metrics,get,PipelineMetricsListResponse,dataPipelineManagement,data_pipeline_management,pipeline_metrics,list,select,$.pipelines,Get volume metrics for all data pipelines.
 data_pipelines.yaml,/v1/pipelines/validate,validateDataPipeline,validate_data_pipeline,post,PipelineValidateResponse,dataPipelineManagement,data_pipeline_management,pipelines,validate,exec,,"Validate pipeline metadata, processing group nodes, or router nodes."
 data_pipelines.yaml,/v1/pipelines/{pipelineId},getDataPipeline,get_data_pipeline,get,PipelineDetails,dataPipelineManagement,data_pipeline_management,pipelines,get,select,,Get a data pipeline by ID.
-data_pipelines.yaml,/v1/pipelines/{pipelineId},updateDataPipeline,update_data_pipeline,put,PipelineDetails,dataPipelineManagement,data_pipeline_management,pipelines,update,update,,Update a data pipeline.
+data_pipelines.yaml,/v1/pipelines/{pipelineId},updateDataPipeline,update_data_pipeline,put,PipelineDetails,dataPipelineManagement,data_pipeline_management,pipelines,replace,replace,,Update a data pipeline.
 data_pipelines.yaml,/v1/pipelines/{pipelineId},deleteDataPipeline,delete_data_pipeline,delete,PipelineListResponse,dataPipelineManagement,data_pipeline_management,pipelines,delete,delete,,Delete a data pipeline.
 data_pipelines.yaml,/v1/pipelines/reorder,reorderDataPipelines,reorder_data_pipelines,post,PipelineListResponse,dataPipelineManagement,data_pipeline_management,pipelines,reorder,exec,,Reorder data pipelines.
 data_pipelines.yaml,/v1/pipelines/{pipelineId}/enable,enableDataPipeline,enable_data_pipeline,patch,,dataPipelineManagement,data_pipeline_management,pipelines,enable,exec,,Enable a data pipeline.
@@ -503,5 +503,5 @@ threat_intel.yaml,/v1/threatIndicators,listIndicators,list_indicators,get,Indica
 threat_intel.yaml,/v1/threatIndicators/bulkDelete,bulkDeleteIndicators,bulk_delete_indicators,post,BulkDeleteResponse,threatIndicatorQuery,threat_indicator_query,threat_indicators,bulk_delete,exec,,Delete up to 100 indicators in one call
 threat_intel.yaml,/v1/threatIndicators/indicatorTypes,getIndicatorTypes,get_indicator_types,get,IndicatorTypesResponse,threatIndicatorQuery,threat_indicator_query,indicator_types,get,select,,Get distinct threat indicator types
 threat_intel.yaml,/v1/threatIndicators/{id},getIndicatorById,get_indicator_by_id,get,Indicator,threatIndicatorQuery,threat_indicator_query,threat_indicators,get,select,,Get a single indicator by id
-threat_intel.yaml,/v1/threatIndicators/{id},updateIndicator,update_indicator,put,UpdateIndicatorAcceptedResponse,threatIndicatorQuery,threat_indicator_query,threat_indicators,update,update,,Override confidence and/or expiration (TTL)
+threat_intel.yaml,/v1/threatIndicators/{id},updateIndicator,update_indicator,put,UpdateIndicatorAcceptedResponse,threatIndicatorQuery,threat_indicator_query,threat_indicators,replace,replace,,Override confidence and/or expiration (TTL)
 threat_intel.yaml,/v1/threatIndicators/{id},deleteIndicator,delete_indicator,delete,,threatIndicatorQuery,threat_indicator_query,threat_indicators,delete,delete,,Delete a single indicator

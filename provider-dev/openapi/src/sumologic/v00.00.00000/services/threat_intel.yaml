@@ -1365,7 +1365,7 @@ components:
       name: data_sources
       title: Data Sources
       methods:
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1380,10 +1380,10 @@ components:
       sqlVerbs:
         select: []
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/data_sources/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/data_sources/methods/replace'
     threat_indicators:
       id: sumologic.threat_intel.threat_indicators
       name: threat_indicators
@@ -1418,7 +1418,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1443,11 +1443,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/threat_indicators/methods/get'
           - $ref: '#/components/x-stackQL-resources/threat_indicators/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/threat_indicators/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/threat_indicators/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/threat_indicators/methods/replace'
     indicator_types:
       id: sumologic.threat_intel.indicator_types
       name: indicator_types

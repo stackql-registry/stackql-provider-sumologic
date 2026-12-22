@@ -270,8 +270,8 @@ The following methods are available for this resource:
     <td>Create a new data pipeline with the specified processor groups. The pipeline order is assigned automatically by the system and the new pipeline is appended at the last position in the execution sequence. Use the reorder API to change the pipeline order after creation.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-pipeline_id"><code>pipeline_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-nodes"><code>nodes</code></a>, <a href="#parameter-pipeline_type"><code>pipeline_type</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td></td>
     <td>Updates an existing data pipeline. The full pipeline definition must be provided. The request is saved as the pipeline's draft and replaces the previous draft; the published version is not changed until the pipeline is published. Nodes and processors are identified by name. Their ids are optional, are stored in the draft as sent, and have no effect until publish. Pipeline order cannot be changed via this API.</td>
@@ -546,20 +546,20 @@ version
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates an existing data pipeline. The full pipeline definition must be provided. The request is saved as the pipeline's draft and replaces the previous draft; the published version is not changed until the pipeline is published. Nodes and processors are identified by name. Their ids are optional, are stored in the draft as sent, and have no effect until publish. Pipeline order cannot be changed via this API.
 
 ```sql
-UPDATE sumologic.data_pipelines.pipelines
+REPLACE sumologic.data_pipelines.pipelines
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

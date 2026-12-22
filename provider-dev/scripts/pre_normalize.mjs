@@ -22,7 +22,7 @@
 //    in the request body description and examples: `confidence` (integer
 //    0-100) and `validUntil` (future ISO-8601 date-time, or null for never
 //    expires); other keys are ignored. A free-form body gives
-//    threat_indicators.update no settable columns, so those two documented
+//    threat_indicators.replace no settable columns, so those two documented
 //    keys are declared as properties. Applied only while the vendor schema
 //    has no properties of its own; a missing operation fails the run.
 //
