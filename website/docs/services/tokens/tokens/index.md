@@ -279,7 +279,7 @@ type,
 version
 FROM sumologic.tokens.tokens
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -300,7 +300,7 @@ status,
 type,
 version
 FROM sumologic.tokens.tokens
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -400,7 +400,7 @@ type = '{{ type }}',
 version = {{ version }}
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND name = '{{ name }}' --required
 AND status = '{{ status }}' --required
 AND type = '{{ type }}' --required
@@ -436,7 +436,7 @@ Delete a token with the given identifier in the token library.
 ```sql
 DELETE FROM sumologic.tokens.tokens
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

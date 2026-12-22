@@ -164,7 +164,7 @@ status_message
 FROM sumologic.content.delete_jobs
 WHERE id = '{{ id }}' -- required
 AND job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND is_admin_mode = '{{ is_admin_mode }}'
 ;
 ```
@@ -189,7 +189,7 @@ Start an asynchronous content deletion job with the given identifier.
 ```sql
 EXEC sumologic.content.delete_jobs.start 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}'
 ;
 ```

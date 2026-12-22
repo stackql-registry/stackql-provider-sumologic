@@ -186,7 +186,7 @@ modified_by,
 subdomain,
 url
 FROM sumologic.account.subdomain
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -259,7 +259,7 @@ UPDATE sumologic.account.subdomain
 SET 
 subdomain = '{{ subdomain }}'
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND subdomain = '{{ subdomain }}' --required
 RETURNING
 created_at,
@@ -287,7 +287,7 @@ Delete the configured subdomain.
 
 ```sql
 DELETE FROM sumologic.account.subdomain
-WHERE region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -311,7 +311,7 @@ Send an email with the subdomain information for a user with the given email add
 ```sql
 EXEC sumologic.account.subdomain.recover 
 @email='{{ email }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

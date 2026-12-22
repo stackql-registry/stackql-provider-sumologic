@@ -169,7 +169,7 @@ service_color,
 start_offset
 FROM sumologic.tracing.critical_paths
 WHERE trace_id = '{{ trace_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;

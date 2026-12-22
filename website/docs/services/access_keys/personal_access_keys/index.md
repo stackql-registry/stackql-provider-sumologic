@@ -94,7 +94,7 @@ A list of all access keys that belong to the user making the request.
 <tr>
     <td><CopyableCode code="last_used" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Last used timestamp in UTC.  &lt;br /&gt; **Note:** Property not in use, it is part of an upcoming feature. (example: 2018-10-16T09:10:00.000Z) (wire: lastUsed)</td>
+    <td>Last used timestamp in UTC.  <br /> **Note:** Property not in use, it is part of an upcoming feature. (example: 2018-10-16T09:10:00.000Z) (wire: lastUsed)</td>
 </tr>
 <tr>
     <td><CopyableCode code="modified_at" /></td>
@@ -189,7 +189,7 @@ modified_at,
 modified_by,
 scopes
 FROM sumologic.access_keys.personal_access_keys
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

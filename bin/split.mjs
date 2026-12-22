@@ -14,6 +14,11 @@
 // provider-utils split() cleans its output dir on every call, so the spec is
 // split into a temp dir and copied into --output-dir once the run validated.
 //
+// The deterministic repairs in provider-dev/scripts/lib/spec_fixes.mjs (the
+// ones record_spec_pin.mjs validates with) are applied to the vendor spec
+// first; when any applies, the repaired document is written to the temp dir
+// and split from there - the pinned download is never edited.
+//
 // Usage:
 //   node bin/split.mjs [--api-doc provider-dev/downloaded/sumologic-api.yaml]
 //     [--collectors-doc provider-dev/downloaded/sumologic-collector-management-api.yaml]
@@ -25,6 +30,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import yaml from 'js-yaml';
 import { providerdev } from '@stackql/provider-utils';
+import { applySpecFixes, logSpecFixes } from '../provider-dev/scripts/lib/spec_fixes.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -80,10 +86,21 @@ const svcDiscriminatorFn = (pathKey, operationId, tags) => {
 };
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'stackql-split-'));
+const fixDir = fs.mkdtempSync(path.join(os.tmpdir(), 'stackql-split-fixed-'));
 const written = [];
 try {
+  // repair the vendor spec in memory (lib/spec_fixes.mjs); split reads files,
+  // so a repaired document is written beside the split output
+  const apiObj = yaml.load(fs.readFileSync(apiDoc, 'utf8'));
+  const fixes = applySpecFixes(apiObj);
+  logSpecFixes(fixes);
+  let splitSource = apiDoc;
+  if (Object.values(fixes).some((n) => n > 0)) {
+    splitSource = path.join(fixDir, path.basename(apiDoc));
+    fs.writeFileSync(splitSource, yaml.dump(apiObj, { lineWidth: -1, noRefs: true }));
+  }
   const result = await providerdev.split({
-    apiDoc,
+    apiDoc: splitSource,
     providerName,
     outputDir: tmpDir,
     svcDiscriminator: 'function',
@@ -130,6 +147,7 @@ try {
   written.push(`${COLLECTORS_SERVICE}.yaml`);
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
+  fs.rmSync(fixDir, { recursive: true, force: true });
 }
 
 const missingDesc = written.map((f) => f.replace(/\.yaml$/, '')).filter((s) => !descriptions[s]);

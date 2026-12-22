@@ -141,7 +141,7 @@ billed_format
 FROM sumologic.tracing.span_billing_info
 WHERE trace_id = '{{ trace_id }}' -- required
 AND span_id = '{{ span_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

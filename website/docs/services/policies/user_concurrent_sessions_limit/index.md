@@ -136,7 +136,7 @@ SELECT
 enabled,
 max_concurrent_sessions
 FROM sumologic.policies.user_concurrent_sessions_limit
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -161,7 +161,7 @@ SET
 enabled = {{ enabled }},
 max_concurrent_sessions = {{ max_concurrent_sessions }}
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND enabled = {{ enabled }} --required
 RETURNING
 enabled,

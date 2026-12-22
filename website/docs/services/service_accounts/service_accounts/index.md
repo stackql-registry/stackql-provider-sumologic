@@ -242,12 +242,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-delete_content">
     <td><CopyableCode code="delete_content" /></td>
     <td><code>boolean</code></td>
-    <td>Whether to delete content from the deleted service account or not. &lt;br /&gt; **Warning:** If `deleteContent` is set to `true`, all of the content for the service account being  deleted is permanently deleted and cannot be recovered. (wire: deleteContent)</td>
+    <td>Whether to delete content from the deleted service account or not. <br /> **Warning:** If `deleteContent` is set to `true`, all of the content for the service account being  deleted is permanently deleted and cannot be recovered. (wire: deleteContent)</td>
 </tr>
 <tr id="parameter-transfer_to">
     <td><CopyableCode code="transfer_to" /></td>
     <td><code>string</code></td>
-    <td>Identifier of a user/service account to receive the transfer of content from the deleted service account. &lt;br /&gt; **Note:** If `deleteContent` is not set to `true`, and no user identifier is specified in `transferTo`, content from the deleted service account is transferred to the executing user. (wire: transferTo)</td>
+    <td>Identifier of a user/service account to receive the transfer of content from the deleted service account. <br /> **Note:** If `deleteContent` is not set to `true`, and no user identifier is specified in `transferTo`, content from the deleted service account is transferred to the executing user. (wire: transferTo)</td>
 </tr>
 </tbody>
 </table>
@@ -278,7 +278,7 @@ modified_by,
 role_ids
 FROM sumologic.service_accounts.service_accounts
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -298,7 +298,7 @@ modified_at,
 modified_by,
 role_ids
 FROM sumologic.service_accounts.service_accounts
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -391,7 +391,7 @@ role_ids = '{{ role_ids }}',
 email = '{{ email }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 RETURNING
 id,
 name,
@@ -422,7 +422,7 @@ Delete a service account with the given identifier from the organization and tra
 ```sql
 DELETE FROM sumologic.service_accounts.service_accounts
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND transfer_to = '{{ transfer_to }}'
 AND delete_content = '{{ delete_content }}'
 ;

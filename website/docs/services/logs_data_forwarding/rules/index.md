@@ -311,7 +311,7 @@ modified_by,
 payload_schema
 FROM sumologic.logs_data_forwarding.rules
 WHERE index_id = '{{ index_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -334,7 +334,7 @@ modified_at,
 modified_by,
 payload_schema
 FROM sumologic.logs_data_forwarding.rules
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -449,7 +449,7 @@ payload_schema = '{{ payload_schema }}',
 format = '{{ format }}'
 WHERE 
 index_id = '{{ index_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 RETURNING
 id,
 destination_id,
@@ -482,7 +482,7 @@ Delete an S3 data forwarding rule by its Partition or Scheduled View identifier.
 ```sql
 DELETE FROM sumologic.logs_data_forwarding.rules
 WHERE index_id = '{{ index_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

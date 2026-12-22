@@ -147,7 +147,7 @@ message
 FROM sumologic.content_sync.sync_job_results
 WHERE job_id = '{{ job_id }}' -- required
 AND status = '{{ status }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

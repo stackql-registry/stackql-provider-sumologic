@@ -67,6 +67,11 @@ Definition of the lookup table.
     <td>The parent-folder-path identifier of the lookup table in the Library. (example: 0000000001C41EE4) (wire: parentFolderId)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="columns" /></td>
+    <td><code>array</code></td>
+    <td>The secondary keys of the lookup table. Each entry is the list of field names (columns) that make up one secondary key.</td>
+</tr>
+<tr>
     <td><CopyableCode code="content_path" /></td>
     <td><code>string</code></td>
     <td>Address/path of the parent folder of this lookup table in content library. For example, a lookup table existing  in the personal/lookupTable folder for user johndoe would be: /Library/Users/johndoe@acme.com/lookupTable (example: /Library/Users/johndoe@acme.com/lookupTable) (wire: contentPath)</td>
@@ -117,6 +122,11 @@ Definition of the lookup table.
     <td>The action that needs to be taken when the size limit is reached for the table. The possible values can be `StopIncomingMessages` or `DeleteOldData`. DeleteOldData will start deleting old data once size limit is reached whereas StopIncomingMessages will discard all the updates made to the lookup table once size limit is reached. (pattern: &lt;code&gt;^(StopIncomingMessages|DeleteOldData)$&lt;/code&gt;, example: DeleteOldData, default: StopIncomingMessages, x-pattern-message: must be either `StopIncomingMessages` or `DeleteOldData`) (wire: sizeLimitAction)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="table_type" /></td>
+    <td><code>string</code></td>
+    <td>The kind of lookup table. `STANDARD` is a table created with the lookup table API or in the Library. `LEGACY` is a table in the older format of the save (Classic) operator. `UNKNOWN` is a table with a storage type this version does not recognize. More values may be added later, so treat any value you do not recognize as unsupported. (example: STANDARD) (wire: tableType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="ttl" /></td>
     <td><code>integer (int32)</code></td>
     <td>A time to live for each entry in the lookup table (in minutes). 365 days is the maximum time to live for each entry that you can specify. Setting it to 0 means that the records will not expire automatically.</td>
@@ -146,14 +156,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Get a lookup table for the given identifier.</td>
+    <td>Get a lookup table for the given identifier. The identifier is the content id of the lookup table in the Library. The caller needs read permission on the lookup table.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-parent_folder_id"><code>parent_folder_id</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-fields"><code>fields</code></a>, <a href="#parameter-primary_keys"><code>primary_keys</code></a></td>
     <td></td>
-    <td>Create a new lookup table by providing a schema and specifying its configuration. Providing parentFolderId&lt;br /&gt; is mandatory. Use the getItemByPath endpoint to get content id of a path.&lt;br /&gt;Please check Content management API and Folder management API for all available options.</td>
+    <td>Create a new lookup table by providing a schema and specifying its configuration. Providing parentFolderId<br /> is mandatory. Use the getItemByPath endpoint to get content id of a path.<br />Please check Content management API and Folder management API for all available options.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -167,7 +177,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Delete a lookup table completely. &lt;br /&gt; **Warning:** `This operation cannot be undone`.</td>
+    <td>Delete a lookup table completely. <br /> **Warning:** `This operation cannot be undone`.</td>
 </tr>
 <tr>
     <td><a href="#truncate"><CopyableCode code="truncate" /></a></td>
@@ -229,13 +239,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a lookup table for the given identifier.
+Get a lookup table for the given identifier. The identifier is the content id of the lookup table in the Library. The caller needs read permission on the lookup table.
 
 ```sql
 SELECT
 id,
 name,
 parent_folder_id,
+columns,
 content_path,
 created_at,
 created_by,
@@ -246,10 +257,11 @@ modified_by,
 primary_keys,
 size,
 size_limit_action,
+table_type,
 ttl
 FROM sumologic.lookup_tables.lookup_tables
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -267,7 +279,7 @@ AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
 >
 <TabItem value="create">
 
-Create a new lookup table by providing a schema and specifying its configuration. Providing parentFolderId&lt;br /&gt; is mandatory. Use the getItemByPath endpoint to get content id of a path.&lt;br /&gt;Please check Content management API and Folder management API for all available options.
+Create a new lookup table by providing a schema and specifying its configuration. Providing parentFolderId<br /> is mandatory. Use the getItemByPath endpoint to get content id of a path.<br />Please check Content management API and Folder management API for all available options.
 
 ```sql
 INSERT INTO sumologic.lookup_tables.lookup_tables (
@@ -293,6 +305,7 @@ RETURNING
 id,
 name,
 parent_folder_id,
+columns,
 content_path,
 created_at,
 created_by,
@@ -303,6 +316,7 @@ modified_by,
 primary_keys,
 size,
 size_limit_action,
+table_type,
 ttl
 ;
 ```
@@ -374,13 +388,14 @@ description = '{{ description }}',
 size_limit_action = '{{ size_limit_action }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND description = '{{ description }}' --required
 AND ttl = '{{ ttl }}' --required
 RETURNING
 id,
 name,
 parent_folder_id,
+columns,
 content_path,
 created_at,
 created_by,
@@ -391,6 +406,7 @@ modified_by,
 primary_keys,
 size,
 size_limit_action,
+table_type,
 ttl;
 ```
 </TabItem>
@@ -407,12 +423,12 @@ ttl;
 >
 <TabItem value="delete">
 
-Delete a lookup table completely. &lt;br /&gt; **Warning:** `This operation cannot be undone`.
+Delete a lookup table completely. <br /> **Warning:** `This operation cannot be undone`.
 
 ```sql
 DELETE FROM sumologic.lookup_tables.lookup_tables
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -438,7 +454,7 @@ Delete all data from a lookup table.
 ```sql
 EXEC sumologic.lookup_tables.lookup_tables.truncate 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -449,7 +465,7 @@ Insert or update a row of a lookup table with the given identifier. A new row is
 ```sql
 EXEC sumologic.lookup_tables.lookup_tables.upsert_row 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "row": "{{ row }}"
@@ -464,7 +480,7 @@ Delete a row from lookup table by providing the row's primary keys' values. The 
 ```sql
 EXEC sumologic.lookup_tables.lookup_tables.delete_row 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "primaryKey": "{{ primaryKey }}"

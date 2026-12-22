@@ -78,6 +78,10 @@ const RULES = [
   { service: 'account', re: /^\/account\/accountOwner$/, resource: 'account_owner', method: 'get', sqlVerb: 'select' },
   { service: 'account', re: /^\/account\/status$/, resource: 'status', method: 'get', sqlVerb: 'select' },
   { service: 'account', verb: 'post', re: /^\/account\/subdomain\/recover$/, resource: 'subdomain', method: 'recover', sqlVerb: 'exec' },
+  // granular usage (GUV) attribution config - granularUsage tag, 2026-12 refresh
+  { service: 'account', verb: 'get', re: /^\/account\/usages\/granular\/config$/, resource: 'granular_usage_config', method: 'get', sqlVerb: 'select' },
+  { service: 'account', verb: 'put', re: /^\/account\/usages\/granular\/config$/, resource: 'granular_usage_config', method: 'update', sqlVerb: 'update' },
+  { service: 'account', verb: 'post', re: /^\/account\/usages\/granular\/provision$/, resource: 'granular_usage_config', method: 'provision_dashboard', sqlVerb: 'exec' },
   { service: 'account', re: /^\/account\/subdomain$/, resource: 'subdomain' },
   { service: 'account', verb: 'post', re: /^\/account\/usage\/report$/, resource: 'usage_reports', method: 'create', sqlVerb: 'insert' },
   { service: 'account', re: /^\/account\/usage\/report\/\{\}\/status$/, resource: 'usage_reports', method: 'get', sqlVerb: 'select' },
@@ -165,6 +169,20 @@ const RULES = [
   { service: 'dashboards', re: /^\/dashboards\/reportJobs\/\{\}\/status$/, resource: 'report_jobs', method: 'get', sqlVerb: 'select' },
   { service: 'dashboards', re: /^\/dashboards\/reportJobs\/\{\}\/result$/, ...SKIP('binary_pdf_response') },
   { service: 'dashboards', re: /^\/dashboards(\/\{\})?$/, resource: 'dashboards', listKey: '$.dashboards' },
+  // ---- data_pipelines (dataPipelineManagement tag, 2026-12 refresh). The
+  // pipeline lifecycle actions are EXEC methods on pipelines; the metadata
+  // PATCH is EXEC too because the PUT already holds pipelines.update on the
+  // same [pipelineId] signature
+  { service: 'data_pipelines', re: /^\/pipelines\/metrics$/, resource: 'pipeline_metrics', method: 'list', sqlVerb: 'select', objectKey: '$.pipelines' },
+  { service: 'data_pipelines', re: /^\/pipelines\/validate$/, resource: 'pipelines', method: 'validate', sqlVerb: 'exec' },
+  { service: 'data_pipelines', re: /^\/pipelines\/reorder$/, resource: 'pipelines', method: 'reorder', sqlVerb: 'exec' },
+  { service: 'data_pipelines', re: /^\/pipelines\/test$/, resource: 'pipelines', method: 'test', sqlVerb: 'exec' },
+  { service: 'data_pipelines', re: /^\/pipelines\/\{\}\/enable$/, resource: 'pipelines', method: 'enable', sqlVerb: 'exec' },
+  { service: 'data_pipelines', re: /^\/pipelines\/\{\}\/disable$/, resource: 'pipelines', method: 'disable', sqlVerb: 'exec' },
+  { service: 'data_pipelines', re: /^\/pipelines\/\{\}\/publish$/, resource: 'pipelines', method: 'publish', sqlVerb: 'exec' },
+  { service: 'data_pipelines', re: /^\/pipelines\/\{\}\/draft$/, resource: 'pipelines', method: 'discard_draft', sqlVerb: 'exec' },
+  { service: 'data_pipelines', re: /^\/pipelines\/\{\}\/metadata$/, resource: 'pipelines', method: 'update_metadata', sqlVerb: 'exec' },
+  { service: 'data_pipelines', re: /^\/pipelines(\/\{\})?$/, resource: 'pipelines', listKey: '$.pipelines' },
   // ---- data_deletion_rules
   { service: 'data_deletion_rules', re: /^\/dataDeletionRules\/\{\}\/cancel$/, resource: 'data_deletion_rules', method: 'cancel', sqlVerb: 'exec' },
   { service: 'data_deletion_rules', re: /^\/dataDeletionRules\/\{\}\/delete$/, resource: 'data_deletion_rules', method: 'delete', sqlVerb: 'delete' },
@@ -282,6 +300,10 @@ const RULES = [
   { service: 'scim', verb: 'put', re: /^\/scim\/Users\/\{\}$/, resource: 'users', method: 'replace', sqlVerb: 'replace' },
   { service: 'scim', re: /^\/scim\/Users(\/\{\})?$/, resource: 'users' },
   // ---- search_jobs
+  // v2 actions added in the 2026-12 refresh
+  { service: 'search_jobs', re: /^\/search\/jobs\/schemaFields$/, resource: 'search_jobs', method: 'get_schema_fields', sqlVerb: 'exec' },
+  { service: 'search_jobs', re: /^\/search\/jobs\/\{\}\/background$/, resource: 'search_jobs', method: 'run_in_background', sqlVerb: 'exec' },
+  { service: 'search_jobs', re: /^\/search\/jobs\/\{\}\/rename$/, resource: 'search_jobs', method: 'rename', sqlVerb: 'exec' },
   { service: 'search_jobs', re: /^\/search\/jobs\/\{\}\/messages$/, resource: 'messages', method: 'list', sqlVerb: 'select', objectKey: '$.messages' },
   { service: 'search_jobs', re: /^\/search\/jobs\/\{\}\/records$/, resource: 'records', method: 'list', sqlVerb: 'select', objectKey: '$.records' },
   { service: 'search_jobs', re: /^\/search\/jobs(\/\{\})?$/, resource: 'search_jobs' },
@@ -306,8 +328,15 @@ const RULES = [
   // ---- threat_intel
   { service: 'threat_intel', re: /^\/threatIntel\/datastore\/dataSource\/\{\}$/, resource: 'data_sources', method: 'update', sqlVerb: 'update' },
   { service: 'threat_intel', re: /^\/threatIntel\/datastore\/db$/, resource: 'datastore', singleton: true },
-  { service: 'threat_intel', verb: 'get', re: /^\/threatIntel\/datastore\/retentionPeriod$/, resource: 'retention_period', method: 'get', sqlVerb: 'select' },
-  { service: 'threat_intel', verb: 'post', re: /^\/threatIntel\/datastore\/retentionPeriod$/, resource: 'retention_period', method: 'update', sqlVerb: 'update' },
+  // the threat indicator catalog (threatIndicatorQuery tag, 2026-12 refresh;
+  // the retentionPeriod GET/POST were retired upstream in the same refresh).
+  // The list pages by page number (page, size), which token pagination
+  // cannot express: both are plain WHERE parameters. indicatorTypes returns
+  // a string array, so it is one row (total_count, types)
+  { service: 'threat_intel', re: /^\/threatIndicators\/indicatorTypes$/, resource: 'indicator_types', method: 'get', sqlVerb: 'select' },
+  { service: 'threat_intel', re: /^\/threatIndicators\/bulkDelete$/, resource: 'threat_indicators', method: 'bulk_delete', sqlVerb: 'exec' },
+  { service: 'threat_intel', verb: 'get', re: /^\/threatIndicators$/, resource: 'threat_indicators', method: 'list', sqlVerb: 'select', objectKey: '$.data' },
+  { service: 'threat_intel', re: /^\/threatIndicators(\/\{\})?$/, resource: 'threat_indicators' },
   { service: 'threat_intel', verb: 'delete', re: /^\/threatIntel\/datastore\/indicators$/, resource: 'indicators', method: 'remove', sqlVerb: 'exec' },
   { service: 'threat_intel', re: /^\/threatIntel\/datastore\/indicators\/normalized$/, resource: 'indicators', method: 'upload_normalized', sqlVerb: 'exec' },
   { service: 'threat_intel', re: /^\/threatIntel\/datastore\/indicators\/stix$/, resource: 'indicators', method: 'upload_stix', sqlVerb: 'exec' },

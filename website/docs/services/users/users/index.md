@@ -317,7 +317,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-delete_content">
     <td><CopyableCode code="delete_content" /></td>
     <td><code>boolean</code></td>
-    <td>Whether to delete content from the deleted user or not. &lt;br /&gt; **Warning:** If `deleteContent` is set to `true`, all of the content for the user being deleted is permanently deleted and cannot be recovered. (wire: deleteContent)</td>
+    <td>Whether to delete content from the deleted user or not. <br /> **Warning:** If `deleteContent` is set to `true`, all of the content for the user being deleted is permanently deleted and cannot be recovered. (wire: deleteContent)</td>
 </tr>
 <tr id="parameter-email">
     <td><CopyableCode code="email" /></td>
@@ -347,7 +347,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-transfer_to">
     <td><CopyableCode code="transfer_to" /></td>
     <td><code>string</code></td>
-    <td>Identifier of the user to receive the transfer of content from the deleted user. &lt;br /&gt; **Note:** If `deleteContent` is not set to `true`, and no user identifier is specified in `transferTo`, content from the deleted user is transferred to the executing user. (wire: transferTo)</td>
+    <td>Identifier of the user to receive the transfer of content from the deleted user. <br /> **Note:** If `deleteContent` is not set to `true`, and no user identifier is specified in `transferTo`, content from the deleted user is transferred to the executing user. (wire: transferTo)</td>
 </tr>
 </tbody>
 </table>
@@ -382,7 +382,7 @@ modified_by,
 role_ids
 FROM sumologic.users.users
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -406,7 +406,7 @@ modified_at,
 modified_by,
 role_ids
 FROM sumologic.users.users
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 AND sort_by = '{{ sort_by }}'
@@ -514,7 +514,7 @@ is_active = {{ is_active }},
 role_ids = '{{ role_ids }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND first_name = '{{ first_name }}' --required
 AND last_name = '{{ last_name }}' --required
 RETURNING
@@ -551,7 +551,7 @@ Delete a user with the given identifier from the organization and transfer their
 ```sql
 DELETE FROM sumologic.users.users
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND transfer_to = '{{ transfer_to }}'
 AND delete_content = '{{ delete_content }}'
 ;
@@ -581,7 +581,7 @@ An email with an activation link is sent to the user’s new email address. The 
 ```sql
 EXEC sumologic.users.users.request_change_email 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "email": "{{ email }}"
@@ -596,7 +596,7 @@ Reset a user's password.
 ```sql
 EXEC sumologic.users.users.reset_password 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -607,7 +607,7 @@ Unlock another user's account.
 ```sql
 EXEC sumologic.users.users.unlock 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -618,7 +618,7 @@ Disable multi-factor authentication for given user.
 ```sql
 EXEC sumologic.users.users.disable_mfa 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "email": "{{ email }}", 
@@ -634,7 +634,7 @@ Resend the welcome email to a user.
 ```sql
 EXEC sumologic.users.users.resend_welcome_email 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

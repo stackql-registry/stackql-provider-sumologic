@@ -297,7 +297,7 @@ x_509cert_1,
 x_509cert_2,
 x_509cert_3
 FROM sumologic.saml.identity_providers
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -518,7 +518,7 @@ disable_requested_authn_context = {{ disable_requested_authn_context }},
 is_redirect_binding = {{ is_redirect_binding }}
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND configuration_name = '{{ configuration_name }}' --required
 AND issuer = '{{ issuer }}' --required
 AND x_509cert_1 = '{{ x_509cert_1 }}' --required
@@ -569,7 +569,7 @@ Delete a SAML configuration with the given identifier from the organization.
 ```sql
 DELETE FROM sumologic.saml.identity_providers
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

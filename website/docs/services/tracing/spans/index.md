@@ -80,7 +80,7 @@ Details of the span with the given identifier.
 <tr>
     <td><CopyableCode code="error_message" /></td>
     <td><code>string</code></td>
-    <td>Produced error message (could be a stack trace, database error code, ..) (example: Exception in thread "local&#91;9&#93;" java.lang.OutOfMemoryError: Java heap space&lt;br /&gt;    at my.app.force.fields.SpaceShipForceField.main(SpaceShipForceField.java:17)&lt;br /&gt;) (wire: errorMessage)</td>
+    <td>Produced error message (could be a stack trace, database error code, ..) (example: Exception in thread "local&#91;9&#93;" java.lang.OutOfMemoryError: Java heap space<br />    at my.app.force.fields.SpaceShipForceField.main(SpaceShipForceField.java:17)<br />) (wire: errorMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="events" /></td>
@@ -376,7 +376,7 @@ status
 FROM sumologic.tracing.spans
 WHERE trace_id = '{{ trace_id }}' -- required
 AND span_id = '{{ span_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -404,7 +404,7 @@ started_at,
 status
 FROM sumologic.tracing.spans
 WHERE trace_id = '{{ trace_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;

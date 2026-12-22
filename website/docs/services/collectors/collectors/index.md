@@ -549,7 +549,7 @@ target_cpu,
 time_zone
 FROM sumologic.collectors.collectors
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -582,7 +582,7 @@ target_cpu,
 time_zone
 FROM sumologic.collectors.collectors
 WHERE name = '{{ name }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -614,7 +614,7 @@ source_sync_mode,
 target_cpu,
 time_zone
 FROM sumologic.collectors.collectors
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND filter = '{{ filter }}'
 AND limit = '{{ limit }}'
 AND offset = '{{ offset }}'
@@ -709,7 +709,7 @@ SET
 collector = '{{ collector }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND collector = '{{ collector }}' --required
 AND if-_match = '{{ if-_match}}'
 RETURNING
@@ -734,7 +734,7 @@ Delete the Collector with the specified identifier.
 ```sql
 DELETE FROM sumologic.collectors.collectors
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

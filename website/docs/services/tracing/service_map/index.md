@@ -129,7 +129,7 @@ SELECT
 edges,
 nodes
 FROM sumologic.tracing.service_map
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

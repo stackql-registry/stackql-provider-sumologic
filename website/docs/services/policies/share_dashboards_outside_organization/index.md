@@ -130,7 +130,7 @@ Get the Share Dashboards Outside Organization policy. This policy allows users t
 SELECT
 enabled
 FROM sumologic.policies.share_dashboards_outside_organization
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -154,7 +154,7 @@ UPDATE sumologic.policies.share_dashboards_outside_organization
 SET 
 enabled = {{ enabled }}
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND enabled = {{ enabled }} --required
 RETURNING
 enabled;

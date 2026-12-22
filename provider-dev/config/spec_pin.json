@@ -5,12 +5,15 @@
       "filename": "sumologic-api.yaml",
       "openapi": "3.0.0",
       "spec_version": "1.0.0",
-      "paths": 305,
-      "operations": 443,
-      "tags": 58,
-      "sha256": "111fdae618b1b5a42bb897bd64d5e8f4084fa9a79397d56dc1038e86bbc020c5",
-      "bytes": 1404982,
-      "fetched": "2026-09-14"
+      "paths": 324,
+      "operations": 467,
+      "tags": 61,
+      "sha256": "e8c8f8cc04a11f7a89d898d2e6f44cca81a30ede0e89e732030e0f997a9efe28",
+      "fixes": {
+        "private_dangling_ref_removed": 1
+      },
+      "bytes": 1585059,
+      "fetched": "2026-12-22"
     }
   }
 }

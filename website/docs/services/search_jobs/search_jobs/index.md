@@ -177,6 +177,27 @@ The following methods are available for this resource:
     <td></td>
     <td>Use the search job identifier to delete the search job.</td>
 </tr>
+<tr>
+    <td><a href="#get_schema_fields"><CopyableCode code="get_schema_fields" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-query"><code>query</code></a></td>
+    <td></td>
+    <td>Parse a search query and return the fields it produces, without running the search.</td>
+</tr>
+<tr>
+    <td><a href="#run_in_background"><CopyableCode code="run_in_background" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td><a href="#parameter-name"><code>name</code></a></td>
+    <td>Use the search job identifier to put the search job in the background (pin it), optionally naming it.</td>
+</tr>
+<tr>
+    <td><a href="#rename"><CopyableCode code="rename" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a></td>
+    <td></td>
+    <td>Use the search job identifier to rename the search job.</td>
+</tr>
 </tbody>
 </table>
 
@@ -193,6 +214,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
+<tr id="parameter-jobId">
+    <td><CopyableCode code="jobId" /></td>
+    <td><code>string</code></td>
+    <td>The identifier of the search job to be renamed.</td>
+</tr>
 <tr id="parameter-job_id">
     <td><CopyableCode code="job_id" /></td>
     <td><code>string</code></td>
@@ -202,6 +228,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="region" /></td>
     <td><code>string</code></td>
     <td>Sumo Logic deployment (au, ca, ch, de, eu, fed, in, jp, kr, us1, us2). Resolved from the SUMOLOGIC_ENVIRONMENT environment variable when it is set (x-stackQL-envVar, the same variable the Terraform provider reads); otherwise defaults to us2. A WHERE region = '...' value always takes precedence. (enum: &#91;au, ca, ch, de, eu, fed, in, jp, kr, us1, us2&#93;, default: us2, x-stackQL-envVar: SUMOLOGIC_ENVIRONMENT)</td>
+</tr>
+<tr id="parameter-name">
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>Optional new name for the search job.</td>
 </tr>
 </tbody>
 </table>
@@ -239,7 +270,7 @@ user_messages,
 warning
 FROM sumologic.search_jobs.search_jobs
 WHERE job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -376,7 +407,65 @@ Use the search job identifier to delete the search job.
 ```sql
 DELETE FROM sumologic.search_jobs.search_jobs
 WHERE job_id = '{{ job_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="get_schema_fields"
+    values={[
+        { label: 'get_schema_fields', value: 'get_schema_fields' },
+        { label: 'run_in_background', value: 'run_in_background' },
+        { label: 'rename', value: 'rename' }
+    ]}
+>
+<TabItem value="get_schema_fields">
+
+Parse a search query and return the fields it produces, without running the search.
+
+```sql
+EXEC sumologic.search_jobs.search_jobs.get_schema_fields 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
+@@json=
+'{
+"query": "{{ query }}", 
+"autoParsingMode": "{{ autoParsingMode }}", 
+"messagesSchemaFields": {{ messagesSchemaFields }}
+}'
+;
+```
+</TabItem>
+<TabItem value="run_in_background">
+
+Use the search job identifier to put the search job in the background (pin it), optionally naming it.
+
+```sql
+EXEC sumologic.search_jobs.search_jobs.run_in_background 
+@jobId='{{ jobId }}' --required, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
+@name='{{ name }}'
+;
+```
+</TabItem>
+<TabItem value="rename">
+
+Use the search job identifier to rename the search job.
+
+```sql
+EXEC sumologic.search_jobs.search_jobs.rename 
+@jobId='{{ jobId }}' --required, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
+@@json=
+'{
+"name": "{{ name }}"
+}'
 ;
 ```
 </TabItem>

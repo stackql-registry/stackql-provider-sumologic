@@ -109,7 +109,7 @@ Details about the given span query.
 <tr>
     <td><CopyableCode code="tags_json" /></td>
     <td><code>string</code></td>
-    <td>Tags attached to this span as JSON. (example: &#123;&lt;br /&gt;  &quot;http.host&quot;:&quot;http:​//example.com&quot;,&lt;br /&gt;  &quot;http.request.method&quot;:&quot;GET&quot;&lt;br /&gt;&#125;) (wire: tagsJSON)</td>
+    <td>Tags attached to this span as JSON. (example: &#123;<br />  &quot;http.host&quot;:&quot;http:​//example.com&quot;,<br />  &quot;http.request.method&quot;:&quot;GET&quot;<br />&#125;) (wire: tagsJSON)</td>
 </tr>
 </tbody>
 </table>
@@ -211,7 +211,7 @@ tags_json
 FROM sumologic.tracing.span_query_results
 WHERE query_id = '{{ query_id }}' -- required
 AND row_id = '{{ row_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;

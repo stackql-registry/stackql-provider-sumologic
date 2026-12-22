@@ -95,7 +95,7 @@ Access key object that was requested of a service account.
 <tr>
     <td><CopyableCode code="last_used" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Last used timestamp in UTC.  &lt;br /&gt; **Note:** Property not in use, it is part of an upcoming feature. (example: 2018-10-16T09:10:00.000Z) (wire: lastUsed)</td>
+    <td>Last used timestamp in UTC.  <br /> **Note:** Property not in use, it is part of an upcoming feature. (example: 2018-10-16T09:10:00.000Z) (wire: lastUsed)</td>
 </tr>
 <tr>
     <td><CopyableCode code="modified_at" /></td>
@@ -171,7 +171,7 @@ A list of all access keys within the organization of a service account.
 <tr>
     <td><CopyableCode code="last_used" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Last used timestamp in UTC.  &lt;br /&gt; **Note:** Property not in use, it is part of an upcoming feature. (example: 2018-10-16T09:10:00.000Z) (wire: lastUsed)</td>
+    <td>Last used timestamp in UTC.  <br /> **Note:** Property not in use, it is part of an upcoming feature. (example: 2018-10-16T09:10:00.000Z) (wire: lastUsed)</td>
 </tr>
 <tr>
     <td><CopyableCode code="modified_at" /></td>
@@ -307,7 +307,7 @@ scopes
 FROM sumologic.service_accounts.access_keys
 WHERE service_account_id = '{{ service_account_id }}' -- required
 AND access_id = '{{ access_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -331,7 +331,7 @@ modified_by,
 scopes
 FROM sumologic.service_accounts.access_keys
 WHERE service_account_id = '{{ service_account_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -476,7 +476,7 @@ scopes = '{{ scopes }}'
 WHERE 
 service_account_id = '{{ service_account_id }}' --required
 AND access_id = '{{ access_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND disabled = {{ disabled }} --required
 RETURNING
 id,
@@ -512,7 +512,7 @@ Deletes the access key with the given Id of a service account.
 DELETE FROM sumologic.service_accounts.access_keys
 WHERE service_account_id = '{{ service_account_id }}' --required
 AND access_id = '{{ access_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

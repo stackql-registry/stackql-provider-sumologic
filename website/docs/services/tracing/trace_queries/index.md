@@ -149,7 +149,7 @@ query_rows,
 status
 FROM sumologic.tracing.trace_queries
 WHERE query_id = '{{ query_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -226,7 +226,7 @@ Cancel a currently processed trace search query with the given id.
 ```sql
 DELETE FROM sumologic.tracing.trace_queries
 WHERE query_id = '{{ query_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

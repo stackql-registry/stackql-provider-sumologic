@@ -98,7 +98,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-isAdminMode"><code>isAdminMode</code></a></td>
-    <td>Schedule an asynchronous job to get the top-level Installed Apps content items.&lt;br /&gt;&lt;br /&gt;_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
+    <td>Schedule an asynchronous job to get the top-level Installed Apps content items.<br /><br />_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
 </tr>
 </tbody>
 </table>
@@ -153,7 +153,7 @@ status,
 status_message
 FROM sumologic.content.installed_apps_folder_jobs
 WHERE job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -172,11 +172,11 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="start">
 
-Schedule an asynchronous job to get the top-level Installed Apps content items.&lt;br /&gt;&lt;br /&gt;_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._
+Schedule an asynchronous job to get the top-level Installed Apps content items.<br /><br />_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._
 
 ```sql
 EXEC sumologic.content.installed_apps_folder_jobs.start 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}'
 ;
 ```

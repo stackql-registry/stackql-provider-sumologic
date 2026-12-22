@@ -40,7 +40,7 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="get">
 
-The personal folder of the current user.&lt;br /&gt;
+The personal folder of the current user.<br />
 
 <table>
 <thead>
@@ -189,7 +189,7 @@ modified_at,
 modified_by,
 permissions
 FROM sumologic.content.personal_folder
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-is_admin_mode"><code>is_admin_mode</code></a></td>
-    <td>Get the status of the copy request with the given job identifier. On success, field `statusMessage` will contain identifier of the newly copied content in format: `id: &#123;hexIdentifier&#125;`.&lt;br /&gt;</td>
+    <td>Get the status of the copy request with the given job identifier. On success, field `statusMessage` will contain identifier of the newly copied content in format: `id: &#123;hexIdentifier&#125;`.<br /></td>
 </tr>
 <tr>
     <td><a href="#start"><CopyableCode code="start" /></a></td>
@@ -159,7 +159,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the status of the copy request with the given job identifier. On success, field `statusMessage` will contain identifier of the newly copied content in format: `id: &#123;hexIdentifier&#125;`.&lt;br /&gt;
+Get the status of the copy request with the given job identifier. On success, field `statusMessage` will contain identifier of the newly copied content in format: `id: &#123;hexIdentifier&#125;`.<br />
 
 ```sql
 SELECT
@@ -169,7 +169,7 @@ status_message
 FROM sumologic.content.copy_jobs
 WHERE id = '{{ id }}' -- required
 AND job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND is_admin_mode = '{{ is_admin_mode }}'
 ;
 ```
@@ -195,7 +195,7 @@ Start an asynchronous content copy job with the given identifier to the destinat
 EXEC sumologic.content.copy_jobs.start 
 @id='{{ id }}' --required, 
 @destinationFolder='{{ destinationFolder }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}'
 ;
 ```

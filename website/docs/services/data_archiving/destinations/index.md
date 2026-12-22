@@ -256,7 +256,7 @@ modified_at,
 modified_by
 FROM sumologic.data_archiving.destinations
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -274,7 +274,7 @@ destination_config,
 modified_at,
 modified_by
 FROM sumologic.data_archiving.destinations
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -357,7 +357,7 @@ destination_name = '{{ destination_name }}',
 destination_config = '{{ destination_config }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND destination_config = '{{ destination_config }}' --required
 AND destination_name = '{{ destination_name }}' --required
 RETURNING
@@ -388,7 +388,7 @@ Delete an existing data archiving destination with the given identifier.
 ```sql
 DELETE FROM sumologic.data_archiving.destinations
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

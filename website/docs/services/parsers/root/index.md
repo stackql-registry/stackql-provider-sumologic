@@ -151,7 +151,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Get the root folder in the library.&lt;br /&gt;</td>
+    <td>Get the root folder in the library.<br /></td>
 </tr>
 </tbody>
 </table>
@@ -187,7 +187,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the root folder in the library.&lt;br /&gt;
+Get the root folder in the library.<br />
 
 ```sql
 SELECT
@@ -207,7 +207,7 @@ modified_by,
 type,
 version
 FROM sumologic.parsers.root
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

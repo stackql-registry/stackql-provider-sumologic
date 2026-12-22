@@ -355,7 +355,7 @@ schedule,
 time_range
 FROM sumologic.log_searches.log_searches
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -382,7 +382,7 @@ run_by_receipt_time,
 schedule,
 time_range
 FROM sumologic.log_searches.log_searches
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -575,7 +575,7 @@ schedule = '{{ schedule }}',
 properties = '{{ properties }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND query_string = '{{ query_string }}' --required
 AND time_range = '{{ time_range }}' --required
 AND name = '{{ name }}' --required
@@ -616,7 +616,7 @@ Delete the saved log search from the content library.
 ```sql
 DELETE FROM sumologic.log_searches.log_searches
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

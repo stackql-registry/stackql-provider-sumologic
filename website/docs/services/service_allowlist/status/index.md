@@ -148,7 +148,7 @@ SELECT
 content_enabled,
 login_enabled
 FROM sumologic.service_allowlist.status
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -173,7 +173,7 @@ Enable service allowlisting functionality for the organization. The service allo
 ```sql
 EXEC sumologic.service_allowlist.status.enable 
 @allowlistType='{{ allowlistType }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -184,7 +184,7 @@ Disable service allowlisting functionality for login/API authentication or conte
 ```sql
 EXEC sumologic.service_allowlist.status.disable 
 @allowlistType='{{ allowlistType }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

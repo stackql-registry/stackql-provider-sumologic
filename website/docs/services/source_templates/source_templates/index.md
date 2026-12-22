@@ -219,7 +219,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-show_disabled"><code>show_disabled</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-fleet_ids"><code>fleet_ids</code></a></td>
+    <td><a href="#parameter-show_disabled"><code>show_disabled</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-fleet_ids"><code>fleet_ids</code></a>, <a href="#parameter-platform"><code>platform</code></a></td>
     <td>Get a list of all source templates.</td>
 </tr>
 <tr>
@@ -305,6 +305,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Only return source template matching the given name (exact match).</td>
 </tr>
+<tr id="parameter-platform">
+    <td><CopyableCode code="platform" /></td>
+    <td><code>string</code></td>
+    <td>Only return source template matching the given platform.</td>
+</tr>
 <tr id="parameter-show_disabled">
     <td><CopyableCode code="show_disabled" /></td>
     <td><code>boolean</code></td>
@@ -342,7 +347,7 @@ status,
 total_collector_linked
 FROM sumologic.source_templates.source_templates
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -365,10 +370,11 @@ selector,
 status,
 total_collector_linked
 FROM sumologic.source_templates.source_templates
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND show_disabled = '{{ show_disabled }}'
 AND name = '{{ name }}'
 AND fleet_ids = '{{ fleet_ids }}'
+AND platform = '{{ platform }}'
 ;
 ```
 </TabItem>
@@ -486,7 +492,7 @@ selector = '{{ selector }}',
 is_enabled = {{ is_enabled }}
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND input_json = '{{ input_json }}' --required
 AND schema_ref = '{{ schema_ref }}' --required
 RETURNING
@@ -522,7 +528,7 @@ Delete a source template with the given identifier.
 ```sql
 DELETE FROM sumologic.source_templates.source_templates
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -548,7 +554,7 @@ Update the status (enable or disable) of a source template.
 ```sql
 EXEC sumologic.source_templates.source_templates.update_status 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "status": "{{ status }}"
@@ -563,7 +569,7 @@ Upgrade a source template with the given identifier.
 ```sql
 EXEC sumologic.source_templates.source_templates.upgrade 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "schemaRef": "{{ schemaRef }}", 
@@ -578,7 +584,7 @@ Given the set of tags user wants to update, display the list of source templates
 
 ```sql
 EXEC sumologic.source_templates.source_templates.get_linked_impact 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "collectorId": "{{ collectorId }}", 

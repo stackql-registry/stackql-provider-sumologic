@@ -153,7 +153,7 @@ description,
 type
 FROM sumologic.monitors.playbook_details
 WHERE ids = '{{ ids }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

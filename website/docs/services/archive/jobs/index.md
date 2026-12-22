@@ -212,7 +212,7 @@ total_objects_ingested,
 total_objects_scanned
 FROM sumologic.archive.jobs
 WHERE source_id = '{{ source_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -307,7 +307,7 @@ Delete an ingestion job with the given identifier from the organization. The del
 DELETE FROM sumologic.archive.jobs
 WHERE source_id = '{{ source_id }}' --required
 AND id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

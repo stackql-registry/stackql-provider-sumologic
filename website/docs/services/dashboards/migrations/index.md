@@ -98,7 +98,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-content_ids"><code>content_ids</code></a></td>
     <td></td>
-    <td>Schedule an asynchronous job to migrate a list of legacy Dashboards to Dashboard(New). Once migration is finished, the migrated dashboards will be in the same folder as the corresponding legacy Dashboard.&lt;br /&gt;Note: This feature is in beta and may not support all existing features of legacy dashboards.&lt;br /&gt;</td>
+    <td>Schedule an asynchronous job to migrate a list of legacy Dashboards to Dashboard(New). Once migration is finished, the migrated dashboards will be in the same folder as the corresponding legacy Dashboard.<br />Note: This feature is in beta and may not support all existing features of legacy dashboards.<br /></td>
 </tr>
 <tr>
     <td><a href="#preview"><CopyableCode code="preview" /></a></td>
@@ -155,7 +155,7 @@ status,
 status_message
 FROM sumologic.dashboards.migrations
 WHERE job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -173,7 +173,7 @@ AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
 >
 <TabItem value="create">
 
-Schedule an asynchronous job to migrate a list of legacy Dashboards to Dashboard(New). Once migration is finished, the migrated dashboards will be in the same folder as the corresponding legacy Dashboard.&lt;br /&gt;Note: This feature is in beta and may not support all existing features of legacy dashboards.&lt;br /&gt;
+Schedule an asynchronous job to migrate a list of legacy Dashboards to Dashboard(New). Once migration is finished, the migrated dashboards will be in the same folder as the corresponding legacy Dashboard.<br />Note: This feature is in beta and may not support all existing features of legacy dashboards.<br />
 
 ```sql
 INSERT INTO sumologic.dashboards.migrations (
@@ -223,7 +223,7 @@ Get a preview of migrating Legacy Dashboards to Dashboard(New)
 
 ```sql
 EXEC sumologic.dashboards.migrations.preview 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "contentIds": "{{ contentIds }}"

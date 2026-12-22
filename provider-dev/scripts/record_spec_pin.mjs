@@ -6,12 +6,18 @@
 // (re)writes the pin. Invoked by bin/fetch-spec.sh with the paths in the
 // environment. Fails without writing on validation errors or on drift
 // without --update.
+//
+// Validation runs on the document after the deterministic repairs in
+// lib/spec_fixes.mjs (the same repairs bin/split.mjs applies); the file
+// written to provider-dev/downloaded/ is the raw download and the pin's
+// sha256 is of the raw bytes, with the repair counts recorded beside it.
 
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import yaml from 'js-yaml';
 import SwaggerParser from '@apidevtools/swagger-parser';
+import { applySpecFixes, logSpecFixes } from './lib/spec_fixes.mjs';
 
 const { TMP_DIR, DOWNLOAD_DIR, PIN_FILE, SPEC_URL, SPEC_FILE } = process.env;
 const update = process.env.UPDATE === 'true';
@@ -25,6 +31,8 @@ if (!doc || !doc.openapi || !doc.paths) {
   console.error('Downloaded file is not an OpenAPI document');
   process.exit(1);
 }
+const fixes = applySpecFixes(doc);
+logSpecFixes(fixes);
 try {
   await SwaggerParser.validate(JSON.parse(JSON.stringify(doc)));
 } catch (err) {
@@ -51,6 +59,7 @@ const summary = {
   operations,
   tags: tags.size,
   sha256,
+  fixes,
   bytes: Buffer.byteLength(raw),
   fetched: new Date().toISOString().slice(0, 10)
 };

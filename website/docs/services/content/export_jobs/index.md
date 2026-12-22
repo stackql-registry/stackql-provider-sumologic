@@ -98,7 +98,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-isAdminMode"><code>isAdminMode</code></a></td>
-    <td>Schedule an _asynchronous_ export of content with the given identifier. You will get back an asynchronous job identifier on success. Use the getAsyncExportStatus endpoint and the job identifier you got back in the response to track the status of an asynchronous export job.&lt;br /&gt;If the content item is a folder, everything under the folder is exported recursively. Keep in mind when exporting large folders that there is a limit of 1000 content objects that can be exported at once. If you want to import more than 1000 content objects, then be sure to split the import into batches of 1000 objects or less.&lt;br /&gt;The results from the export are compatible with the Library import feature in the Sumo Logic user interface as well as the API content import job.</td>
+    <td>Schedule an _asynchronous_ export of content with the given identifier. You will get back an asynchronous job identifier on success. Use the getAsyncExportStatus endpoint and the job identifier you got back in the response to track the status of an asynchronous export job.<br />If the content item is a folder, everything under the folder is exported recursively. Keep in mind when exporting large folders that there is a limit of 1000 content objects that can be exported at once. If you want to import more than 1000 content objects, then be sure to split the import into batches of 1000 objects or less.<br />The results from the export are compatible with the Library import feature in the Sumo Logic user interface as well as the API content import job.</td>
 </tr>
 </tbody>
 </table>
@@ -169,7 +169,7 @@ status_message
 FROM sumologic.content.export_jobs
 WHERE content_id = '{{ content_id }}' -- required
 AND job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND is_admin_mode = '{{ is_admin_mode }}'
 ;
 ```
@@ -189,12 +189,12 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="start">
 
-Schedule an _asynchronous_ export of content with the given identifier. You will get back an asynchronous job identifier on success. Use the getAsyncExportStatus endpoint and the job identifier you got back in the response to track the status of an asynchronous export job.&lt;br /&gt;If the content item is a folder, everything under the folder is exported recursively. Keep in mind when exporting large folders that there is a limit of 1000 content objects that can be exported at once. If you want to import more than 1000 content objects, then be sure to split the import into batches of 1000 objects or less.&lt;br /&gt;The results from the export are compatible with the Library import feature in the Sumo Logic user interface as well as the API content import job.
+Schedule an _asynchronous_ export of content with the given identifier. You will get back an asynchronous job identifier on success. Use the getAsyncExportStatus endpoint and the job identifier you got back in the response to track the status of an asynchronous export job.<br />If the content item is a folder, everything under the folder is exported recursively. Keep in mind when exporting large folders that there is a limit of 1000 content objects that can be exported at once. If you want to import more than 1000 content objects, then be sure to split the import into batches of 1000 objects or less.<br />The results from the export are compatible with the Library import feature in the Sumo Logic user interface as well as the API content import job.
 
 ```sql
 EXEC sumologic.content.export_jobs.start 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}'
 ;
 ```

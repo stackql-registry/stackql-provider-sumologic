@@ -261,7 +261,7 @@ title,
 visual_settings
 FROM sumologic.metrics_searches.metrics_searches_v2
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -279,7 +279,7 @@ time_range,
 title,
 visual_settings
 FROM sumologic.metrics_searches.metrics_searches_v2
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 AND mode = '{{ mode }}'
@@ -425,7 +425,7 @@ visual_settings = '{{ visual_settings }}',
 folder_id = '{{ folder_id }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND queries = '{{ queries }}' --required
 AND time_range = '{{ time_range }}' --required
 AND title = '{{ title }}' --required
@@ -457,7 +457,7 @@ Delete metrics search page by the given identifier.
 ```sql
 DELETE FROM sumologic.metrics_searches.metrics_searches_v2
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

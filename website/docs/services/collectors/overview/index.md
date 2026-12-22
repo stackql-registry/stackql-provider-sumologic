@@ -157,7 +157,7 @@ installed_sources_count,
 offline_collectors_count,
 warnings
 FROM sumologic.collectors.overview
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

@@ -172,7 +172,7 @@ status,
 status_message
 FROM sumologic.account.usage_reports
 WHERE job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -199,6 +199,7 @@ end_date,
 group_by,
 report_type,
 include_deployment_charge,
+product_type,
 region
 )
 SELECT 
@@ -207,6 +208,7 @@ SELECT
 '{{ group_by }}',
 '{{ report_type }}',
 {{ include_deployment_charge }},
+'{{ product_type }}',
 '{{ region }}'
 RETURNING
 job_id
@@ -244,6 +246,11 @@ job_id
       description: |
         Deployment charges will be applied to the returned usages csv if this is set to true and the organization  is a part of Sumo Organizations as a child organization.
       default: false
+    - name: product_type
+      value: "{{ product_type }}"
+      description: |
+        Selects which credit pool the report is exported for. \`PLATFORM\` (used when the parameter is omitted) exports the existing Platform usage report. \`DOJO_AI\` exports the report for the usages attributed to the Dojo AI credit blocks.
+      default: PLATFORM
 `}</CodeBlock>
 
 </TabItem>

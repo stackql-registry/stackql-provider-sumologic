@@ -105,7 +105,7 @@ Enabling SAML lockdown requires users to sign in using SAML preventing them from
 
 ```sql
 EXEC sumologic.saml.lockdown.enable 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -115,7 +115,7 @@ Disable SAML lockdown for the organization.
 
 ```sql
 EXEC sumologic.saml.lockdown.disable 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

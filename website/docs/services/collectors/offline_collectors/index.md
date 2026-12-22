@@ -263,7 +263,7 @@ source_sync_mode,
 target_cpu,
 time_zone
 FROM sumologic.collectors.offline_collectors
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND alive_before_days = '{{ alive_before_days }}'
 AND limit = '{{ limit }}'
 AND offset = '{{ offset }}'
@@ -287,7 +287,7 @@ Delete Installed Collectors last seen alive before a specified number of days. T
 
 ```sql
 DELETE FROM sumologic.collectors.offline_collectors
-WHERE region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND alive_before_days = '{{ alive_before_days }}'
 ;
 ```

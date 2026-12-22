@@ -397,7 +397,7 @@ type,
 version
 FROM sumologic.monitors.monitors
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -423,7 +423,7 @@ type,
 version
 FROM sumologic.monitors.monitors
 WHERE path = '{{ path }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -528,7 +528,7 @@ version = {{ version }},
 type = '{{ type }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND name = '{{ name }}' --required
 AND type = '{{ type }}' --required
 AND version = '{{ version }}' --required
@@ -567,7 +567,7 @@ Delete a monitor or folder from the monitors library.
 ```sql
 DELETE FROM sumologic.monitors.monitors
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -597,7 +597,7 @@ Bulk disable monitors by the given identifiers.
 ```sql
 EXEC sumologic.monitors.monitors.disable_by_ids 
 @ids='{{ ids }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -608,7 +608,7 @@ Bulk read a monitor or folder by the given identifiers from the monitors library
 ```sql
 EXEC sumologic.monitors.monitors.read_by_ids 
 @ids='{{ ids }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @skipChildren={{ skipChildren }}
 ;
 ```
@@ -620,7 +620,7 @@ Bulk delete a monitor or folder by the given identifiers in the monitors library
 ```sql
 EXEC sumologic.monitors.monitors.delete_by_ids 
 @ids='{{ ids }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -632,7 +632,7 @@ Move a monitor or folder to a different location in the monitors library.
 EXEC sumologic.monitors.monitors.move 
 @id='{{ id }}' --required, 
 @parentId='{{ parentId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -643,7 +643,7 @@ Copy a monitor or folder in the monitors library.
 ```sql
 EXEC sumologic.monitors.monitors.copy 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "parentId": "{{ parentId }}", 
@@ -660,7 +660,7 @@ Export a monitor or folder. If the given identifier is a folder, everything unde
 ```sql
 EXEC sumologic.monitors.monitors.export 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -671,7 +671,7 @@ Import a monitor or folder.
 ```sql
 EXEC sumologic.monitors.monitors.import 
 @parentId='{{ parentId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "name": "{{ name }}", 

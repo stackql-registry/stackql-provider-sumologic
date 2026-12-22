@@ -141,7 +141,7 @@ destination_child_org_info,
 source_child_org_info
 FROM sumologic.content_sync.sync_job_info
 WHERE job_id = '{{ job_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

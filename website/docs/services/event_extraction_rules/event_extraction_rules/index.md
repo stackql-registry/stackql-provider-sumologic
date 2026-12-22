@@ -301,7 +301,7 @@ modified_by,
 query
 FROM sumologic.event_extraction_rules.event_extraction_rules
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -324,7 +324,7 @@ modified_at,
 modified_by,
 query
 FROM sumologic.event_extraction_rules.event_extraction_rules
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -451,7 +451,7 @@ correlation_expression = '{{ correlation_expression }}',
 configuration = '{{ configuration }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND configuration = '{{ configuration }}' --required
 AND name = '{{ name }}' --required
 AND query = '{{ query }}' --required
@@ -488,7 +488,7 @@ Delete an event extraction rule.
 ```sql
 DELETE FROM sumologic.event_extraction_rules.event_extraction_rules
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

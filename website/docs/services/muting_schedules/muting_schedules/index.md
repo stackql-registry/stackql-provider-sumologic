@@ -283,7 +283,7 @@ type,
 version
 FROM sumologic.muting_schedules.muting_schedules
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -388,7 +388,7 @@ version = {{ version }},
 type = '{{ type }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND name = '{{ name }}' --required
 AND type = '{{ type }}' --required
 AND version = '{{ version }}' --required
@@ -427,7 +427,7 @@ Delete a mutingschedule or folder from the mutingSchedules library.
 ```sql
 DELETE FROM sumologic.muting_schedules.muting_schedules
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -455,7 +455,7 @@ Bulk read a mutingschedule or folder by the given identifiers from the mutingSch
 ```sql
 EXEC sumologic.muting_schedules.muting_schedules.read_by_ids 
 @ids='{{ ids }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @skipChildren={{ skipChildren }}
 ;
 ```
@@ -467,7 +467,7 @@ Bulk delete a mutingschedule or folder by the given identifiers in the mutingSch
 ```sql
 EXEC sumologic.muting_schedules.muting_schedules.delete_by_ids 
 @ids='{{ ids }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -478,7 +478,7 @@ Copy a mutingschedule or folder in the mutingSchedules library.
 ```sql
 EXEC sumologic.muting_schedules.muting_schedules.copy 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "parentId": "{{ parentId }}", 
@@ -495,7 +495,7 @@ Export a mutingschedule or folder. If the given identifier is a folder, everythi
 ```sql
 EXEC sumologic.muting_schedules.muting_schedules.export 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -506,7 +506,7 @@ Import a mutingschedule or folder.
 ```sql
 EXEC sumologic.muting_schedules.muting_schedules.import 
 @parentId='{{ parentId }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "name": "{{ name }}", 

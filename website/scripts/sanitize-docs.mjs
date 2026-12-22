@@ -29,6 +29,10 @@ const BACKTICKED = /`<([A-Za-z][A-Za-z0-9_.:-]*)>`/g;
 // Control-char sentinels: cannot occur in generated markdown.
 const OPEN = '';
 const CLOSE = '';
+// The generator joins multi-paragraph descriptions with <br /> (valid,
+// self-closing JSX); kept as markup instead of escaped into visible text.
+const BREAK = '\u0003';
+const LINE_BREAK = /<br\s*\/?>/gi;
 
 let filesChanged = 0;
 let cellsEscaped = 0;
@@ -36,15 +40,21 @@ let cellsEscaped = 0;
 // sumologic-specific: region scope annotations
 //
 // region is an OpenAPI server variable resolved from SUMOLOGIC_ENVIRONMENT
-// (x-stackQL-envVar) with a default of us2. docgen merges server variables
-// into every method's required parameters and example WHERE clauses, which
-// overstates the requirement once the variable is set (and a SELECT falls
-// back to us2 regardless). Every example
+// (x-stackQL-envVar), falling back to us2 (the x-stackQL-envVarSelector
+// default), so it is never required. docgen merges server variables into
+// every method's required parameters and example WHERE clauses, which
+// overstates the requirement. Every example
 //   region = '{{ region }}' -- required   /   @region='{{ region }}' --required
-// is annotated "required unless SUMOLOGIC_ENVIRONMENT is set".
+// is rewritten to "optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)"
+// (the "required unless SUMOLOGIC_ENVIRONMENT is set" wording of earlier
+// builds included). docgen also prints the selector JSON in the region
+// parameter description (", x-stackQL-envVarSelector: {...}"); that
+// implementation detail is stripped.
 // ---------------------------------------------------------------------------
-const REGION_REQUIRED_SQL = /(region\s*=\s*'\{\{ region \}\}'\s*--\s*required)(?!\s+unless)/;
-const REGION_REQUIRED_EXEC = /(@region='\{\{ region \}\}'\s*--required)(?!\s+unless)/;
+const REGION_REQUIRED_SQL = /(region\s*=\s*'\{\{ region \}\}'\s*--\s*)required(?:\s+unless SUMOLOGIC_ENVIRONMENT is set)?/;
+const REGION_REQUIRED_EXEC = /(@region='\{\{ region \}\}'\s*--)required(?:\s+unless SUMOLOGIC_ENVIRONMENT is set)?/;
+const REGION_OPTIONAL = 'optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)';
+const REGION_SELECTOR_TEXT = /, x-stackQL-envVarSelector: (?:\{|&#123;).*?(?:\}|&#125;)(?:\}|&#125;)(?=\))/g;
 let regionAnnotated = 0;
 
 function annotateRegionScope(lines) {
@@ -52,18 +62,24 @@ function annotateRegionScope(lines) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (REGION_REQUIRED_SQL.test(line)) {
-      lines[i] = line.replace(REGION_REQUIRED_SQL, '$1 unless SUMOLOGIC_ENVIRONMENT is set');
+      lines[i] = line.replace(REGION_REQUIRED_SQL, `$1${REGION_OPTIONAL}`);
       changed = true; regionAnnotated++;
     } else if (REGION_REQUIRED_EXEC.test(line)) {
-      lines[i] = line.replace(REGION_REQUIRED_EXEC, '$1 unless SUMOLOGIC_ENVIRONMENT is set');
+      lines[i] = line.replace(REGION_REQUIRED_EXEC, `$1${REGION_OPTIONAL}`);
       changed = true; regionAnnotated++;
     }
+    if (REGION_SELECTOR_TEXT.test(lines[i])) {
+      REGION_SELECTOR_TEXT.lastIndex = 0;
+      lines[i] = lines[i].replace(REGION_SELECTOR_TEXT, '');
+      changed = true;
+    }
+    REGION_SELECTOR_TEXT.lastIndex = 0;
   }
   return changed;
 }
 
 function escapeDescription(inner) {
-  let out = inner.replace(BACKTICKED, (m, name) => OPEN + name + CLOSE);
+  let out = inner.replace(BACKTICKED, (m, name) => OPEN + name + CLOSE).replace(LINE_BREAK, BREAK);
   out = out
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -78,7 +94,7 @@ function escapeDescription(inner) {
     // regex-shaped ones ("https://.+"). A zero-width space inside "://"
     // is invisible in rendering but breaks the autolink prefix match.
     .replace(/:\/\//g, ':​//');
-  out = out.split(OPEN).join('<code>&lt;').split(CLOSE).join('&gt;</code>');
+  out = out.split(OPEN).join('<code>&lt;').split(CLOSE).join('&gt;</code>').split(BREAK).join('<br />');
   return out;
 }
 

@@ -214,7 +214,7 @@ modified_by,
 permissions
 FROM sumologic.content.folders
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND is_admin_mode = '{{ is_admin_mode }}'
 ;
 ```
@@ -314,7 +314,7 @@ name = '{{ name }}',
 description = '{{ description }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND name = '{{ name }}' --required
 AND is_admin_mode = '{{ is_admin_mode}}'
 RETURNING

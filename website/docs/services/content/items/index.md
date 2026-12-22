@@ -131,14 +131,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-path"><code>path</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Get a content item corresponding to the given path.&lt;br /&gt;&lt;br /&gt;_Path is specified in the required query parameter `path`. The path should be URL encoded._ For example, to get "Acme Corp" folder of a user "user@sumo.com" you can use the following curl command:&lt;br /&gt;  ```bash&lt;br /&gt;  curl https:​//api.sumologic.com/api/v2/content/path?path=/Library/Users/user%40sumo.com/Acme%20Corp&lt;br /&gt;  ```&lt;br /&gt;&lt;br /&gt;&lt;br /&gt;The absolute path to a content item should be specified to get the item. The content library has "Library" folder at the root level. For items in "Personal" folder, the base path is "/Library/Users/user@sumo.com" where "user@sumo.com" is the email address of the user. For example if a user with email address `wile@acme.com` has `Rockets` folder inside Personal folder, the path of Rockets folder will be `/Library/Users/wile@acme.com/Rockets`.&lt;br /&gt;&lt;br /&gt;For items in "Admin Recommended" folder, the base path is "/Library/Admin Recommended". For example, given a folder `Acme` in Admin Recommended folder, the path will be `/Library/Admin Recommended/Acme`.</td>
+    <td>Get a content item corresponding to the given path.<br /><br />_Path is specified in the required query parameter `path`. The path should be URL encoded._ For example, to get "Acme Corp" folder of a user "user@sumo.com" you can use the following curl command:<br />  ```bash<br />  curl https:​//api.sumologic.com/api/v2/content/path?path=/Library/Users/user%40sumo.com/Acme%20Corp<br />  ```<br /><br /><br />The absolute path to a content item should be specified to get the item. The content library has "Library" folder at the root level. For items in "Personal" folder, the base path is "/Library/Users/user@sumo.com" where "user@sumo.com" is the email address of the user. For example if a user with email address `wile@acme.com` has `Rockets` folder inside Personal folder, the path of Rockets folder will be `/Library/Users/wile@acme.com/Rockets`.<br /><br />For items in "Admin Recommended" folder, the base path is "/Library/Admin Recommended". For example, given a folder `Acme` in Admin Recommended folder, the path will be `/Library/Admin Recommended/Acme`.</td>
 </tr>
 <tr>
     <td><a href="#move"><CopyableCode code="move" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-destinationFolderId"><code>destinationFolderId</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-isAdminMode"><code>isAdminMode</code></a></td>
-    <td>Moves an item from its current location to another folder.&lt;br /&gt;</td>
+    <td>Moves an item from its current location to another folder.<br /></td>
 </tr>
 </tbody>
 </table>
@@ -194,7 +194,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_by_path">
 
-Get a content item corresponding to the given path.&lt;br /&gt;&lt;br /&gt;_Path is specified in the required query parameter `path`. The path should be URL encoded._ For example, to get "Acme Corp" folder of a user "user@sumo.com" you can use the following curl command:&lt;br /&gt;  ```bash&lt;br /&gt;  curl https:​//api.sumologic.com/api/v2/content/path?path=/Library/Users/user%40sumo.com/Acme%20Corp&lt;br /&gt;  ```&lt;br /&gt;&lt;br /&gt;&lt;br /&gt;The absolute path to a content item should be specified to get the item. The content library has "Library" folder at the root level. For items in "Personal" folder, the base path is "/Library/Users/user@sumo.com" where "user@sumo.com" is the email address of the user. For example if a user with email address `wile@acme.com` has `Rockets` folder inside Personal folder, the path of Rockets folder will be `/Library/Users/wile@acme.com/Rockets`.&lt;br /&gt;&lt;br /&gt;For items in "Admin Recommended" folder, the base path is "/Library/Admin Recommended". For example, given a folder `Acme` in Admin Recommended folder, the path will be `/Library/Admin Recommended/Acme`.
+Get a content item corresponding to the given path.<br /><br />_Path is specified in the required query parameter `path`. The path should be URL encoded._ For example, to get "Acme Corp" folder of a user "user@sumo.com" you can use the following curl command:<br />  ```bash<br />  curl https:​//api.sumologic.com/api/v2/content/path?path=/Library/Users/user%40sumo.com/Acme%20Corp<br />  ```<br /><br /><br />The absolute path to a content item should be specified to get the item. The content library has "Library" folder at the root level. For items in "Personal" folder, the base path is "/Library/Users/user@sumo.com" where "user@sumo.com" is the email address of the user. For example if a user with email address `wile@acme.com` has `Rockets` folder inside Personal folder, the path of Rockets folder will be `/Library/Users/wile@acme.com/Rockets`.<br /><br />For items in "Admin Recommended" folder, the base path is "/Library/Admin Recommended". For example, given a folder `Acme` in Admin Recommended folder, the path will be `/Library/Admin Recommended/Acme`.
 
 ```sql
 SELECT
@@ -211,7 +211,7 @@ modified_by,
 permissions
 FROM sumologic.content.items
 WHERE path = '{{ path }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -230,13 +230,13 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="move">
 
-Moves an item from its current location to another folder.&lt;br /&gt;
+Moves an item from its current location to another folder.<br />
 
 ```sql
 EXEC sumologic.content.items.move 
 @destinationFolderId='{{ destinationFolderId }}' --required, 
 @id='{{ id }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @isAdminMode='{{ isAdminMode }}'
 ;
 ```

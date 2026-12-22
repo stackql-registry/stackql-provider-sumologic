@@ -152,7 +152,7 @@ forecasted_usage_percentage,
 remaining_days,
 usage_percentage
 FROM sumologic.account.usage_forecast
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND number_of_days = '{{ number_of_days }}'
 ;
 ```

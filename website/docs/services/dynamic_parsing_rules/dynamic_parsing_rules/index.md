@@ -278,7 +278,7 @@ modified_by,
 scope
 FROM sumologic.dynamic_parsing_rules.dynamic_parsing_rules
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -298,7 +298,7 @@ modified_at,
 modified_by,
 scope
 FROM sumologic.dynamic_parsing_rules.dynamic_parsing_rules
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -392,7 +392,7 @@ scope = '{{ scope }}',
 enabled = {{ enabled }}
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND enabled = {{ enabled }} --required
 AND name = '{{ name }}' --required
 AND scope = '{{ scope }}' --required
@@ -426,7 +426,7 @@ Delete a dynamic parsing rule with the given identifier.
 ```sql
 DELETE FROM sumologic.dynamic_parsing_rules.dynamic_parsing_rules
 WHERE id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

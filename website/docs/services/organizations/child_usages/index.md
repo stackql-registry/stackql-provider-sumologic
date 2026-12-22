@@ -97,7 +97,7 @@ Get the credits usage details of the child orgs for a parent.
 
 ```sql
 EXEC sumologic.organizations.child_usages.get_usages 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "startDate": "{{ startDate }}", 

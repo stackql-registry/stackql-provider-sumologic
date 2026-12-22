@@ -130,7 +130,7 @@ Get the Max User Session Timeout policy. When enabled, this policy sets the maxi
 SELECT
 max_user_session_timeout
 FROM sumologic.policies.max_user_session_timeout
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -154,7 +154,7 @@ UPDATE sumologic.policies.max_user_session_timeout
 SET 
 max_user_session_timeout = '{{ max_user_session_timeout }}'
 WHERE 
-region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND max_user_session_timeout = '{{ max_user_session_timeout }}' --required
 RETURNING
 max_user_session_timeout;

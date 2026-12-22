@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-content_id"><code>content_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Get full path of a content item with the given identifier.&lt;br /&gt;</td>
+    <td>Get full path of a content item with the given identifier.<br /></td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get full path of a content item with the given identifier.&lt;br /&gt;
+Get full path of a content item with the given identifier.<br />
 
 ```sql
 SELECT
@@ -135,7 +135,7 @@ path,
 path_items
 FROM sumologic.content.paths
 WHERE content_id = '{{ content_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

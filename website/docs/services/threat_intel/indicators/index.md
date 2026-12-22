@@ -113,7 +113,7 @@ Uploads a list indicators in a Sumo normalized format.
 
 ```sql
 EXEC sumologic.threat_intel.indicators.upload_normalized 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "indicators": "{{ indicators }}"
@@ -127,7 +127,7 @@ Uploads a list indicators in in a STIX 2.x json format.
 
 ```sql
 EXEC sumologic.threat_intel.indicators.upload_stix 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "source": "{{ source }}", 
@@ -142,7 +142,7 @@ Removes indicators by specifying a list of indicator IDs
 
 ```sql
 EXEC sumologic.threat_intel.indicators.remove 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "source": "{{ source }}", 

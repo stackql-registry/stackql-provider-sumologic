@@ -141,7 +141,7 @@ FROM sumologic.search_jobs.messages
 WHERE job_id = '{{ job_id }}' -- required
 AND offset = '{{ offset }}' -- required
 AND limit = '{{ limit }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

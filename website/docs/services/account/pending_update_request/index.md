@@ -136,7 +136,7 @@ SELECT
 created_on,
 plan
 FROM sumologic.account.pending_update_request
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -157,7 +157,7 @@ Delete the pending plan update request which would be applicable from next billi
 
 ```sql
 DELETE FROM sumologic.account.pending_update_request
-WHERE region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

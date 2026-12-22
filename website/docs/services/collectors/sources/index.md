@@ -500,7 +500,7 @@ use_autoline_matching
 FROM sumologic.collectors.sources
 WHERE collector_id = '{{ collector_id }}' -- required
 AND source_id = '{{ source_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND download = '{{ download }}'
 ;
 ```
@@ -542,7 +542,7 @@ url,
 use_autoline_matching
 FROM sumologic.collectors.sources
 WHERE collector_id = '{{ collector_id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND download = '{{ download }}'
 ;
 ```
@@ -654,7 +654,7 @@ source = '{{ source }}'
 WHERE 
 collector_id = '{{ collector_id }}' --required
 AND source_id = '{{ source_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND source = '{{ source }}' --required
 AND if-_match = '{{ if-_match}}'
 RETURNING
@@ -680,7 +680,7 @@ Delete the specified Source of a Collector.
 DELETE FROM sumologic.collectors.sources
 WHERE collector_id = '{{ collector_id }}' --required
 AND source_id = '{{ source_id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

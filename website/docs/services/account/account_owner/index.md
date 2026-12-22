@@ -121,7 +121,7 @@ Returns the user identifier of the account owner.
 SELECT
 account_owner
 FROM sumologic.account.account_owner
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>

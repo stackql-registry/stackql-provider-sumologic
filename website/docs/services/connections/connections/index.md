@@ -301,7 +301,7 @@ modified_by,
 type
 FROM sumologic.connections.connections
 WHERE id = '{{ id }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND type = '{{ type }}'
 ;
 ```
@@ -321,7 +321,7 @@ modified_at,
 modified_by,
 type
 FROM sumologic.connections.connections
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -414,7 +414,7 @@ name = '{{ name }}',
 description = '{{ description }}'
 WHERE 
 id = '{{ id }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND name = '{{ name }}' --required
 AND type = '{{ type }}' --required
 RETURNING
@@ -447,7 +447,7 @@ Delete a connection with the given identifier.
 DELETE FROM sumologic.connections.connections
 WHERE id = '{{ id }}' --required
 AND type = '{{ type }}' --required
-AND region = '{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -471,7 +471,7 @@ Test a new connection url is valid and can connect.
 
 ```sql
 EXEC sumologic.connections.connections.test 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @functionalities='{{ functionalities }}', 
 @connectionId='{{ connectionId }}' 
 @@json=
@@ -489,7 +489,7 @@ Get incident templates for CloudSOAR connections.
 
 ```sql
 EXEC sumologic.connections.connections.get_incident_templates 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "url": "{{ url }}", 

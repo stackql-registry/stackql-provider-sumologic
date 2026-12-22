@@ -176,7 +176,7 @@ resource_identity,
 severity_level,
 subsystem
 FROM sumologic.health_events.health_events
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 AND limit = '{{ limit }}'
 AND token = '{{ token }}'
 ;
@@ -201,7 +201,7 @@ Get a list of all the unresolved events in your account that belong to the suppl
 
 ```sql
 EXEC sumologic.health_events.health_events.list_for_resources 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set, 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT), 
 @limit='{{ limit }}', 
 @token='{{ token }}' 
 @@json=

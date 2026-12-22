@@ -710,6 +710,11 @@ components:
               - cloudSoarAutomationRulesAccess
               - cloudSoarIncidentTriageChangeOwnership
               - cloudSoarObservabilityManagement
+
+            ### Dojo AI
+              - viewDojo
+              - createDojoAgent
+              - adminDojo
           example:
             - manageContent
             - manageDataVolumeFeed
@@ -950,6 +955,11 @@ components:
               - cloudSoarAutomationRulesAccess
               - cloudSoarIncidentTriageChangeOwnership
               - cloudSoarObservabilityManagement
+
+            ### Dojo AI
+              - viewDojo
+              - createDojoAgent
+              - adminDojo
           example:
             - manageContent
             - manageDataVolumeFeed
@@ -1086,6 +1096,11 @@ components:
               - viewMonitorsV2
               - manageMonitorsV2
               - viewAlerts
+
+            ### Dojo AI
+              - viewDojo
+              - createDojoAgent
+              - adminDojo
           example:
             - manageContent
             - manageDataVolumeFeed
@@ -1354,6 +1369,11 @@ components:
               - cloudSoarAutomationRulesAccess
               - cloudSoarIncidentTriageChangeOwnership
               - cloudSoarObservabilityManagement
+
+            ### Dojo AI
+              - viewDojo
+              - createDojoAgent
+              - adminDojo
           example:
             - manageContent
             - manageDataVolumeFeed
@@ -1615,6 +1635,11 @@ components:
               - cloudSoarAutomationRulesAccess
               - cloudSoarIncidentTriageChangeOwnership
               - cloudSoarObservabilityManagement
+
+            ### Dojo AI
+              - viewDojo
+              - createDojoAgent
+              - adminDojo
           example:
             - manageContent
             - manageDataVolumeFeed
@@ -1773,6 +1798,11 @@ components:
               - viewMonitorsV2
               - manageMonitorsV2
               - viewAlerts
+
+            ### Dojo AI
+              - viewDojo
+              - createDojoAgent
+              - adminDojo
           example:
             - manageContent
             - manageDataVolumeFeed
@@ -1934,6 +1964,11 @@ components:
               - viewMonitorsV2
               - manageMonitorsV2
               - viewAlerts
+
+            ### Dojo AI
+              - viewDojo
+              - createDojoAgent
+              - adminDojo
           example:
             - manageContent
             - manageDataVolumeFeed
@@ -2120,6 +2155,11 @@ components:
               - viewMonitorsV2
               - manageMonitorsV2
               - viewAlerts
+
+            ### Dojo AI
+              - viewDojo
+              - createDojoAgent
+              - adminDojo
           example:
             - manageContent
             - manageDataVolumeFeed

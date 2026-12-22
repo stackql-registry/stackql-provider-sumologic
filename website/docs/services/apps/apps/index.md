@@ -177,7 +177,7 @@ app_definition,
 app_manifest
 FROM sumologic.apps.apps
 WHERE uuid = '{{ uuid }}' -- required
-AND region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -190,7 +190,7 @@ SELECT
 app_definition,
 app_manifest
 FROM sumologic.apps.apps
-WHERE region = '{{ region }}' -- required unless SUMOLOGIC_ENVIRONMENT is set
+WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT)
 ;
 ```
 </TabItem>
@@ -214,7 +214,7 @@ Installs the app with given UUID in the folder specified using destinationFolder
 ```sql
 EXEC sumologic.apps.apps.install 
 @uuid='{{ uuid }}' --required, 
-@region='{{ region }}' --required unless SUMOLOGIC_ENVIRONMENT is set 
+@region='{{ region }}' --optional (defaults to us2; or set SUMOLOGIC_ENVIRONMENT) 
 @@json=
 '{
 "name": "{{ name }}", 
