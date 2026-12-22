@@ -98,7 +98,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-isAdminMode"><code>isAdminMode</code></a></td>
-    <td>Schedule an asynchronous job to get the top-level Admin Recommended content items. You can read more about Admin Recommended folder &#91;here&#93;(https:​//help.sumologic.com/Manage/Content_Sharing/Admin_Mode#move-important-content-to-admin-recommended).&lt;br /&gt;&lt;br /&gt;_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
+    <td>Schedule an asynchronous job to get the top-level Admin Recommended content items. You can read more about Admin Recommended folder &#91;here&#93;(https:​//help.sumologic.com/Manage/Content_Sharing/Admin_Mode#move-important-content-to-admin-recommended).<br /><br />_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
 </tr>
 </tbody>
 </table>
@@ -172,7 +172,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="start">
 
-Schedule an asynchronous job to get the top-level Admin Recommended content items. You can read more about Admin Recommended folder &#91;here&#93;(https:​//help.sumologic.com/Manage/Content_Sharing/Admin_Mode#move-important-content-to-admin-recommended).&lt;br /&gt;&lt;br /&gt;_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._
+Schedule an asynchronous job to get the top-level Admin Recommended content items. You can read more about Admin Recommended folder &#91;here&#93;(https:​//help.sumologic.com/Manage/Content_Sharing/Admin_Mode#move-important-content-to-admin-recommended).<br /><br />_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._
 
 ```sql
 EXEC sumologic.content.admin_recommended_folder_jobs.start 

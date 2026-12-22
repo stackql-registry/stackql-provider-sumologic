@@ -98,7 +98,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-isAdminMode"><code>isAdminMode</code></a></td>
-    <td>Schedule an asynchronous job to get Global View. Global View contains all top-level content items that a user has permissions to view in the organization. User can traverse the top-level folders using GetFolder API to get rest of the content items. Make sure you set `isAdminMode` header parameter to `true` when traversing top-level items.&lt;br /&gt;&lt;br /&gt;_Global View is not a real folder, therefore there is no folder identifier associated with it_.&lt;br /&gt;&lt;br /&gt;_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
+    <td>Schedule an asynchronous job to get Global View. Global View contains all top-level content items that a user has permissions to view in the organization. User can traverse the top-level folders using GetFolder API to get rest of the content items. Make sure you set `isAdminMode` header parameter to `true` when traversing top-level items.<br /><br />_Global View is not a real folder, therefore there is no folder identifier associated with it_.<br /><br />_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
 </tr>
 </tbody>
 </table>
@@ -172,7 +172,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="start">
 
-Schedule an asynchronous job to get Global View. Global View contains all top-level content items that a user has permissions to view in the organization. User can traverse the top-level folders using GetFolder API to get rest of the content items. Make sure you set `isAdminMode` header parameter to `true` when traversing top-level items.&lt;br /&gt;&lt;br /&gt;_Global View is not a real folder, therefore there is no folder identifier associated with it_.&lt;br /&gt;&lt;br /&gt;_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._
+Schedule an asynchronous job to get Global View. Global View contains all top-level content items that a user has permissions to view in the organization. User can traverse the top-level folders using GetFolder API to get rest of the content items. Make sure you set `isAdminMode` header parameter to `true` when traversing top-level items.<br /><br />_Global View is not a real folder, therefore there is no folder identifier associated with it_.<br /><br />_You get back a identifier of asynchronous job in response to this endpoint. See Asynchronous-Request section for more details on how to work with asynchronous request._
 
 ```sql
 EXEC sumologic.content.global_folder_jobs.start 

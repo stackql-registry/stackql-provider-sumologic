@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Get full path of folder or parser.&lt;br /&gt;</td>
+    <td>Get full path of folder or parser.<br /></td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get full path of folder or parser.&lt;br /&gt;
+Get full path of folder or parser.<br />
 
 ```sql
 SELECT

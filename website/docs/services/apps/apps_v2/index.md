@@ -193,7 +193,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-uuid"><code>uuid</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-version"><code>version</code></a></td>
-    <td>Get details about an app with the given UUID and version. The details include:&lt;br /&gt;&lt;br /&gt;  1. The base URL for all the resource for the app.&lt;br /&gt;  2. The app manifest</td>
+    <td>Get details about an app with the given UUID and version. The details include:<br /><br />  1. The base URL for all the resource for the app.<br />  2. The app manifest</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -207,21 +207,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-uuid"><code>uuid</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Schedule an asynchronous job to install the app with the given UUID and version from the App Catalog. The app will be installed in 'Installed Apps' folder in the Content Library.&lt;br /&gt;&lt;br /&gt;_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app install status API to get the status of the installation request. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
+    <td>Schedule an asynchronous job to install the app with the given UUID and version from the App Catalog. The app will be installed in 'Installed Apps' folder in the Content Library.<br /><br />_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app install status API to get the status of the installation request. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
 </tr>
 <tr>
     <td><a href="#uninstall"><CopyableCode code="uninstall" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-uuid"><code>uuid</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Schedule an asynchronous job to uninstall app with the given UUID.&lt;br /&gt;&lt;br /&gt;_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app uninstall status API to get the status of the uninstallation request. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
+    <td>Schedule an asynchronous job to uninstall app with the given UUID.<br /><br />_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app uninstall status API to get the status of the uninstallation request. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
 </tr>
 <tr>
     <td><a href="#upgrade"><CopyableCode code="upgrade" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-uuid"><code>uuid</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Schedule an asynchronous job to upgrade the app with the given UUID and version from the App Catalog. The app will be installed in 'Installed Apps' folder in the Content Library.&lt;br /&gt;&lt;br /&gt;_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app upgrade status API to get the status of the upgrade request. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
+    <td>Schedule an asynchronous job to upgrade the app with the given UUID and version from the App Catalog. The app will be installed in 'Installed Apps' folder in the Content Library.<br /><br />_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app upgrade status API to get the status of the upgrade request. See Asynchronous-Request section for more details on how to work with asynchronous request._</td>
 </tr>
 </tbody>
 </table>
@@ -278,7 +278,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about an app with the given UUID and version. The details include:&lt;br /&gt;&lt;br /&gt;  1. The base URL for all the resource for the app.&lt;br /&gt;  2. The app manifest
+Get details about an app with the given UUID and version. The details include:<br /><br />  1. The base URL for all the resource for the app.<br />  2. The app manifest
 
 ```sql
 SELECT
@@ -339,7 +339,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="install">
 
-Schedule an asynchronous job to install the app with the given UUID and version from the App Catalog. The app will be installed in 'Installed Apps' folder in the Content Library.&lt;br /&gt;&lt;br /&gt;_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app install status API to get the status of the installation request. See Asynchronous-Request section for more details on how to work with asynchronous request._
+Schedule an asynchronous job to install the app with the given UUID and version from the App Catalog. The app will be installed in 'Installed Apps' folder in the Content Library.<br /><br />_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app install status API to get the status of the installation request. See Asynchronous-Request section for more details on how to work with asynchronous request._
 
 ```sql
 EXEC sumologic.apps.apps_v2.install 
@@ -355,7 +355,7 @@ EXEC sumologic.apps.apps_v2.install
 </TabItem>
 <TabItem value="uninstall">
 
-Schedule an asynchronous job to uninstall app with the given UUID.&lt;br /&gt;&lt;br /&gt;_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app uninstall status API to get the status of the uninstallation request. See Asynchronous-Request section for more details on how to work with asynchronous request._
+Schedule an asynchronous job to uninstall app with the given UUID.<br /><br />_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app uninstall status API to get the status of the uninstallation request. See Asynchronous-Request section for more details on how to work with asynchronous request._
 
 ```sql
 EXEC sumologic.apps.apps_v2.uninstall 
@@ -366,7 +366,7 @@ EXEC sumologic.apps.apps_v2.uninstall
 </TabItem>
 <TabItem value="upgrade">
 
-Schedule an asynchronous job to upgrade the app with the given UUID and version from the App Catalog. The app will be installed in 'Installed Apps' folder in the Content Library.&lt;br /&gt;&lt;br /&gt;_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app upgrade status API to get the status of the upgrade request. See Asynchronous-Request section for more details on how to work with asynchronous request._
+Schedule an asynchronous job to upgrade the app with the given UUID and version from the App Catalog. The app will be installed in 'Installed Apps' folder in the Content Library.<br /><br />_You get back an identifier of asynchronous job in response to this endpoint. You can then use the app upgrade status API to get the status of the upgrade request. See Asynchronous-Request section for more details on how to work with asynchronous request._
 
 ```sql
 EXEC sumologic.apps.apps_v2.upgrade 

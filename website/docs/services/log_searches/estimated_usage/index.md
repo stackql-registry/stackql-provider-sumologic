@@ -55,28 +55,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-queryString"><code>queryString</code></a>, <a href="#parameter-timeRange"><code>timeRange</code></a>, <a href="#parameter-timezone"><code>timezone</code></a></td>
     <td></td>
-    <td>Gets the estimated volume of data that would be scanned for a given log search in the Infrequent data tier.&lt;br /&gt;</td>
+    <td>Gets the estimated volume of data that would be scanned for a given log search in the Infrequent data tier.<br /></td>
 </tr>
 <tr>
     <td><a href="#estimate_by_tier"><CopyableCode code="estimate_by_tier" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-queryString"><code>queryString</code></a>, <a href="#parameter-timeRange"><code>timeRange</code></a>, <a href="#parameter-timezone"><code>timezone</code></a></td>
     <td></td>
-    <td>Gets the estimated volume of data that would be scanned for a given log search per data tier.&lt;br /&gt;</td>
+    <td>Gets the estimated volume of data that would be scanned for a given log search per data tier.<br /></td>
 </tr>
 <tr>
     <td><a href="#estimate_by_metering_type"><CopyableCode code="estimate_by_metering_type" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-queryString"><code>queryString</code></a>, <a href="#parameter-timeRange"><code>timeRange</code></a>, <a href="#parameter-timezone"><code>timezone</code></a></td>
     <td></td>
-    <td>Gets the estimated volume of data, per metering type,  that would be scanned for running a given log search for a given timerange.&lt;br /&gt;</td>
+    <td>Gets the estimated volume of data, per metering type,  that would be scanned for running a given log search for a given timerange.<br /></td>
 </tr>
 <tr>
     <td><a href="#estimate_by_view"><CopyableCode code="estimate_by_view" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-queryString"><code>queryString</code></a>, <a href="#parameter-timeRange"><code>timeRange</code></a>, <a href="#parameter-timezone"><code>timezone</code></a></td>
     <td></td>
-    <td>Gets the estimated volume of data, per view,  that would be scanned for running a given log search for a given timerange.&lt;br /&gt;</td>
+    <td>Gets the estimated volume of data, per view,  that would be scanned for running a given log search for a given timerange.<br /></td>
 </tr>
 </tbody>
 </table>
@@ -117,7 +117,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="estimate">
 
-Gets the estimated volume of data that would be scanned for a given log search in the Infrequent data tier.&lt;br /&gt;
+Gets the estimated volume of data that would be scanned for a given log search in the Infrequent data tier.<br />
 
 ```sql
 EXEC sumologic.log_searches.estimated_usage.estimate 
@@ -137,7 +137,7 @@ EXEC sumologic.log_searches.estimated_usage.estimate
 </TabItem>
 <TabItem value="estimate_by_tier">
 
-Gets the estimated volume of data that would be scanned for a given log search per data tier.&lt;br /&gt;
+Gets the estimated volume of data that would be scanned for a given log search per data tier.<br />
 
 ```sql
 EXEC sumologic.log_searches.estimated_usage.estimate_by_tier 
@@ -156,7 +156,7 @@ EXEC sumologic.log_searches.estimated_usage.estimate_by_tier
 </TabItem>
 <TabItem value="estimate_by_metering_type">
 
-Gets the estimated volume of data, per metering type,  that would be scanned for running a given log search for a given timerange.&lt;br /&gt;
+Gets the estimated volume of data, per metering type,  that would be scanned for running a given log search for a given timerange.<br />
 
 ```sql
 EXEC sumologic.log_searches.estimated_usage.estimate_by_metering_type 
@@ -176,7 +176,7 @@ EXEC sumologic.log_searches.estimated_usage.estimate_by_metering_type
 </TabItem>
 <TabItem value="estimate_by_view">
 
-Gets the estimated volume of data, per view,  that would be scanned for running a given log search for a given timerange.&lt;br /&gt;
+Gets the estimated volume of data, per view,  that would be scanned for running a given log search for a given timerange.<br />
 
 ```sql
 EXEC sumologic.log_searches.estimated_usage.estimate_by_view 

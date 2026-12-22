@@ -94,7 +94,7 @@ A list of all access keys in your account.
 <tr>
     <td><CopyableCode code="last_used" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Last used timestamp in UTC.  &lt;br /&gt; **Note:** Property not in use, it is part of an upcoming feature. (example: 2018-10-16T09:10:00.000Z) (wire: lastUsed)</td>
+    <td>Last used timestamp in UTC.  <br /> **Note:** Property not in use, it is part of an upcoming feature. (example: 2018-10-16T09:10:00.000Z) (wire: lastUsed)</td>
 </tr>
 <tr>
     <td><CopyableCode code="modified_at" /></td>
@@ -143,7 +143,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-label"><code>label</code></a></td>
     <td></td>
-    <td>Creates a new access ID and key pair. The new access key can be used from the domains specified in corsHeaders field. Whether Sumo Logic accepts or rejects an API request depends on whether it contains an ORIGIN header and the entries in the allowlist. Sumo Logic will reject:&lt;br /&gt;  1. Requests with an ORIGIN header but the allowlist is empty.&lt;br /&gt;  2. Requests with an ORIGIN header that don't match any entry in the allowlist.</td>
+    <td>Creates a new access ID and key pair. The new access key can be used from the domains specified in corsHeaders field. Whether Sumo Logic accepts or rejects an API request depends on whether it contains an ORIGIN header and the entries in the allowlist. Sumo Logic will reject:<br />  1. Requests with an ORIGIN header but the allowlist is empty.<br />  2. Requests with an ORIGIN header that don't match any entry in the allowlist.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -252,7 +252,7 @@ AND token = '{{ token }}'
 >
 <TabItem value="create">
 
-Creates a new access ID and key pair. The new access key can be used from the domains specified in corsHeaders field. Whether Sumo Logic accepts or rejects an API request depends on whether it contains an ORIGIN header and the entries in the allowlist. Sumo Logic will reject:&lt;br /&gt;  1. Requests with an ORIGIN header but the allowlist is empty.&lt;br /&gt;  2. Requests with an ORIGIN header that don't match any entry in the allowlist.
+Creates a new access ID and key pair. The new access key can be used from the domains specified in corsHeaders field. Whether Sumo Logic accepts or rejects an API request depends on whether it contains an ORIGIN header and the entries in the allowlist. Sumo Logic will reject:<br />  1. Requests with an ORIGIN header but the allowlist is empty.<br />  2. Requests with an ORIGIN header that don't match any entry in the allowlist.
 
 ```sql
 INSERT INTO sumologic.access_keys.access_keys (

@@ -163,7 +163,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-parent_folder_id"><code>parent_folder_id</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-fields"><code>fields</code></a>, <a href="#parameter-primary_keys"><code>primary_keys</code></a></td>
     <td></td>
-    <td>Create a new lookup table by providing a schema and specifying its configuration. Providing parentFolderId&lt;br /&gt; is mandatory. Use the getItemByPath endpoint to get content id of a path.&lt;br /&gt;Please check Content management API and Folder management API for all available options.</td>
+    <td>Create a new lookup table by providing a schema and specifying its configuration. Providing parentFolderId<br /> is mandatory. Use the getItemByPath endpoint to get content id of a path.<br />Please check Content management API and Folder management API for all available options.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -177,7 +177,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Delete a lookup table completely. &lt;br /&gt; **Warning:** `This operation cannot be undone`.</td>
+    <td>Delete a lookup table completely. <br /> **Warning:** `This operation cannot be undone`.</td>
 </tr>
 <tr>
     <td><a href="#truncate"><CopyableCode code="truncate" /></a></td>
@@ -279,7 +279,7 @@ AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIR
 >
 <TabItem value="create">
 
-Create a new lookup table by providing a schema and specifying its configuration. Providing parentFolderId&lt;br /&gt; is mandatory. Use the getItemByPath endpoint to get content id of a path.&lt;br /&gt;Please check Content management API and Folder management API for all available options.
+Create a new lookup table by providing a schema and specifying its configuration. Providing parentFolderId<br /> is mandatory. Use the getItemByPath endpoint to get content id of a path.<br />Please check Content management API and Folder management API for all available options.
 
 ```sql
 INSERT INTO sumologic.lookup_tables.lookup_tables (
@@ -423,7 +423,7 @@ ttl;
 >
 <TabItem value="delete">
 
-Delete a lookup table completely. &lt;br /&gt; **Warning:** `This operation cannot be undone`.
+Delete a lookup table completely. <br /> **Warning:** `This operation cannot be undone`.
 
 ```sql
 DELETE FROM sumologic.lookup_tables.lookup_tables

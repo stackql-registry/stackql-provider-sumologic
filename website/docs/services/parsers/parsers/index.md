@@ -233,77 +233,77 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Read a folder or parser.&lt;br /&gt;</td>
+    <td>Read a folder or parser.<br /></td>
 </tr>
 <tr>
     <td><a href="#get_by_path"><CopyableCode code="get_by_path" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-path"><code>path</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Read a folder or parser by its path.&lt;br /&gt;</td>
+    <td>Read a folder or parser by its path.<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-parent_id"><code>parent_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Create a folder or parser.&lt;br /&gt;</td>
+    <td>Create a folder or parser.<br /></td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td></td>
-    <td>Update a folder or parser.&lt;br /&gt;</td>
+    <td>Update a folder or parser.<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Delete a folder or parser.&lt;br /&gt;</td>
+    <td>Delete a folder or parser.<br /></td>
 </tr>
 <tr>
     <td><a href="#read_by_ids"><CopyableCode code="read_by_ids" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-ids"><code>ids</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Bulk read folders and parsers by the given identifiers from the library.&lt;br /&gt;</td>
+    <td>Bulk read folders and parsers by the given identifiers from the library.<br /></td>
 </tr>
 <tr>
     <td><a href="#delete_by_ids"><CopyableCode code="delete_by_ids" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-ids"><code>ids</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Bulk delete folders and parsers by the given identifiers from the library.&lt;br /&gt;</td>
+    <td>Bulk delete folders and parsers by the given identifiers from the library.<br /></td>
 </tr>
 <tr>
     <td><a href="#lock"><CopyableCode code="lock" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Locking requires the `LockParsers` capability. When an object is locked, it can't be moved or deleted and only the local fields can be modified. Locking recursively locks all of the objects children.&lt;br /&gt;</td>
+    <td>Locking requires the `LockParsers` capability. When an object is locked, it can't be moved or deleted and only the local fields can be modified. Locking recursively locks all of the objects children.<br /></td>
 </tr>
 <tr>
     <td><a href="#unlock"><CopyableCode code="unlock" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Unlocking requires the `LockParsers` capability. It is only possible to unlock the highest locked object in a tree of locked objects. Unlocking recursively unlocks all of the objects children.&lt;br /&gt;</td>
+    <td>Unlocking requires the `LockParsers` capability. It is only possible to unlock the highest locked object in a tree of locked objects. Unlocking recursively unlocks all of the objects children.<br /></td>
 </tr>
 <tr>
     <td><a href="#move"><CopyableCode code="move" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-parentId"><code>parentId</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Move a folder or parser.&lt;br /&gt;</td>
+    <td>Move a folder or parser.<br /></td>
 </tr>
 <tr>
     <td><a href="#copy"><CopyableCode code="copy" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-parentId"><code>parentId</code></a></td>
     <td></td>
-    <td>Copy a folder or parser.&lt;br /&gt;</td>
+    <td>Copy a folder or parser.<br /></td>
 </tr>
 <tr>
     <td><a href="#export"><CopyableCode code="export" /></a></td>
@@ -317,7 +317,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-parentId"><code>parentId</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Import a folder or parser&lt;br /&gt;</td>
+    <td>Import a folder or parser<br /></td>
 </tr>
 </tbody>
 </table>
@@ -384,7 +384,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Read a folder or parser.&lt;br /&gt;
+Read a folder or parser.<br />
 
 ```sql
 SELECT
@@ -410,7 +410,7 @@ AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIR
 </TabItem>
 <TabItem value="get_by_path">
 
-Read a folder or parser by its path.&lt;br /&gt;
+Read a folder or parser by its path.<br />
 
 ```sql
 SELECT
@@ -448,7 +448,7 @@ AND region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENVIR
 >
 <TabItem value="create">
 
-Create a folder or parser.&lt;br /&gt;
+Create a folder or parser.<br />
 
 ```sql
 INSERT INTO sumologic.parsers.parsers (
@@ -528,7 +528,7 @@ version
 >
 <TabItem value="update">
 
-Update a folder or parser.&lt;br /&gt;
+Update a folder or parser.<br />
 
 ```sql
 UPDATE sumologic.parsers.parsers
@@ -573,7 +573,7 @@ version;
 >
 <TabItem value="delete">
 
-Delete a folder or parser.&lt;br /&gt;
+Delete a folder or parser.<br />
 
 ```sql
 DELETE FROM sumologic.parsers.parsers
@@ -604,7 +604,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="read_by_ids">
 
-Bulk read folders and parsers by the given identifiers from the library.&lt;br /&gt;
+Bulk read folders and parsers by the given identifiers from the library.<br />
 
 ```sql
 EXEC sumologic.parsers.parsers.read_by_ids 
@@ -615,7 +615,7 @@ EXEC sumologic.parsers.parsers.read_by_ids
 </TabItem>
 <TabItem value="delete_by_ids">
 
-Bulk delete folders and parsers by the given identifiers from the library.&lt;br /&gt;
+Bulk delete folders and parsers by the given identifiers from the library.<br />
 
 ```sql
 EXEC sumologic.parsers.parsers.delete_by_ids 
@@ -626,7 +626,7 @@ EXEC sumologic.parsers.parsers.delete_by_ids
 </TabItem>
 <TabItem value="lock">
 
-Locking requires the `LockParsers` capability. When an object is locked, it can't be moved or deleted and only the local fields can be modified. Locking recursively locks all of the objects children.&lt;br /&gt;
+Locking requires the `LockParsers` capability. When an object is locked, it can't be moved or deleted and only the local fields can be modified. Locking recursively locks all of the objects children.<br />
 
 ```sql
 EXEC sumologic.parsers.parsers.lock 
@@ -637,7 +637,7 @@ EXEC sumologic.parsers.parsers.lock
 </TabItem>
 <TabItem value="unlock">
 
-Unlocking requires the `LockParsers` capability. It is only possible to unlock the highest locked object in a tree of locked objects. Unlocking recursively unlocks all of the objects children.&lt;br /&gt;
+Unlocking requires the `LockParsers` capability. It is only possible to unlock the highest locked object in a tree of locked objects. Unlocking recursively unlocks all of the objects children.<br />
 
 ```sql
 EXEC sumologic.parsers.parsers.unlock 
@@ -648,7 +648,7 @@ EXEC sumologic.parsers.parsers.unlock
 </TabItem>
 <TabItem value="move">
 
-Move a folder or parser.&lt;br /&gt;
+Move a folder or parser.<br />
 
 ```sql
 EXEC sumologic.parsers.parsers.move 
@@ -660,7 +660,7 @@ EXEC sumologic.parsers.parsers.move
 </TabItem>
 <TabItem value="copy">
 
-Copy a folder or parser.&lt;br /&gt;
+Copy a folder or parser.<br />
 
 ```sql
 EXEC sumologic.parsers.parsers.copy 
@@ -689,7 +689,7 @@ EXEC sumologic.parsers.parsers.export
 </TabItem>
 <TabItem value="import">
 
-Import a folder or parser&lt;br /&gt;
+Import a folder or parser<br />
 
 ```sql
 EXEC sumologic.parsers.parsers.import 

@@ -40,7 +40,7 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="list">
 
-List of dropped fields.&lt;br /&gt;
+List of dropped fields.<br />
 
 <table>
 <thead>

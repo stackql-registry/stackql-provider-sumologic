@@ -317,7 +317,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-delete_content">
     <td><CopyableCode code="delete_content" /></td>
     <td><code>boolean</code></td>
-    <td>Whether to delete content from the deleted user or not. &lt;br /&gt; **Warning:** If `deleteContent` is set to `true`, all of the content for the user being deleted is permanently deleted and cannot be recovered. (wire: deleteContent)</td>
+    <td>Whether to delete content from the deleted user or not. <br /> **Warning:** If `deleteContent` is set to `true`, all of the content for the user being deleted is permanently deleted and cannot be recovered. (wire: deleteContent)</td>
 </tr>
 <tr id="parameter-email">
     <td><CopyableCode code="email" /></td>
@@ -347,7 +347,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-transfer_to">
     <td><CopyableCode code="transfer_to" /></td>
     <td><code>string</code></td>
-    <td>Identifier of the user to receive the transfer of content from the deleted user. &lt;br /&gt; **Note:** If `deleteContent` is not set to `true`, and no user identifier is specified in `transferTo`, content from the deleted user is transferred to the executing user. (wire: transferTo)</td>
+    <td>Identifier of the user to receive the transfer of content from the deleted user. <br /> **Note:** If `deleteContent` is not set to `true`, and no user identifier is specified in `transferTo`, content from the deleted user is transferred to the executing user. (wire: transferTo)</td>
 </tr>
 </tbody>
 </table>

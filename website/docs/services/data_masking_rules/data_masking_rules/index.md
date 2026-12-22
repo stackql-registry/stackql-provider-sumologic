@@ -207,21 +207,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-enabled"><code>enabled</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-regex_pattern"><code>regex_pattern</code></a></td>
     <td></td>
-    <td>Create a new data masking rule. The rule will be applied to search results at query time, replacing matches of the regex pattern with the specified mask string.&lt;br /&gt;**Note:** Changes to data masking rules may take up to 30 seconds to take effect.</td>
+    <td>Create a new data masking rule. The rule will be applied to search results at query time, replacing matches of the regex pattern with the specified mask string.<br />**Note:** Changes to data masking rules may take up to 30 seconds to take effect.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-enabled"><code>enabled</code></a></td>
     <td></td>
-    <td>Update an existing data masking rule. Only the fields provided in the request are updated; omitted fields retain their current values. The rule name is immutable and cannot be changed after creation.&lt;br /&gt;**Note:** Changes to data masking rules may take up to 30 seconds to take effect.</td>
+    <td>Update an existing data masking rule. Only the fields provided in the request are updated; omitted fields retain their current values. The rule name is immutable and cannot be changed after creation.<br />**Note:** Changes to data masking rules may take up to 30 seconds to take effect.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Delete a data masking rule with the given identifier.&lt;br /&gt;**Note:** Changes to data masking rules may take up to 30 seconds to take effect.</td>
+    <td>Delete a data masking rule with the given identifier.<br />**Note:** Changes to data masking rules may take up to 30 seconds to take effect.</td>
 </tr>
 <tr>
     <td><a href="#evaluate"><CopyableCode code="evaluate" /></a></td>
@@ -337,7 +337,7 @@ AND token = '{{ token }}'
 >
 <TabItem value="create">
 
-Create a new data masking rule. The rule will be applied to search results at query time, replacing matches of the regex pattern with the specified mask string.&lt;br /&gt;**Note:** Changes to data masking rules may take up to 30 seconds to take effect.
+Create a new data masking rule. The rule will be applied to search results at query time, replacing matches of the regex pattern with the specified mask string.<br />**Note:** Changes to data masking rules may take up to 30 seconds to take effect.
 
 ```sql
 INSERT INTO sumologic.data_masking_rules.data_masking_rules (
@@ -415,7 +415,7 @@ regex_pattern
 >
 <TabItem value="update">
 
-Update an existing data masking rule. Only the fields provided in the request are updated; omitted fields retain their current values. The rule name is immutable and cannot be changed after creation.&lt;br /&gt;**Note:** Changes to data masking rules may take up to 30 seconds to take effect.
+Update an existing data masking rule. Only the fields provided in the request are updated; omitted fields retain their current values. The rule name is immutable and cannot be changed after creation.<br />**Note:** Changes to data masking rules may take up to 30 seconds to take effect.
 
 ```sql
 UPDATE sumologic.data_masking_rules.data_masking_rules
@@ -454,7 +454,7 @@ regex_pattern;
 >
 <TabItem value="delete">
 
-Delete a data masking rule with the given identifier.&lt;br /&gt;**Note:** Changes to data masking rules may take up to 30 seconds to take effect.
+Delete a data masking rule with the given identifier.<br />**Note:** Changes to data masking rules may take up to 30 seconds to take effect.
 
 ```sql
 DELETE FROM sumologic.data_masking_rules.data_masking_rules

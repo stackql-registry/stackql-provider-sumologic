@@ -40,7 +40,7 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="get">
 
-The personal folder of the current user.&lt;br /&gt;
+The personal folder of the current user.<br />
 
 <table>
 <thead>

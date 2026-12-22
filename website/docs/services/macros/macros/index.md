@@ -90,7 +90,7 @@ Macro object that was requested.
 <tr>
     <td><CopyableCode code="definition" /></td>
     <td><code>string</code></td>
-    <td>The definition of the macro. Use a valid Sumo Log Search expression. (example: lookup latitude, longitude from geo:​//location on ip = &#123;&#123;ip_field&#125;&#125; | count by latitude, longitude | sort _count"&lt;br /&gt;)</td>
+    <td>The definition of the macro. Use a valid Sumo Log Search expression. (example: lookup latitude, longitude from geo:​//location on ip = &#123;&#123;ip_field&#125;&#125; | count by latitude, longitude | sort _count"<br />)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -156,7 +156,7 @@ Paginated list of viewable macros for the customer.
 <tr>
     <td><CopyableCode code="definition" /></td>
     <td><code>string</code></td>
-    <td>The definition of the macro. Use a valid Sumo Log Search expression. (example: lookup latitude, longitude from geo:​//location on ip = &#123;&#123;ip_field&#125;&#125; | count by latitude, longitude | sort _count"&lt;br /&gt;)</td>
+    <td>The definition of the macro. Use a valid Sumo Log Search expression. (example: lookup latitude, longitude from geo:​//location on ip = &#123;&#123;ip_field&#125;&#125; | count by latitude, longitude | sort _count"<br />)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>

@@ -141,21 +141,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Returns the current GUV configuration for the customer including configured tags, dashboard ID, lookup mapping info, and breakdown options.&lt;br /&gt;</td>
+    <td>Returns the current GUV configuration for the customer including configured tags, dashboard ID, lookup mapping info, and breakdown options.<br /></td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Update the custom tags for GUV attribution. Writes to DynamoDB config store and propagates to forge via dynamic properties. Re-provisions the dashboard.&lt;br /&gt;</td>
+    <td>Update the custom tags for GUV attribution. Writes to DynamoDB config store and propagates to forge via dynamic properties. Re-provisions the dashboard.<br /></td>
 </tr>
 <tr>
     <td><a href="#provision_dashboard"><CopyableCode code="provision_dashboard" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Rebuilds the dashboard with the specified filter values baked into queries. Called by the frontend on every filter change.&lt;br /&gt;</td>
+    <td>Rebuilds the dashboard with the specified filter values baked into queries. Called by the frontend on every filter change.<br /></td>
 </tr>
 </tbody>
 </table>
@@ -191,7 +191,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the current GUV configuration for the customer including configured tags, dashboard ID, lookup mapping info, and breakdown options.&lt;br /&gt;
+Returns the current GUV configuration for the customer including configured tags, dashboard ID, lookup mapping info, and breakdown options.<br />
 
 ```sql
 SELECT
@@ -226,7 +226,7 @@ WHERE region = '{{ region }}' -- optional (defaults to us2; or set SUMOLOGIC_ENV
 >
 <TabItem value="update">
 
-Update the custom tags for GUV attribution. Writes to DynamoDB config store and propagates to forge via dynamic properties. Re-provisions the dashboard.&lt;br /&gt;
+Update the custom tags for GUV attribution. Writes to DynamoDB config store and propagates to forge via dynamic properties. Re-provisions the dashboard.<br />
 
 ```sql
 UPDATE sumologic.account.granular_usage_config
@@ -266,7 +266,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="provision_dashboard">
 
-Rebuilds the dashboard with the specified filter values baked into queries. Called by the frontend on every filter change.&lt;br /&gt;
+Rebuilds the dashboard with the specified filter values baked into queries. Called by the frontend on every filter change.<br />
 
 ```sql
 EXEC sumologic.account.granular_usage_config.provision_dashboard 
