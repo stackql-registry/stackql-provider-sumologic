@@ -69,11 +69,11 @@ A `WHERE region = '...'` value always takes precedence over the environment, whi
 SELECT id, name FROM sumologic.collectors.collectors WHERE region = 'au';
 ```
 
-With <CopyableCode code="SUMOLOGIC_ENVIRONMENT" /> unset, `region` is listed as a required parameter by `SHOW METHODS` and must be supplied on `INSERT`, `UPDATE`, `DELETE` and `EXEC` statements (a `SELECT` without it falls back to `us2`, the default of the previous provider release). Access keys are deployment-specific: a key created in one deployment is rejected (`401`) by every other endpoint, so a `401` on a fresh key usually means the wrong `region`.
+With <CopyableCode code="SUMOLOGIC_ENVIRONMENT" /> unset, `region` is listed as a required parameter by `SHOW METHODS` and must be supplied on `INSERT`, `REPLACE`, `UPDATE`, `DELETE` and `EXEC` statements (a `SELECT` without it falls back to `us2`, the default of the previous provider release). Access keys are deployment-specific: a key created in one deployment is rejected (`401`) by every other endpoint, so a `401` on a fresh key usually means the wrong `region`.
 
 ## Column and parameter casing
 
-The Sumo Logic API is camelCase on the wire. Columns, `WHERE` parameters and `INSERT` / `UPDATE` columns are presented in `snake_case` (`first_name`, `is_active`, `role_ids`, `collector_type`); the provider translates them to the wire names. Nested JSON columns keep the wire casing inside the value, so `json_extract(children, '$[0].itemType')` uses `itemType`.
+The Sumo Logic API is camelCase on the wire. Columns, `WHERE` parameters and `INSERT` / `REPLACE` / `UPDATE` columns are presented in `snake_case` (`first_name`, `is_active`, `role_ids`, `collector_type`); the provider translates them to the wire names. Nested JSON columns keep the wire casing inside the value, so `json_extract(children, '$[0].itemType')` uses `itemType`.
 
 ## Pagination and pushdown
 
@@ -184,7 +184,7 @@ FROM sumologic.ingest_budgets.ingest_budgets;
 
 ### Provision, mutate and tear down
 
-Mutations use the same SQL grammar - `INSERT` creates a resource, `UPDATE` replaces it (Sumo Logic updates are `PUT`s, so supply every required field), `EXEC` invokes lifecycle actions and `DELETE` removes it. Structured values (arrays, objects) are passed as JSON strings, and booleans are quoted (`is_active = 'false'`) - a bare `true` / `false` on the right-hand side of `SET` is not accepted. A hosted collector with an HTTP source end to end (the Collector Management API wraps its bodies in `collector` / `source` objects, passed as JSON values):
+Mutations use the same SQL grammar - `INSERT` creates a resource, `REPLACE` replaces it (Sumo Logic updates are `PUT`s, which StackQL maps to `REPLACE`, so supply every required field), `EXEC` invokes lifecycle actions and `DELETE` removes it. Structured values (arrays, objects) are passed as JSON strings, and booleans are quoted (`is_active = 'false'`) - a bare `true` / `false` on the right-hand side of `SET` is not accepted. A hosted collector with an HTTP source end to end (the Collector Management API wraps its bodies in `collector` / `source` objects, passed as JSON values):
 
 ```sql
 -- create a hosted collector
@@ -211,8 +211,9 @@ SELECT 'stackql-readers', 'Read-only', '["viewCollectors", "viewFieldExtraction"
 
 EXEC sumologic.roles.roles.assign_user @roleId = '00000000000001AC', @userId = '000000000000ABCD';
 
-UPDATE sumologic.roles.roles
-SET name = 'stackql-readers', description = 'Read-only (audited)', capabilities = '["viewCollectors"]'
+REPLACE sumologic.roles.roles
+SET name = 'stackql-readers', description = 'Read-only (audited)', filter_predicate = '_sourceCategory=*',
+    users = '["000000000000ABCD"]', capabilities = '["viewCollectors"]'
 WHERE id = '00000000000001AC';
 
 DELETE FROM sumologic.roles.roles WHERE id = '00000000000001AC';
@@ -221,7 +222,7 @@ DELETE FROM sumologic.roles.roles WHERE id = '00000000000001AC';
 Deactivating a user (a `PUT`, so the name and role assignment are supplied again):
 
 ```sql
-UPDATE sumologic.users.users
+REPLACE sumologic.users.users
 SET first_name = 'Ada', last_name = 'Lovelace', is_active = 'false', role_ids = '["00000000000001AB"]'
 WHERE id = '000000000000ABCD';
 ```
